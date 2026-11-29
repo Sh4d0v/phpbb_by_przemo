@@ -1,4 +1,7 @@
-# phpBB modified by Przemo
+<div align="center">
+  <img src="docs/images/logo.png" alt="Logo phpBB by Przemo" width="420">
+  <h1>phpBB modified by Przemo</h1>
+</div>
 
 Polska modyfikacja forum **phpBB 2**, znana jako *phpBB by Przemo*. Projekt rozszerzał phpBB 2 o rozbudowany zestaw funkcji administracyjnych i użytkowych. Ta kopia repozytorium zawiera wersję **1.13.1**.
 
@@ -30,9 +33,9 @@ Widok strony głównej forum w ciemnym motywie.
 
 ![Strona główna phpBB by Przemo w ciemnym motywie](docs/images/forum-demo-dark.png)
 
-Kontrola Systemu dla wersji 1.13.1: PHP 8.5.13, MySQL 8.4.11-11, baza SQL 1.13.1 oraz 252 poprawne pliki.
+Kontrola Systemu dla wersji 1.13.1: PHP 8.5.13, MySQL 8.4.11-11 i baza SQL 1.13.1. CheckFiles weryfikuje pliki aplikacji, języków, szablonów i wymaganych zasobów; pomija dokumentację, obrazy demonstracyjne oraz generowany cache.
 
-![CheckFiles phpBB by Przemo 1.13.1 — wszystkie 252 pliki poprawne](docs/images/checkfiles-demo-php85.png)
+![CheckFiles phpBB by Przemo 1.13.1](docs/images/checkfiles-demo-php85.png)
 
 Ustawienia SSL w Panelu Administracyjnym w ciemnym motywie.
 
