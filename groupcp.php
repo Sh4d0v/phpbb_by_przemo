@@ -92,6 +92,16 @@ function generate_user_info(&$row, $date_format, $group_mod, &$from, &$posts, &$
 //
 $userdata = session_pagestart($user_ip, PAGE_GROUPCP);
 init_userprefs($userdata);
+
+// Every group-control action changes membership or permissions and needs a valid session token.
+if (!empty($HTTP_POST_VARS))
+{
+	$post_sid = (isset($HTTP_POST_VARS['sid']) && is_scalar($HTTP_POST_VARS['sid'])) ? $HTTP_POST_VARS['sid'] : '';
+	if (!check_sid($post_sid))
+	{
+		message_die(GENERAL_MESSAGE, $lang['Session_invalid']);
+	}
+}
 //
 // End session management
 //
@@ -369,7 +379,7 @@ else if ( isset($HTTP_POST_VARS['unsub']) || isset($HTTP_POST_VARS['unsubpending
 	{
 		$unsub_msg = ( isset($HTTP_POST_VARS['unsub']) ) ? $lang['Confirm_unsub'] : $lang['Confirm_unsub_pending'];
 
-		$s_hidden_fields = '<input type="hidden" name="' . POST_GROUPS_URL . '" value="' . $group_id . '" /><input type="hidden" name="unsub" value="1" />';
+		$s_hidden_fields = '<input type="hidden" name="' . POST_GROUPS_URL . '" value="' . $group_id . '" /><input type="hidden" name="unsub" value="1" /><input type="hidden" name="sid" value="' . htmlspecialchars($userdata['session_id'], ENT_QUOTES, 'ISO-8859-2') . '" />';
 
 		$page_title = $lang['Group_Control_Panel'];
 		include($phpbb_root_path . 'includes/page_header.'.$phpEx);
@@ -929,7 +939,7 @@ else if ( $group_id )
 
 	generate_user_info($group_moderator, $board_config['default_dateformat'], $is_moderator, $from, $posts, $joined, $poster_avatar, $profile_img, $profile, $search_img, $search, $pm_img, $pm, $email_img, $email, $www_img, $www);
 
-	$s_hidden_fields .= '';
+	$s_hidden_fields .= '<input type="hidden" name="sid" value="' . htmlspecialchars($userdata['session_id'], ENT_QUOTES, 'ISO-8859-2') . '" />';
 
     $mod_username = color_username($group_moderator['user_level'], $group_moderator['user_jr'], $user_id, $username);
 	$template->assign_vars(array(

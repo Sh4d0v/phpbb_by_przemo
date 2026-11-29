@@ -4,7 +4,7 @@
    </tr>
 </table>
 
-<table width="100%" cellpadding="5" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="5" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 	<tr>
 		<th colspan="3" height="28" align="center">{L_POPULARITY}</th>
 	</tr>

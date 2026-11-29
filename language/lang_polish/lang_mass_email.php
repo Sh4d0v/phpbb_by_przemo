@@ -34,4 +34,22 @@ $lang['Emails'] = 'Ilo¶æ odbiorców: <b>%s</b> Ty otrzymasz email\'ów: <b>%s</b><
 $lang['Mass_email_to'] = 'Pole <b>"Do"</b>';
 $lang['Emails_admin'] = 'Ilo¶æ odbiorców: <b>%s</b> Na powy¿szy adres zostanie wys³ane email\'ów: <b>%s</b><br />Jest to konieczne w celu zapewnienia dostarczenia wiadomo¶ci.';
 
+
+$lang['Last_login_filter'] = 'Ostatnie logowanie';
+$lang['Last_login_any'] = 'Dowolny termin';
+$lang['Last_login_7'] = 'Ostatnie 7 dni';
+$lang['Last_login_30'] = 'Ostatnie 30 dni';
+$lang['Last_login_90'] = 'Ostatnie 90 dni';
+$lang['Last_login_180'] = 'Ostatnie 180 dni';
+$lang['Last_login_older180'] = 'Ponad 180 dni temu';
+$lang['Last_login_never'] = 'Nigdy';
+$lang['Bulk_email_individual_count'] = '%d odbiorcow (indywidualna wysylka)';
+
+
+$lang['Mass_email_optouts_title'] = 'Wypisani z masowej korespondencji';
+$lang['Mass_email_optouts_explain'] = 'U¿ytkownicy z tej listy s± pomijani przy wysy³aniu kolejnych wiadomo¶ci zbiorczych.';
+$lang['Mass_email_optouts_user'] = 'U¿ytkownik';
+$lang['Mass_email_optouts_email'] = 'E-mail';
+$lang['Mass_email_optouts_date'] = 'Data rezygnacji';
+$lang['Mass_email_optouts_empty'] = 'Nikt nie zrezygnowa³ z masowej korespondencji.';
 ?>

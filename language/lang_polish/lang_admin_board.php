@@ -66,10 +66,6 @@ $lang['Max_sig_length'] = 'Maksymalna d³ugo¶æ podpisu';
 $lang['Max_sig_length_explain'] = 'Maksymalna ilo¶æ znaków w podpisie u¿ytkownika';
 $lang['Allow_name_change'] = 'Zezwól na zmiany Nazw U¿ytkownika';
 
-$lang['COPPA_settings'] = 'Ustawienia COPPA';
-$lang['COPPA_fax'] = 'Numer Faxu COPPA';
-$lang['COPPA_mail'] = 'Adres Pocztowy COPPA';
-$lang['COPPA_mail_explain'] = 'To jest adres pocztowy, pod który rodzice bêd± przesy³ali formularze rejestracji COPPA';
 
 $lang['Email_settings'] = 'Ustawienia E-mail\'i';
 $lang['Email_sig'] = 'Podpis pod E-mail';
@@ -77,6 +73,7 @@ $lang['Email_sig_explain'] = 'Ten tekst bêdzie dodawany do ka¿dej wiadomo¶ci wys
 $lang['Use_SMTP'] = 'U¿ywaj Serwera SMTP';
 $lang['Use_SMTP_explain'] = 'Wybierz TAK i ustaw odpowiednie parametry, je¶li chcesz aby wiadomo¶ci e-mail by³y przesy³ane przez odpowiedni serwer zamiast lokalnej funkcji mail()';
 $lang['SMTP_server'] = 'Adres Serwera SMTP';
+$lang['SMTP_port'] = 'Port SMTP';
 $lang['SMTP_username'] = 'Nazwa U¿ytkownika SMTP';
 $lang['SMTP_username_explain'] = 'Wpisz nazwê tylko je¶li twój serwer SMTP tego wymaga';
 $lang['SMTP_password'] = 'Has³o SMTP';
@@ -293,6 +290,9 @@ $lang['conf_main_page'] = 'Strony g³ównej';
 $lang['conf_viewtopic'] = 'Widoku tematów';
 $lang['conf_profile'] = 'Profilu';
 $lang['conf_posting'] = 'Pisania';
+$lang['conf_ssl'] = 'SSL';
+$lang['force_ssl'] = 'Wymu&#347; HTTPS w ca&#322;ym forum';
+$lang['force_ssl_explain'] = 'Przekieruj wszystkie strony forum na HTTPS i oznacz ciasteczka sesji jako bezpieczne. Przed w&#322;&#261;czeniem upewnij si&#281;, &#380;e HTTPS dzia&#322;a dla tej domeny.';
 $lang['allow_img_bbcode'] = 'Wy³±cz bbcode [IMG] w podpisie';
 $lang['allow_img_bbcode_e'] = 'Wy³±cza bbcode [IMG] w podpisach, pozostawia mo¿liwo¶æ wys³ania obrazka podpisu na forum z ograniczon± wielko¶ci±, parametry obrazka poni¿ej<br />Je¿eli zezwolisz na u¿ywanie [IMG] bbcode u¿ytkownicy nie bêd± mogli wy³±czyæ widoku tych obrazków w podpisach';
 $lang['csearch'] = 'Szukaj w tym dziale';
@@ -379,5 +379,16 @@ $lang['Registering'] = 'Rejestracjê';
 $lang['AA_no_limit'] = 'Bez ograniczeñ';
 $lang['AA_with_IP'] = 'Ze sprawdzaniem ostatniego adresu IP';
 $lang['AA_with_staff_IP'] = 'Ze sprawdzaniem ostatniego adresu IP dla Admina i Moderatora';
+
+
+$lang['Favicon_url'] = 'Adres ikony forum (favicon)';
+$lang['Favicon_url_explain'] = 'Pozostaw puste, aby u&#380;ywa&#263; domy&#347;lnej ikony subSilver. Mo&#380;esz poda&#263; adres HTTP(S) lub &#347;cie&#380;k&#281; do pliku ICO, PNG albo SVG.';
+$lang['Cookie_notice_title'] = 'Informacja o cookies';
+$lang['Cookie_notice_enable'] = 'Wy&#347;wietlaj okienko z informacj&#261; o cookies';
+$lang['Cookie_notice_explain'] = 'Wy&#322;&#261;czenie ukrywa komunikat, ale nie wy&#322;&#261;cza plik&#243;w cookies. Dla analityki lub reklam potrzebne s&#261; osobne mechanizmy zgody.';
+$lang['Cookie_notice_reopen'] = 'Pokazuj przycisk ponownego otwarcia informacji o cookies';
+$lang['Cookie_notice_reopen_explain'] = 'Przycisk z ikon&#261; ciasteczka pozwala ponownie otworzy&#263; komunikat po jego zamkni&#281;ciu.';
+$lang['Cookie_notice_custom'] = 'W&#322;asny opis (opcjonalnie)';
+$lang['Cookie_notice_custom_explain'] = 'Puste pole przywraca domy&#347;lny tekst. Wpisz zwyk&#322;y tekst; znaczniki HTML nie b&#281;d&#261; wy&#347;wietlane.';
 
 ?>

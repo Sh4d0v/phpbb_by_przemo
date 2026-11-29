@@ -31,10 +31,9 @@ $unhtml_specialchars_match = array('#&gt;#', '#&lt;#', '#&quot;#', '#&amp;#', '#
 $unhtml_specialchars_replace = array('>', '<', '"', '&', '');
 
 // ---------------------------------------
-// Load agreement template since user has not yet
-// agreed to registration conditions/coppa
+// Load the registration agreement when required
 //
-function show_coppa()
+function show_registration_agreement()
 {
 	global $userdata, $template, $lang, $phpbb_root_path, $phpEx;
 
@@ -45,21 +44,18 @@ function show_coppa()
 	$template->assign_vars(array(
 		'REGISTRATION' => $lang['Registration'],
 		'AGREEMENT' => $lang['Reg_agreement'],
-		"AGREE_OVER_13" => $lang['Agree_over_13'],
-		"AGREE_UNDER_13" => $lang['Agree_under_13'],
+		'AGREE_TERMS' => $lang['Agree_terms'],
 		'DO_NOT_AGREE' => $lang['Agree_not'],
-
-		"U_AGREE_OVER13" => append_sid("profile.$phpEx?mode=register&amp;agreed=true"),
-		"U_AGREE_UNDER13" => append_sid("profile.$phpEx?mode=register&amp;agreed=true&amp;coppa=true"))
+		'U_AGREE' => append_sid("profile.$phpEx?mode=register&amp;agreed=true"),
+		'U_INDEX' => append_sid("index.$phpEx"))
 	);
 
 	$template->pparse('body');
-
 }
-//
 // ---------------------------------------
 
 $error = FALSE;
+$username_too_long = false;
 $error_msg = $signature_bbcode_uid = '';
 $page_title = ( $mode == 'editprofile' ) ? $lang['Edit_profile'] : $lang['Register'];
 
@@ -67,12 +63,11 @@ if ( $mode == 'register' && !isset($HTTP_POST_VARS['agreed']) && !isset($HTTP_GE
 {
 	include($phpbb_root_path . 'includes/page_header.'.$phpEx);
 
-	show_coppa();
+	show_registration_agreement();
 
 	include($phpbb_root_path . 'includes/page_tail.'.$phpEx);
 }
 
-$coppa = ( empty($HTTP_POST_VARS['coppa']) && empty($HTTP_GET_VARS['coppa']) ) ? 0 : TRUE;
 
 //
 // Check and initialize some variables if needed
@@ -155,6 +150,8 @@ if (
 		}
 	}
 
+	$username_input = (isset($HTTP_POST_VARS['username']) && is_string($HTTP_POST_VARS['username'])) ? trim($HTTP_POST_VARS['username']) : '';
+	$username_too_long = (strlen($username_input) > 25);
 	$username = phpbb_clean_username(get_vars('username', '', 'POST'));
 
 	$trim_var_list = array('cur_password' => 'cur_password', 'new_password' => 'new_password', 'password_confirm' => 'password_confirm', 'signature' => 'signature');
@@ -414,6 +411,11 @@ if ( isset($HTTP_POST_VARS['submit']) )
 	}
 	else if ( $mode == 'register' )
 	{
+		if ( !empty($HTTP_POST_VARS['fax_number']) )
+		{
+			$error = TRUE;
+			$error_msg .= ( ( isset($error_msg) ) ? '<br />' : '' ) . $lang['Wrong_reg_key'];
+		}
 		if ( empty($username) || empty($new_password) || empty($password_confirm) || empty($email) || $require_website || $require_location || $require_gender )
 		{
 			$error = TRUE;
@@ -424,7 +426,7 @@ if ( isset($HTTP_POST_VARS['submit']) )
 			$error      = TRUE;
 			$error_msg .= ( ( !empty($error_msg) ) ? '<br />' : '' ) . $lang['Invalid_session'];
 		}
-		if ( $board_config['validate'] && @extension_loaded('zlib') )
+		if ( $board_config['validate'] )
 		{
 			// Anti Robotic Registration
 			$sql = "SELECT * FROM " . ANTI_ROBOT_TABLE . "
@@ -444,7 +446,9 @@ if ( isset($HTTP_POST_VARS['submit']) )
 				message_die(GENERAL_ERROR, 'Could not check registration information', '', __LINE__, __FILE__, $sql);
 			}
 
-			if ( ( strtolower($HTTP_POST_VARS['reg_key']) != $anti_robot_row['reg_key'] ) || !$anti_robot_row['reg_key'] )
+			$registration_key = isset($anti_robot_row['reg_key']) ? trim($anti_robot_row['reg_key']) : '';
+			$registration_answer = (preg_match('/^[1-9][0-9][1-9][0-9]$/', $registration_key)) ? intval(substr($registration_key, 0, 2)) + intval(substr($registration_key, 2, 2)) : '';
+			if ( !preg_match('/^[1-9][0-9][1-9][0-9]$/', $registration_key) || !isset($HTTP_POST_VARS['reg_key']) || trim($HTTP_POST_VARS['reg_key']) !== (string) $registration_answer )
 			{
 				$error = TRUE;
 				$error_msg .= ( ( isset($error_msg) ) ? '<br />' : '' ) . $lang['Wrong_reg_key'];
@@ -520,7 +524,12 @@ if ( isset($HTTP_POST_VARS['submit']) )
 	$username_sql = '';
 	if ( $board_config['allow_namechange'] || $mode == 'register' )
 	{
-		if ( empty($username) )
+		if ($username_too_long)
+		{
+			$error = TRUE;
+			$error_msg .= ( ( isset($error_msg) && $error_msg !== '' ) ? '<br />' : '' ) . $lang['Username_too_long'];
+		}
+		else if ( empty($username) )
 		{
 			$error = TRUE;
 			$error_msg .= ( ( isset($error_msg) ) ? '<br />' : '' ) . $lang['Fields_empty'];
@@ -857,7 +866,7 @@ if ( isset($HTTP_POST_VARS['submit']) )
 			$sql = "INSERT INTO " . USERS_TABLE . " (username, user_regdate, user_password, user_email, user_website, user_occ, user_interests, user_from, " . $sql_custom_fields . " user_sig, user_sig_bbcode_uid, user_sig_image, user_avatar, user_avatar_type, user_viewemail, user_attachsig, user_allowsmile, user_allowhtml, user_allowbbcode, user_allow_viewonline, user_notify, user_notify_pm, user_popup_pm, user_timezone, user_lang, user_custom_color, user_custom_rank, user_style, user_gender, allowpm, user_level, user_allow_pm, user_ip, user_ip_login_check, user_active, user_actkey)
 				VALUES ('" . str_replace("\'", "''", $username) . "', " . CR_TIME . ", '" . str_replace("\'", "''", $new_password) . "', '" . str_replace("\'", "''", $email) . "', '" . str_replace("\'", "''", $website) . "', '" . str_replace("\'", "''", $occupation) . "', '" . str_replace("\'", "''", $interests) . "', '" . str_replace("\'", "''", $location) . "', " . $sql_custom_values . " '" . str_replace("\'", "''", $signature) . "', '$signature_bbcode_uid', $signature_sql, $avatar_sql, $viewemail, $attachsig, $allowsmilies, $allowhtml, $allowbbcode, $allowviewonline, $notifyreply, $notifypm, $popuppm, $user_timezone, '" . str_replace("\'", "''", $user_lang) . "', '" . str_replace("\'", "''", $custom_color) . "', '" . str_replace("\'", "''", $custom_rank) . "', $user_style, '$gender', $allowpm, 0, 1, '$user_ip', $user_ip_login_check, ";
 
-			if ( $board_config['require_activation'] == USER_ACTIVATION_SELF || $board_config['require_activation'] == USER_ACTIVATION_ADMIN || $coppa )
+			if ( $board_config['require_activation'] == USER_ACTIVATION_SELF || $board_config['require_activation'] == USER_ACTIVATION_ADMIN )
 			{
 				$user_actkey = gen_rand_string(true);
 				$key_len = 54 - (strlen($server_url));
@@ -901,12 +910,7 @@ if ( isset($HTTP_POST_VARS['submit']) )
 
 			$log_me_automatically = false;
 
-			if ( $coppa )
-			{
-				$message = $lang['COPPA'];
-				$email_template = 'coppa_welcome_inactive';
-			}
-			else if ( $board_config['require_activation'] == USER_ACTIVATION_SELF )
+			if ( $board_config['require_activation'] == USER_ACTIVATION_SELF )
 			{
 				$message = sprintf($lang['Account_inactive'], stripslashes($email));
 				$email_template = 'user_welcome_inactive';
@@ -965,36 +969,15 @@ if ( isset($HTTP_POST_VARS['submit']) )
 			$emailer->email_address($email);
 			$emailer->set_subject(sprintf($lang['Welcome_subject'], $board_config['sitename']));
 
-			if ( $coppa )
-			{
-				$emailer->assign_vars(array(
-					'SITENAME' => $board_config['sitename'],
-					'WELCOME_MSG' => sprintf($lang['Welcome_subject'], $board_config['sitename']),
-					'USERNAME' => preg_replace($unhtml_specialchars_match, $unhtml_specialchars_replace, substr(str_replace("\'", "'", $username), 0, 25)),
-					'PASSWORD' => $password_confirm,
-					'EMAIL_SIG' => str_replace('<br />', "\n", "-- \n" . $board_config['board_email_sig']),
+			$emailer->assign_vars(array(
+				'SITENAME' => $board_config['sitename'],
+				'WELCOME_MSG' => sprintf($lang['Welcome_subject'], $board_config['sitename']),
+				'USERNAME' => preg_replace($unhtml_specialchars_match, $unhtml_specialchars_replace, substr(str_replace("\'", "'", $username), 0, 25)),
+				'PASSWORD' => $password_confirm,
+				'EMAIL_SIG' => str_replace('<br />', "\n", "-- \n" . $board_config['board_email_sig']),
 
-					'FAX_INFO' => $board_config['coppa_fax'],
-					'MAIL_INFO' => $board_config['coppa_mail'],
-					'EMAIL_ADDRESS' => $email,
-					'WEB_SITE' => $website,
-					'FROM' => $location,
-					'OCC' => $occupation,
-					'INTERESTS' => $interests,
-					'SITENAME' => $board_config['sitename']));
-			}
-			else
-			{
-				$emailer->assign_vars(array(
-					'SITENAME' => $board_config['sitename'],
-					'WELCOME_MSG' => sprintf($lang['Welcome_subject'], $board_config['sitename']),
-					'USERNAME' => preg_replace($unhtml_specialchars_match, $unhtml_specialchars_replace, substr(str_replace("\'", "'", $username), 0, 25)),
-					'PASSWORD' => $password_confirm,
-					'EMAIL_SIG' => str_replace('<br />', "\n", "-- \n" . $board_config['board_email_sig']),
-
-					'U_ACTIVATE' => $server_url . '?mode=activate&' . POST_USERS_URL . '=' . $user_id . '&act_key=' . $user_actkey)
-				);
-			}
+				'U_ACTIVATE' => $server_url . '?mode=activate&' . POST_USERS_URL . '=' . $user_id . '&act_key=' . $user_actkey)
+			);
 
 			$emailer->send();
 			$emailer->reset();
@@ -1165,16 +1148,11 @@ if ( isset($HTTP_POST_VARS['avatargallery']) && !$error )
 
 	$userdata_session_id = $userdata['session_id'];
 
-	display_avatar_gallery($mode, $avatar_category, $user_id, $email, $current_email, $coppa, $username, $email, $new_password, $cur_password, $password_confirm, $website, $location, $optional_fields, $optional_values, $occupation, $interests, $gender, $allowpm, $user_ip_login_check, $b_day, $b_md, $b_year, $signature, $user_sig_image, $viewemail, $notifypm, $popuppm, $notifyreply, $attachsig, $allowhtml, $allowbbcode, $allowsmilies, $allowviewonline, $user_style, $user_lang, $user_timezone, $custom_color, $custom_rank, $userdata_session_id, $verify_user);
+	display_avatar_gallery($mode, $avatar_category, $user_id, $email, $current_email, $username, $email, $new_password, $cur_password, $password_confirm, $website, $location, $optional_fields, $optional_values, $occupation, $interests, $gender, $allowpm, $user_ip_login_check, $b_day, $b_md, $b_year, $signature, $user_sig_image, $viewemail, $notifypm, $popuppm, $notifyreply, $attachsig, $allowhtml, $allowbbcode, $allowsmilies, $allowviewonline, $user_style, $user_lang, $user_timezone, $custom_color, $custom_rank, $userdata_session_id, $verify_user);
 }
 else
 {
 	include($phpbb_root_path . 'includes/functions_selects.'.$phpEx);
-
-	if ( !isset($coppa) )
-	{
-		$coppa = FALSE;
-	}
 
 	if ( !isset($user_style) )
 	{
@@ -1199,7 +1177,7 @@ else
 		}
 	}
 
-	$s_hidden_fields = '<input type="hidden" name="mode" value="' . $mode . '" /><input type="hidden" name="agreed" value="true" /><input type="hidden" name="coppa" value="' . $coppa . '" />';
+	$s_hidden_fields = '<input type="hidden" name="mode" value="' . $mode . '" /><input type="hidden" name="agreed" value="true" />';
 	if ( $mode == 'editprofile' )
 	{
 		$s_hidden_fields .= '<input type="hidden" name="user_id" value="' . $userdata['user_id'] . '" />';
@@ -1306,19 +1284,9 @@ else
 	$white_select = ($custom_color == 'F5FFFA') ? 'selected="selected"' : '';
 	$black_select = ($custom_color == '000000') ? 'selected="selected"' : '';
 
-	if ( $board_config['validate'] && @extension_loaded('zlib') )
+	if ( $board_config['validate'] )
 	{
-		$key = '';
-		$max_length_reg_key = 4;
-		$chars = array('1','2','3','4','5','6','7','8','9');
-
-		$count = count($chars) - 1;
-		srand((double)microtime()*1000000);
-
-		for($i = 0; $i < $max_length_reg_key; $i++)
-		{
-			$key .= $chars[rand(0, $count)];
-		}
+		$key = mt_rand(10, 99) . mt_rand(10, 99);
 
 		if ( $mode == 'register' )
 		{
@@ -1402,6 +1370,9 @@ else
 		'BLACK_SELECT' => $black_select,
 
 		'L_EMAIL_EXPLAIN' => $lang['Email_explain'],
+		'L_REGISTRATION_EMAIL_LOCAL_PART' => $lang['Registration_email_local_part'],
+		'L_REGISTRATION_EMAIL_DOMAIN_PART' => $lang['Registration_email_domain_part'],
+		'L_REGISTRATION_CALCULATION_LABEL' => $lang['Registration_calculation_label'],
 		'L_CURRENT_PASSWORD' => $lang['Current_password'],
 		'L_NEW_PASSWORD' => ($mode == 'register') ? $lang['Password'] : $lang['New_password'],
 		'L_CONFIRM_PASSWORD' => $lang['Confirm_password'],
@@ -1527,13 +1498,13 @@ else
 		$template->assign_block_vars('timezone', array());
 	}
 
-	if ( $board_config['validate'] && !$userdata['session_logged_in'] && @extension_loaded('zlib') )
+	if ( $board_config['validate'] && !$userdata['session_logged_in'] )
 	{
 		$template->assign_block_vars('validation', array(
 			'L_VALIDATION' => $lang['Validation'],
 			'L_VALIDATION_EXPLAIN' => $lang['Validation_explain'],
 
-			'VALIDATION' => '<img src="' . append_sid("includes/confirm_register.$phpEx") . '" border="0">')
+			'VALIDATION' => '<img src="' . append_sid("includes/confirm_register.$phpEx") . '" width="148" height="42" alt="' . $lang['Registration_calculation_alt'] . '" border="0">')
 		);
 	}
 

@@ -7,12 +7,14 @@ var w_help = '{L_BBCODE_W_HELP}';var a_help = '{L_BBCODE_A_HELP}';var s_help = '
 var f_help = '{L_BBCODE_F_HELP}';var st_help = '{L_BBCODE_ST_HELP}';var e_help = '{L_BBCODE_E_HELP}';
 var k_help = '{L_BBCODE_K_HELP}';var y_help = '{L_BBCODE_Y_HELP}';var s2_help = '{L_BBCODE_S2_HELP}';
 var g_help = '{L_BBCODE_G_HELP}';var h_help = '{L_BBCODE_H_HELP}'; var ct_help = '{L_BBCODE_CT_HELP}';
+var left_help = '{L_BBCODE_LEFT_HELP}';var right_help = '{L_BBCODE_RIGHT_HELP}';var justify_help = '{L_BBCODE_JUSTIFY_HELP}';
+var strike_help = '{L_BBCODE_STRIKE_HELP}';var spoiler_help = '{L_BBCODE_SPOILER_HELP}';var youtube_help = '{L_BBCODE_YOUTUBE_HELP}';
 var img_addr = '{IMG_ADDR}';var link_text_prompt = '{L_WRITE_LINK_TEXT}';var link_url_prompt = '{L_WRITE_ADDRESS}';
 var new_size2 = 0;
 //-->
 </script>
 <!-- BEGIN privmsg_extensions -->
-<table border="0" cellspacing="0" cellpadding="0" align="center" width="100%">
+<table border="0" cellspacing="0" cellpadding="0" align="center" width="100%" class="pm-compose-folder-nav">
 	<tr>
 		<td valign="top" align="center" width="100%">
 			<table height="40" cellspacing="2" cellpadding="2" border="0">
@@ -49,20 +51,20 @@ var new_size2 = 0;
 	</tr>
 </table>
 
-<table border="0" cellpadding="3" cellspacing="1" width="100%" class="forumline">
+<table border="0" cellpadding="3" cellspacing="1" width="100%" class="forumline posting-form table table-sm align-middle {POSTING_CONTEXT_CLASS}">
 	<tr>
 		<th class="thHead" colspan="2" height="25"><b>{L_POST_A}</b></th>
 	</tr>
 	<!-- BEGIN switch_username_select -->
 	<tr>
 		<td class="row1"><span class="gen"><b>{L_USERNAME}</b></span></td>
-		<td class="row2"><span class="genmed"><input type="text" class="post" onFocus="Active(this)" onBlur="NotActive(this)" tabindex="1" name="username" size="25" maxlength="25" value="{USERNAME}"></span></td>
+		<td class="row2"><span class="genmed"><input type="text" class="post form-control" onFocus="Active(this)" onBlur="NotActive(this)" tabindex="1" name="username" size="25" maxlength="25" value="{USERNAME}"></span></td>
 	</tr>
 	<!-- END switch_username_select -->
 	<!-- BEGIN switch_privmsg -->
 	<tr>
 		<td class="row1"><span class="gen"><b>{L_USERNAME}</b></span></td>
-		<td class="row2"><span class="genmed"><input type="text" class="post" onFocus="Active(this)" onBlur="NotActive(this)" name="username" maxlength="25" size="25" tabindex="1" value="{USERNAME}">&nbsp;<input type="submit" name="usersubmit" value="{L_FIND_USERNAME}" class="liteoption" onClick="window.open('{U_SEARCH_USER}', '_phpbbsearch', 'HEIGHT=250,resizable=yes,WIDTH=400');return false;"></span></td>
+		<td class="row2"><div class="input-group forum-recipient-input-group"><input type="text" class="post form-control" onFocus="Active(this)" onBlur="NotActive(this)" name="username" maxlength="25" size="25" tabindex="1" value="{USERNAME}"><input type="submit" name="usersubmit" value="{L_FIND_USERNAME}" class="liteoption btn btn-primary btn-sm" onClick="window.open('{U_SEARCH_USER}', '_phpbbsearch', 'HEIGHT=250,resizable=yes,WIDTH=400');return false;"></div></td>
 	</tr>
 	<!-- END switch_privmsg -->
 	<tr>
@@ -72,7 +74,7 @@ var new_size2 = 0;
 				<td align="left"><span class="gen"><b>{L_SUBJECT}</b></span></td>
 				<td align="right">&nbsp;
 					<!-- BEGIN topic_tags -->
-					<select name="topic_tag">
+					<select name="topic_tag" class="form-select">
 					{TOPIC_TAGS_OPTIONS}
 					</select>
 					<!-- END topic_tags -->	
@@ -80,36 +82,36 @@ var new_size2 = 0;
 			</tr>
 		</table>
 	</td>
-	<td class="row2" width="78%"><span class="gen"><input type="text" name="subject" size="45" maxlength="60" style="width:550px" tabindex="2" class="post" onFocus="Active(this)" onBlur="NotActive(this)" value="{SUBJECT}"></span></td>
+	<td class="row2" width="78%"><span class="gen"><input type="text" name="subject" size="45" maxlength="60" style="width:550px" tabindex="2" class="post form-control" onFocus="Active(this)" onBlur="NotActive(this)" value="{SUBJECT}"></span></td>
 	</tr>
 	<!-- BEGIN topic_explain -->
 	<tr>
 		<td class="row1" width="22%"><span class="gen"><b>{L_SUBJECT_E}</b></span> <span class="gensmall">({L_SUBJECT_E_INFO})</span></td>
-		<td class="row2" width="78%"><span class="gen"><input type="text" name="subject_e" size="45" maxlength="100" style="width:550px;height:17px;font-size:9px;" tabindex="2" class="post" onFocus="Active(this)" onBlur="NotActive(this)" value="{SUBJECT_E}"></span></td>
+		<td class="row2" width="78%"><span class="gen"><input type="text" name="subject_e" size="45" maxlength="100" style="width:550px;height:17px;font-size:9px;" tabindex="2" class="post form-control" onFocus="Active(this)" onBlur="NotActive(this)" value="{SUBJECT_E}"></span></td>
 	</tr>
 	<!-- END topic_explain -->
 	<!-- BEGIN switch_msgicon_checkbox -->
 	<tr>
 		<td valign="middle" class="row1"><span class="gen"><b>{MESSAGEICON}</b></span></td>
-		<td class="row2">
+		<td class="row2 posting-topic-icons-cell">
 			<table width="100%" border="0" cellspacing="0" cellpadding="0">
 				<tr>
-					<td><span class="{CLASS_MORE_ICONS}">
-						<input type="radio" name="msg_icon" value="1" {MSG_ICON_CHECKED1}><img src="{ICON_PATH}icon/icon1.gif" alt="">
-						<input type="radio" name="msg_icon" value="2" {MSG_ICON_CHECKED2}><img src="{ICON_PATH}icon/icon2.gif" alt="">
-						<input type="radio" name="msg_icon" value="3" {MSG_ICON_CHECKED3}><img src="{ICON_PATH}icon/icon3.gif" alt="">
-						<input type="radio" name="msg_icon" value="4" {MSG_ICON_CHECKED4}><img src="{ICON_PATH}icon/icon4.gif" alt="">
-						<input type="radio" name="msg_icon" value="5" {MSG_ICON_CHECKED5}><img src="{ICON_PATH}icon/icon5.gif" alt="">
-						<input type="radio" name="msg_icon" value="6" {MSG_ICON_CHECKED6}><img src="{ICON_PATH}icon/icon6.gif" alt="">
-						<input type="radio" name="msg_icon" value="7" {MSG_ICON_CHECKED7}><img src="{ICON_PATH}icon/icon7.gif" alt="">
-						<input type="radio" name="msg_icon" value="8" {MSG_ICON_CHECKED8}><img src="{ICON_PATH}icon/icon8.gif" alt="">
-						<input type="radio" name="msg_icon" value="9" {MSG_ICON_CHECKED9}><img src="{ICON_PATH}icon/icon9.gif" alt="">
-						<input type="radio" name="msg_icon" value="10" {MSG_ICON_CHECKED10}><img src="{ICON_PATH}icon/icon10.gif" alt="">
-						<input type="radio" name="msg_icon" value="11" {MSG_ICON_CHECKED11}><img src="{ICON_PATH}icon/icon11.gif" alt="">
-						<input type="radio" name="msg_icon" value="12" {MSG_ICON_CHECKED12}><img src="{ICON_PATH}icon/icon12.gif" alt="">
-						<input type="radio" name="msg_icon" value="0" {MSG_ICON_CHECKED0}>
+					<td><span class="{CLASS_MORE_ICONS} posting-topic-icon-picker">
+						<input type="radio" name="msg_icon" value="1" {MSG_ICON_CHECKED1} class="form-check-input"><img src="{ICON_PATH}icon/icon1.gif" alt="">
+						<input type="radio" name="msg_icon" value="2" {MSG_ICON_CHECKED2} class="form-check-input"><img src="{ICON_PATH}icon/icon2.gif" alt="">
+						<input type="radio" name="msg_icon" value="3" {MSG_ICON_CHECKED3} class="form-check-input"><img src="{ICON_PATH}icon/icon3.gif" alt="">
+						<input type="radio" name="msg_icon" value="4" {MSG_ICON_CHECKED4} class="form-check-input"><img src="{ICON_PATH}icon/icon4.gif" alt="">
+						<input type="radio" name="msg_icon" value="5" {MSG_ICON_CHECKED5} class="form-check-input"><img src="{ICON_PATH}icon/icon5.gif" alt="">
+						<input type="radio" name="msg_icon" value="6" {MSG_ICON_CHECKED6} class="form-check-input"><img src="{ICON_PATH}icon/icon6.gif" alt="">
+						<input type="radio" name="msg_icon" value="7" {MSG_ICON_CHECKED7} class="form-check-input"><img src="{ICON_PATH}icon/icon7.gif" alt="">
+						<input type="radio" name="msg_icon" value="8" {MSG_ICON_CHECKED8} class="form-check-input"><img src="{ICON_PATH}icon/icon8.gif" alt="">
+						<input type="radio" name="msg_icon" value="9" {MSG_ICON_CHECKED9} class="form-check-input"><img src="{ICON_PATH}icon/icon9.gif" alt="">
+						<input type="radio" name="msg_icon" value="10" {MSG_ICON_CHECKED10} class="form-check-input"><img src="{ICON_PATH}icon/icon10.gif" alt="">
+						<input type="radio" name="msg_icon" value="11" {MSG_ICON_CHECKED11} class="form-check-input"><img src="{ICON_PATH}icon/icon11.gif" alt="">
+						<input type="radio" name="msg_icon" value="12" {MSG_ICON_CHECKED12} class="form-check-input"><img src="{ICON_PATH}icon/icon12.gif" alt="">
+						<input type="radio" name="msg_icon" value="0" {MSG_ICON_CHECKED0} class="form-check-input">
 						<!-- BEGIN more_icons -->
-						<input type="text" size="1" maxlength="3" name="more_icon" value="{MORE_ICON_CHECK}" class="post" onClick="window.open('{U_MORE_ICONS}', '_phpbbsmilies', 'HEIGHT=300, resizable=yes, scrollbars=yes, WIDTH=450');return false;" onMouseOver="return overlib('<left>{L_MORE_TOPICICONS}</left>', CAPTION, '<center>{L_MORE_SMILIES}</center>')" onMouseOut="nd();">
+						<input type="text" size="1" maxlength="3" name="more_icon" value="{MORE_ICON_CHECK}" class="post form-control" onClick="window.open('{U_MORE_ICONS}', '_phpbbsmilies', 'HEIGHT=300, resizable=yes, scrollbars=yes, WIDTH=450');return false;" onMouseOver="return overlib('<left>{L_MORE_TOPICICONS}</left>', CAPTION, '{L_MORE_SMILIES}')" onMouseOut="nd();">
 						<!-- END more_icons -->
 						</span></td>
 				</tr>
@@ -126,7 +128,7 @@ var new_size2 = 0;
 			{CSMILES_OFF1}
 			<tr>
 				<td valign="middle" align="center"><br>
-					<table width="100" border="0" cellspacing="0" cellpadding="5">
+					<table width="100%" border="0" cellspacing="0" cellpadding="5" class="posting-smilies-grid">
 						<tr align="center">
 							<td colspan="{S_SMILIES_COLSPAN}" class="gensmall"><b>{L_EMOTICONS}</b></td>
 						</tr>
@@ -166,22 +168,22 @@ var new_size2 = 0;
 		</table>
 	</td>
 	<td class="row2" valign="top">
-		<table width="550" border="0" cellspacing="0" cellpadding="2">
+		<table width="100%" border="0" cellspacing="0" cellpadding="2" class="posting-editor-tools">
 			{CBBCODE_OFF1}
 			<tr align="left" valign="middle">
-				<td><span class="genmed">{BUTTON_B}{BUTTON_I}{BUTTON_U}{BUTTON_Q}{BUTTON_C}{BUTTON_L}
+				<td><span class="genmed posting-bbcode-buttons">{BUTTON_B}{BUTTON_I}{BUTTON_U}{BUTTON_Q}{BUTTON_C}{BUTTON_L}
 					{BUTTON_IM}
 					<!-- BEGIN button_ur -->
-					<input type="button" class="button" accesskey="w" name="addbbcode18" value="URL" style="text-decoration: underline; width: 40px" onclick="namedlink(this.form,'URL')" onMouseOver="helpline('w')">
+					<input type="button" class="button btn btn-primary btn-sm" accesskey="w" name="addbbcode18" value="URL" style="text-decoration: underline; width: 40px" onclick="namedlink(this.form,'URL')" onMouseOver="helpline('w')">
 					<!-- END button_ur -->
-					{BUTTON_CE}{BUTTON_F}{BUTTON_S}{BUTTON_ST}{BUTTON_HI}</span></td>
+					{BUTTON_CE}{BUTTON_F}{BUTTON_S}{BUTTON_ST}{BUTTON_HI}{BUTTON_LEFT}{BUTTON_RIGHT}{BUTTON_JUSTIFY}{BUTTON_STRIKE}{BUTTON_SPOILER}{BUTTON_YOUTUBE}</span></td>
 			</tr>
 			<tr>
 				<td>
 					<table width="100%" border="0" cellspacing="0" cellpadding="0">
 						<tr>
 							<td>
-							<table border="0" style="width:550px">
+							<table border="0" class="posting-format-grid">
 							<tr>
 							<td>
 							<!-- BEGIN color_box -->
@@ -190,7 +192,7 @@ var new_size2 = 0;
 							 </td>
 							 <td>
  							<!-- BEGIN color_box -->
-							 <select class="post" name="addbbcode30" onChange="bbfontstyle('[color=' + this.form.addbbcode30.options[this.form.addbbcode30.selectedIndex].value + ']', '[/color]'); this.form.addbbcode30.value='444444';" onMouseOver="helpline('s')">
+							 <select class="post form-select" name="addbbcode30" onChange="bbfontstyle('[color=' + this.form.addbbcode30.options[this.form.addbbcode30.selectedIndex].value + ']', '[/color]'); this.form.addbbcode30.value='444444';" onMouseOver="helpline('s')">
 								<option style="{FONTCOLOR_1};" value="{FONTCOLOR_1}" class="genmed">{L_COLOR_DEFAULT}</option>
 								<option style="color:darkred;" value="darkred" class="genmed">{L_COLOR_DARK_RED}</option>
 								<option style="color:red;" value="red" class="genmed">{L_COLOR_RED}</option>
@@ -216,7 +218,7 @@ var new_size2 = 0;
 							</td>
 							<td>
 							<!-- BEGIN glow_box -->
-							 <select name="addbbcode34" onChange="bbfontstyle('[shadow=' + this.form.addbbcode34.options[this.form.addbbcode34.selectedIndex].value + ']', '[/shadow]'); this.form.addbbcode34.value='444444';" onMouseOver="helpline('s2')">
+							 <select name="addbbcode34" onChange="bbfontstyle('[shadow=' + this.form.addbbcode34.options[this.form.addbbcode34.selectedIndex].value + ']', '[/shadow]'); this.form.addbbcode34.value='444444';" onMouseOver="helpline('s2')" class="form-select">
 								<option style="{FONTCOLOR_1};" value="{FONTCOLOR_1}" class="genmed">{L_COLOR_DEFAULT}</option>
 								<option style="color:darkred;" value="darkred" class="genmed">{L_COLOR_DARK_RED}</option>
 								<option style="color:red;" value="red" class="genmed">{L_COLOR_RED}</option>
@@ -242,7 +244,7 @@ var new_size2 = 0;
 							</td>
 							<td align="right">
 							<!-- BEGIN glow_box -->
-							<select name="addbbcode29" onChange="bbfontstyle('[glow=' + this.form.addbbcode29.options[this.form.addbbcode29.selectedIndex].value + ']', '[/glow]'); this.form.addbbcode29.value='444444';" onMouseOver="helpline('g')">
+							<select name="addbbcode29" onChange="bbfontstyle('[glow=' + this.form.addbbcode29.options[this.form.addbbcode29.selectedIndex].value + ']', '[/glow]'); this.form.addbbcode29.value='444444';" onMouseOver="helpline('g')" class="form-select">
 								<option style="{FONTCOLOR_1};" value="{FONTCOLOR_1}" class="genmed">{L_COLOR_DEFAULT}</option>
 								<option style="color:darkred;" value="darkred" class="genmed">{L_COLOR_DARK_RED}</option>
 								<option style="color:red;" value="red" class="genmed">{L_COLOR_RED}</option>
@@ -270,7 +272,7 @@ var new_size2 = 0;
 							</td>
 							<td>
 							<!-- BEGIN size_box -->
-							<select name="addbbcode32" onChange="bbfontstyle('[size=' + this.form.addbbcode32.options[this.form.addbbcode32.selectedIndex].value + ']', '[/size]'); this.form.addbbcode32.value='12';" onMouseOver="helpline('f')">
+							<select name="addbbcode32" onChange="bbfontstyle('[size=' + this.form.addbbcode32.options[this.form.addbbcode32.selectedIndex].value + ']', '[/size]'); this.form.addbbcode32.value='12';" onMouseOver="helpline('f')" class="form-select">
 								<option value="7" class="genmed">{size_box.L_FONT_TINY}</option>
 								<option value="9" class="genmed">{size_box.L_FONT_SMALL}</option>
 								<option value="12" selected class="genmed">{size_box.L_FONT_NORMAL}</option>
@@ -282,7 +284,7 @@ var new_size2 = 0;
 							<td colspan="4" align="right">
 							<!-- BEGIN topic_color -->
 							&nbsp;{topic_color.L_TOPIC_COLOR}: 
-							<select class="post" name="topic_color" onMouseOver="helpline('ct')">
+							<select class="post form-select" name="topic_color" onMouseOver="helpline('ct')">
 								<option style="{FONTCOLOR_1};" value="" class="genmed"{topic_color.TCOL_EMPTY}>{L_COLOR_DEFAULT}</option>
 								<option style="color:darkred;" value="darkred" class="genmed"{topic_color.TCOL_DARKRED}>{L_COLOR_DARK_RED}</option>
 								<option style="color:red;" value="red" class="genmed"{topic_color.TCOL_RED}>{L_COLOR_RED}</option>
@@ -323,12 +325,12 @@ var new_size2 = 0;
 			</tr>
 			{CBBCODE_OFF1}
 			<tr>
-				<td nowrap="nowrap">{CLOSE_ALL}<span class="gensmall"><input type="text" name="helpbox" size="45" maxlength="100" style="width:420px; font-size:10px" class="helpline" value="{L_STYLES_TIP}"></span>
-				<input type="button" class="button" style="width: 18px; height: 18px; text-indent: -2px;" value="-" onClick="change_size(document.forms.post.message, -1);"> <input type="button" style="width: 18px; height: 18px; text-indent : 0px;" class="button" value="+" onClick="change_size(document.forms.post.message, 1);"></td>
+				<td class="posting-editor-help-row" nowrap="nowrap">{CLOSE_ALL}<span class="gensmall posting-editor-help"><input type="text" name="helpbox" size="45" maxlength="100" style="width:420px; font-size:10px" class="helpline form-control" value="{L_STYLES_TIP}"></span>
+				<input type="button" class="button btn btn-primary btn-sm" style="width: 18px; height: 18px; text-indent: -2px;" value="-" onClick="change_size(document.forms.post.message, -1);"> <input type="button" style="width: 18px; height: 18px; text-indent : 0px;" class="button btn btn-primary btn-sm" value="+" onClick="change_size(document.forms.post.message, 1);"></td>
 			</tr>
 			{CBBCODE_OFF2}
 			<tr>
-				<td><span class="gen"><textarea name="message" id="message" rows="15" cols="35" style="width:550px" tabindex="3" class="post" onFocus="Active(this)" onBlur="NotActive(this)" onselect="storeCaret(this);" onclick="storeCaret(this);" onkeyup="storeCaret(this);">{MESSAGE}</textarea></span></td>
+				<td><span class="gen"><textarea name="message" id="message" rows="15" cols="35" tabindex="3" class="post form-control" onFocus="Active(this)" onBlur="NotActive(this)" onselect="storeCaret(this);" onclick="storeCaret(this);" onkeyup="storeCaret(this);">{MESSAGE}</textarea></span></td>
 			</tr>
 		</table>
 	</td>
@@ -340,7 +342,7 @@ var new_size2 = 0;
 			<br><span class="gensmall">{expire_box.L_EXPIRE_PE}</span>
 		</td>
 		<td class="row2">
-			<select class="post" name="msg_expire">
+			<select class="post form-select" name="msg_expire">
 				<option value="0" class="genmed" {expire_box.CHECK_0}>{expire_box.L_EXPIRE_UNLIMIT}</option>
 				<option value="1" class="genmed" {expire_box.CHECK_1}>{expire_box.L_1_DAY}</option>
 				<option value="2" class="genmed" {expire_box.CHECK_2}>{expire_box.L_2_DAYS}</option>
@@ -359,7 +361,7 @@ var new_size2 = 0;
 	<!-- BEGIN tree_width -->
 	<tr>
 		<td class="row1" valign="top"><span class="gen"><b>{tree_width.L_TREE_WIDTH}</b></span></td>
-		<td class="row2"><input type="text" name="tree_width" value="{tree_width.TREE_WIDTH}" size="2" maxlength="2" class="post" onFocus="Active(this)" onBlur="NotActive(this)"></td>
+		<td class="row2"><input type="text" name="tree_width" value="{tree_width.TREE_WIDTH}" size="2" maxlength="2" class="post form-control" onFocus="Active(this)" onBlur="NotActive(this)"></td>
 	</tr>
 	<!-- END tree_width -->
 	<!-- BEGIN freak -->
@@ -370,66 +372,66 @@ var new_size2 = 0;
 		<span class="gensmall">{freak.L_FREAK_UNDO}</span>
 		</td>
 		<td class="row2">
-			<input type="button" class="button" name="freak" value="FrEaK" onClick="filter_freak()">
-			&nbsp;<input type="button" class="button" name="freak" value="l33t" onClick="filter_l33t()">
+			<input type="button" class="button btn btn-primary btn-sm" name="freak" value="FrEaK" onClick="filter_freak()">
+			&nbsp;<input type="button" class="button btn btn-primary btn-sm" name="freak" value="l33t" onClick="filter_l33t()">
 		</td>
 		</tr>
 		<!-- END freak -->
 		<tr>
 			<td class="row1" valign="top"><span class="gen"><b>{L_OPTIONS}</b></span><br><span class="gensmall">{HTML_STATUS}<br>{BBCODE_STATUS}<br>{SMILIES_STATUS}</span></td>
 			<td class="row2">
-				<table cellspacing="0" cellpadding="1" border="0">
+				<table cellspacing="0" cellpadding="1" border="0" class="posting-options-table">
 				<!-- BEGIN switch_html_checkbox -->
 				<tr>
-					<td><input type="checkbox" name="disable_html" {S_HTML_CHECKED}></td>
+					<td><input type="checkbox" name="disable_html" {S_HTML_CHECKED} class="form-check-input"></td>
 					<td><span class="gen">{L_DISABLE_HTML}</span></td>
 				</tr>
 				<!-- END switch_html_checkbox -->
 				<!-- BEGIN switch_bbcode_checkbox -->
 				<tr>
-					<td><input type="checkbox" name="disable_bbcode" {S_BBCODE_CHECKED}></td>
+					<td><input type="checkbox" name="disable_bbcode" {S_BBCODE_CHECKED} class="form-check-input"></td>
 					<td><span class="gen">{L_DISABLE_BBCODE}</span></td>
 				</tr>
 				<!-- END switch_bbcode_checkbox -->
 				<!-- BEGIN switch_smilies_checkbox -->
 				<tr>
-					<td><input type="checkbox" name="disable_smilies" {S_SMILIES_CHECKED}></td>
+					<td><input type="checkbox" name="disable_smilies" {S_SMILIES_CHECKED} class="form-check-input"></td>
 					<td><span class="gen">{L_DISABLE_SMILIES}</span></td>
 				</tr>
 				<!-- END switch_smilies_checkbox -->
 				<!-- BEGIN switch_signature_checkbox -->
 				<tr>
-					<td><input type="checkbox" name="attach_sig" {S_SIGNATURE_CHECKED}></td>
+					<td><input type="checkbox" name="attach_sig" {S_SIGNATURE_CHECKED} class="form-check-input"></td>
 					<td><span class="gen">{L_ATTACH_SIGNATURE}</span></td>
 				</tr>
 				<!-- END switch_signature_checkbox -->
 				<!-- BEGIN switch_notify_checkbox -->
 				<tr>
-					<td><input type="checkbox" name="notify" {S_NOTIFY_CHECKED}></td>
+					<td><input type="checkbox" name="notify" {S_NOTIFY_CHECKED} class="form-check-input"></td>
 					<td><span class="gen">{L_NOTIFY_ON_REPLY}</span></td>
 				</tr>
 				<!-- END switch_notify_checkbox -->
 				<!-- BEGIN switch_delete_checkbox -->
 				<tr>
-					<td><input type="checkbox" name="delete"></td>
+					<td><input type="checkbox" name="delete" class="form-check-input"></td>
 					<td><span class="gen">{L_DELETE_POST}</span></td>
 				</tr>
 				<!-- END switch_delete_checkbox -->
 				<!-- BEGIN switch_lock_topic -->
 				<tr>
-					<td><input type="checkbox" name="lock" {S_LOCK_CHECKED}></td>
+					<td><input type="checkbox" name="lock" {S_LOCK_CHECKED} class="form-check-input"></td>
 					<td><span class="gen">{L_LOCK_TOPIC}</span></td>
 				</tr>
 				<!-- END switch_lock_topic -->
 				<!-- BEGIN switch_unlock_topic -->
 				<tr>
-					<td><input type="checkbox" name="unlock" {S_UNLOCK_CHECKED}></td>
+					<td><input type="checkbox" name="unlock" {S_UNLOCK_CHECKED} class="form-check-input"></td>
 					<td><span class="gen">{L_UNLOCK_TOPIC}</span></td>
 				</tr>
 				<!-- END switch_unlock_topic -->
 				<!-- BEGIN switch_no_split_post -->
 				<tr>
-					<td><input type="checkbox" name="nosplit" {S_SPLIT_CHECKED}></td>
+					<td><input type="checkbox" name="nosplit" {S_SPLIT_CHECKED} class="form-check-input"></td>
 					<td><span class="gen">{L_NO_SPLIT_POST}</span></td>
 				</tr>
 				<!-- END switch_no_split_post -->
@@ -445,7 +447,7 @@ var new_size2 = 0;
 	{ATTACHBOX}
 	{POLLBOX} 
 	<tr>
-		<td class="catBottom" colspan="2" align="center" height="28">{S_HIDDEN_FORM_FIELDS}<input type="submit" tabindex="5" name="preview" class="mainoption" value="{L_PREVIEW}">&nbsp;<input type="submit" accesskey="s" tabindex="6" name="post" class="mainoption" value="{L_SUBMIT}"></td>
+		<td class="catBottom" colspan="2" align="center" height="28">{S_HIDDEN_FORM_FIELDS}<input type="submit" tabindex="5" name="preview" class="mainoption btn btn-primary btn-sm" value="{L_PREVIEW}">&nbsp;<input type="submit" accesskey="s" tabindex="6" name="post" class="mainoption btn btn-primary btn-sm" value="{L_SUBMIT}"></td>
 	</tr>
 </table>
 
@@ -470,3 +472,4 @@ var new_size2 = 0;
 
 
 {TOPIC_REVIEW_BOX}
+<script defer src="templates/subSilver/mention-autocomplete.js?v=20261129a" data-endpoint="{U_MENTION_ENDPOINT}"></script>

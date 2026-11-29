@@ -24,12 +24,12 @@
   <table width="100%" cellspacing="2" cellpadding="2" border="0" align="center">
 	<tr> 
 	  <td align="right" nowrap="nowrap"><span class="genmed">{L_VIEW}:&nbsp;{S_VIEW_SELECT}&nbsp;&nbsp;{L_SELECT_SORT_METHOD}:&nbsp;{S_MODE_SELECT}&nbsp;&nbsp;{L_ORDER}&nbsp;{S_ORDER_SELECT}&nbsp;&nbsp; 
-		<input type="submit" name="submit" value="{L_SUBMIT}" class="liteoption">
+		<input type="submit" name="submit" value="{L_SUBMIT}" class="liteoption btn btn-primary btn-sm">
 		</span>
 	  </td>
 	</tr>
   </table>
-  <table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline">
+  <table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 	<tr> 
 	  <th height="25" class="thCornerL">#</th>
 	  <th class="thTop">{L_FILENAME}</th>
@@ -44,11 +44,11 @@
 	<!-- BEGIN attachrow -->
 	<tr> 
 	  <td class="{attachrow.ROW_CLASS}" align="center"><span class="gen">&nbsp;{attachrow.ROW_NUMBER}&nbsp;</span></td>
-	  <td class="{attachrow.ROW_CLASS}" align="center"><span class="gen"><a href="{attachrow.U_VIEW_ATTACHMENT}" class="gen" target="_blank">{attachrow.FILENAME}</a></span></td>
-	  <td class="{attachrow.ROW_CLASS}" align="center"><span class="gen"><input type="text" size="40" maxlength="200" name="attach_comment_list[]" value="{attachrow.COMMENT}" class="post"></span></td>
+	  <td class="{attachrow.ROW_CLASS}" align="center"><span class="gen"><a href="{attachrow.U_VIEW_ATTACHMENT}" class="gen" target="_blank" rel="noopener noreferrer">{attachrow.FILENAME}</a></span></td>
+	  <td class="{attachrow.ROW_CLASS}" align="center"><span class="gen"><input type="text" size="40" maxlength="200" name="attach_comment_list[]" value="{attachrow.COMMENT}" class="post form-control"></span></td>
 	  <td class="{attachrow.ROW_CLASS}" align="center"><span class="gen">{attachrow.EXTENSION}</span></td>
 	  <td class="{attachrow.ROW_CLASS}" align="center" valign="middle"><span class="gen"><b>{attachrow.SIZE}</b></span></td>
-	  <td class="{attachrow.ROW_CLASS}" align="center" valign="middle"><span class="gen"><input type="text" size="3" maxlength="10" name="attach_count_list[]" value="{attachrow.DOWNLOAD_COUNT}" class="post"></span></td>
+	  <td class="{attachrow.ROW_CLASS}" align="center" valign="middle"><span class="gen"><input type="text" size="3" maxlength="10" name="attach_count_list[]" value="{attachrow.DOWNLOAD_COUNT}" class="post form-control"></span></td>
 	  <td class="{attachrow.ROW_CLASS}" align="center" valign="middle"><span class="gensmall">{attachrow.POST_TIME}</span></td>
 	  <td class="{attachrow.ROW_CLASS}" align="center" valign="middle"><span class="gen">{attachrow.POST_TITLE}</span></td>
 	  <td class="{attachrow.ROW_CLASS}" align="center">{attachrow.S_DELETE_BOX}</td>
@@ -57,9 +57,9 @@
 	<!-- END attachrow -->
 	<tr> 
 	  <td class="catBottom" colspan="9" height="28" align="right"> 
-		<input type="submit" name="submit_change" value="{L_SUBMIT_CHANGES}" class="mainoption">
+		<input type="submit" name="submit_change" value="{L_SUBMIT_CHANGES}" class="mainoption btn btn-primary btn-sm">
 		&nbsp; 
-		<input type="submit" name="delete" value="{L_DELETE_MARKED}" class="liteoption">
+		<input type="submit" name="delete" value="{L_DELETE_MARKED}" class="liteoption btn btn-primary btn-sm">
 	  </td>
 	</tr>
   </table>

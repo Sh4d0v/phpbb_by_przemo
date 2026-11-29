@@ -4,14 +4,14 @@
 <p>{L_EXPLAIN}</p>
 
 <!-- BEGIN msg -->
-<table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline" width="90%">
+<table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline table table-sm align-middle" width="90%">
 	<tr>
 		<td class="{msg.ROW_CLASS}" align="center"><br/>{msg.MSG}<br/><br/></td>
 	</tr>
 </table>
 <br/>
 <!-- END msg -->
-<table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline" width="90%">
+<table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline table table-sm align-middle" width="90%">
 	<tr>
 		<th class="thCornerL">&nbsp;{L_GROUP_NAME}&nbsp;</th>
 		<th class="thTop">&nbsp;{L_MOVE_UP}&nbsp;</th>

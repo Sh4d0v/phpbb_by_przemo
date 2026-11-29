@@ -32,6 +32,7 @@ include($phpbb_root_path . 'common.'.$phpEx);
 include($phpbb_root_path . 'includes/bbcode.'.$phpEx);
 include($phpbb_root_path . 'includes/functions_post.'.$phpEx);
 include($phpbb_root_path . 'includes/functions_add.'.$phpEx);
+include($phpbb_root_path . 'includes/functions_mentions.'.$phpEx);
 include($phpbb_root_path . 'includes/functions_log.'.$phpEx);
 
 //
@@ -40,9 +41,13 @@ include($phpbb_root_path . 'includes/functions_log.'.$phpEx);
 $params = array('submit' => 'post', 'preview' => 'preview', 'delete' => 'delete', 'poll_delete' => 'poll_delete', 'poll_add' => 'add_poll_option', 'poll_edit' => 'edit_poll_option', 'mode' => 'mode');
 foreach ($params as $var => $param)
 {
-	if ( !empty($HTTP_POST_VARS[$param]) || !empty($HTTP_GET_VARS[$param]) )
+	if ( isset($HTTP_POST_VARS[$param]) && !is_array($HTTP_POST_VARS[$param]) )
 	{
-		$$var = ( !empty($HTTP_POST_VARS[$param]) ) ? xhtmlspecialchars($HTTP_POST_VARS[$param]) : xhtmlspecialchars($HTTP_GET_VARS[$param]);
+		$$var = ($var == 'submit' || $var == 'preview') ? true : xhtmlspecialchars($HTTP_POST_VARS[$param]);
+	}
+	else if ( isset($HTTP_GET_VARS[$param]) && !is_array($HTTP_GET_VARS[$param]) )
+	{
+		$$var = ($var == 'submit' || $var == 'preview') ? true : xhtmlspecialchars($HTTP_GET_VARS[$param]);
 	}
 	else
 	{
@@ -163,7 +168,9 @@ if ( strlen($user_agent) > 100 )
 	$user_agent = substr($user_agent, 0, 100) . '...';
 }
 
-$user_agent  = serialize(user_agent($user_agent));
+$client_hints = (isset($_SERVER['HTTP_SEC_CH_UA']) && is_string($_SERVER['HTTP_SEC_CH_UA'])) ? $_SERVER['HTTP_SEC_CH_UA'] : '';
+$client_platform = (isset($_SERVER['HTTP_SEC_CH_UA_PLATFORM']) && is_string($_SERVER['HTTP_SEC_CH_UA_PLATFORM'])) ? $_SERVER['HTTP_SEC_CH_UA_PLATFORM'] : '';
+$user_agent  = serialize(user_agent($user_agent, $client_hints, $client_platform));
 $przemo_hash = get_vars('przemo_hash', '', 'POST');
 
 // session id check
@@ -1390,6 +1397,11 @@ else if ( $submit || $confirm )
         update_post_stats($mode, $post_data, $forum_id, $topic_id, $post_id, $user_id);
     }
 
+    if (empty($error_msg) && $mode != 'editpost' && $mode != 'delete' && $user_id != ANONYMOUS)
+    {
+        send_post_mention_notifications($message, $post_id, $topic_id, $user_id, $post_approve);
+    }
+
     if (empty($error_msg) && $mode != 'editpost' && $user_id != ANONYMOUS)
     {
         // check auto-group join 
@@ -1447,9 +1459,9 @@ else if ( $submit || $confirm )
 if ( $refresh || isset($HTTP_POST_VARS['del_poll_option']) || $error_msg != '' )
 {
 	$username  = xhtmlspecialchars(trim(stripslashes(get_vars('username', '', 'POST'))));
-	$subject   = xhtmlspecialchars(trim(stripslashes(get_vars('subject', '', 'POST'))));
+	$subject   = xhtmlspecialchars_post_title(trim(stripslashes(get_vars('subject', '', 'POST'))));
 	$message   = xhtmlspecialchars(trim(stripslashes(get_vars('message', '', 'POST'))));
-	$subject_e = xhtmlspecialchars(trim(stripslashes(get_vars('subject_e', '', 'POST'))));
+	$subject_e = xhtmlspecialchars_post_title(trim(stripslashes(get_vars('subject_e', '', 'POST'))));
 	
 	$poll_title = xhtmlspecialchars(trim(stripslashes(get_vars('poll_title', '', 'POST'))));
 	$poll_length = ( isset($HTTP_POST_VARS['poll_length']) ) ? max(0, intval($HTTP_POST_VARS['poll_length'])) : 0;
@@ -2025,7 +2037,8 @@ $template->assign_vars(array(
 	'L_POST_A' => $page_title,
 	'L_POST_SUBJECT' => $lang['Post_subject'], 
 
-	'U_VIEW_FORUM' => append_sid("viewforum.$phpEx?" . POST_FORUM_URL . "=$forum_id"))
+	'U_VIEW_FORUM' => append_sid("viewforum.$phpEx?" . POST_FORUM_URL . "=$forum_id"),
+	'U_MENTION_ENDPOINT' => append_sid("mention.$phpEx", true))
 );
 
 //
@@ -2163,6 +2176,12 @@ if ( $user_can_use_bbcode )
 	'L_BBCODE_G_HELP' => $lang['bbcode_g_help'],
 	'L_BBCODE_H_HELP' => $lang['bbcode_h_help'],
 	'L_BBCODE_CT_HELP' => $lang['bbcode_ct_help'],
+	'L_BBCODE_LEFT_HELP' => $lang['bbcode_left_help'],
+	'L_BBCODE_RIGHT_HELP' => $lang['bbcode_right_help'],
+	'L_BBCODE_JUSTIFY_HELP' => $lang['bbcode_justify_help'],
+	'L_BBCODE_STRIKE_HELP' => $lang['bbcode_strike_help'],
+	'L_BBCODE_SPOILER_HELP' => $lang['bbcode_spoiler_help'],
+	'L_BBCODE_YOUTUBE_HELP' => $lang['bbcode_youtube_help'],
 	'L_STYLES_TIP' => $lang['Styles_tip'],
 	'L_WRITE_LINK_TEXT' => $lang['write_link_text'],
 	'L_WRITE_ADDRESS' => $lang['write_address'],
@@ -2179,6 +2198,12 @@ if ( $user_can_use_bbcode )
 	'BUTTON_F' => ($board_config['button_f']) ? '<input type="button" class="button" accesskey="e" name="addbbcode20" value="Fade" style="width: 40px; text-indent: -2px;" onClick="bbstyle(20)" onMouseOver="helpline(\'e\')" /> ' : '',
 	'BUTTON_S' => ($board_config['button_s']) ? '<input type="button" class="button" accesskey="k" name="addbbcode22" value="Scroll" style="width: 40px; text-indent: -2px;" onClick="bbstyle(22)" onMouseOver="helpline(\'k\')" /> ' : '',
 	'BUTTON_HI' => ($board_config['button_hi']) ? '<input type="button" class="button" accesskey="h" name="addbbcode28" value="Hide" style="width: 40px" onClick="bbstyle(28)" onMouseOver="helpline(\'h\')" />' : '',
+	'BUTTON_LEFT' => '<input type="button" class="button" name="addbbcode40" value="' . $lang['bbcode_left_label'] . '" style="width: 48px" onClick="bbstyle(40)" onMouseOver="helpline(\'left\')" /> ',
+	'BUTTON_RIGHT' => '<input type="button" class="button" name="addbbcode42" value="' . $lang['bbcode_right_label'] . '" style="width: 52px" onClick="bbstyle(42)" onMouseOver="helpline(\'right\')" /> ',
+	'BUTTON_JUSTIFY' => '<input type="button" class="button" name="addbbcode44" value="' . $lang['bbcode_justify_label'] . '" style="width: 70px" onClick="bbstyle(44)" onMouseOver="helpline(\'justify\')" /> ',
+	'BUTTON_STRIKE' => '<input type="button" class="button" name="addbbcode46" value="' . $lang['bbcode_strike_label'] . '" style="text-decoration: line-through; width: 30px" onClick="bbstyle(46)" onMouseOver="helpline(\'strike\')" /> ',
+	'BUTTON_SPOILER' => '<input type="button" class="button" name="addbbcode48" value="' . $lang['bbcode_spoiler_label'] . '" style="width: 62px" onClick="bbstyle(48)" onMouseOver="helpline(\'spoiler\')" /> ',
+	'BUTTON_YOUTUBE' => '<input type="button" class="button" name="addbbcode50" value="' . $lang['bbcode_youtube_label'] . '" style="width: 64px" onClick="bbstyle(50)" onMouseOver="helpline(\'youtube\')" /> ',
 	'STREAM_ADDR' => $lang['stream_address'])
 	);
 

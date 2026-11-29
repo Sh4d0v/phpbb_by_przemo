@@ -290,6 +290,58 @@ if ( empty($board_config['server_name']) )
 
 $board_config['cookie_domain'] = $board_config['server_name'] = trim($board_config['server_name']);
 
+function phpbb_request_is_https()
+{
+	global $HTTP_SERVER_VARS;
+
+	$https = isset($_SERVER['HTTPS']) ? $_SERVER['HTTPS'] : (isset($HTTP_SERVER_VARS['HTTPS']) ? $HTTP_SERVER_VARS['HTTPS'] : '');
+	if ($https !== '' && strtolower((string) $https) !== 'off' && $https !== '0')
+	{
+		return true;
+	}
+
+	$scheme = isset($_SERVER['REQUEST_SCHEME']) ? $_SERVER['REQUEST_SCHEME'] : (isset($HTTP_SERVER_VARS['REQUEST_SCHEME']) ? $HTTP_SERVER_VARS['REQUEST_SCHEME'] : '');
+	$port = isset($_SERVER['SERVER_PORT']) ? (int) $_SERVER['SERVER_PORT'] : (isset($HTTP_SERVER_VARS['SERVER_PORT']) ? (int) $HTTP_SERVER_VARS['SERVER_PORT'] : 0);
+
+	return strtolower((string) $scheme) === 'https' || $port === 443;
+}
+
+function phpbb_force_ssl_redirect()
+{
+	global $board_config, $HTTP_SERVER_VARS;
+
+	if (empty($board_config['force_ssl']))
+	{
+		return;
+	}
+
+	$board_config['cookie_secure'] = 1;
+	if (phpbb_request_is_https())
+	{
+		return;
+	}
+
+	$host = trim((string) $board_config['server_name']);
+	if (!preg_match('/^(\[[0-9a-fA-F:]+\]|[a-zA-Z0-9.-]+)(?::([0-9]{1,5}))?$/D', $host, $host_parts))
+	{
+		return;
+	}
+
+	$host = $host_parts[1];
+	$port = isset($host_parts[2]) ? (int) $host_parts[2] : (isset($board_config['server_port']) ? (int) $board_config['server_port'] : 443);
+	$port_suffix = ($port > 0 && $port !== 80 && $port !== 443) ? ':' . $port : '';
+	$uri = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : (isset($HTTP_SERVER_VARS['REQUEST_URI']) ? $HTTP_SERVER_VARS['REQUEST_URI'] : '/');
+	if (!is_string($uri) || $uri === '' || $uri[0] !== '/' || substr($uri, 0, 2) === '//' || strpos($uri, "\r") !== false || strpos($uri, "\n") !== false)
+	{
+		$uri = '/';
+	}
+
+	header('Location: https://' . $host . $port_suffix . $uri, true, 302);
+	exit;
+}
+
+phpbb_force_ssl_redirect();
+
 if ( defined('SHOUTBOX') || defined('IN_ADMIN') )
 {
 	$shoutbox_config = sql_cache('check', 'shoutbox_config');

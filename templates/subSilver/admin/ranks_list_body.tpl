@@ -3,7 +3,7 @@
 
 <p>{L_RANKS_TEXT}</p>
 
-<form method="post" action="{S_RANKS_ACTION}"><table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline">
+<form method="post" action="{S_RANKS_ACTION}"><table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline table table-sm align-middle">
 	<tr>
 		<th class="thCornerL">{L_RANK}</th>
         <th class="thTop">{L_RANK_MINIMUM}</th>
@@ -21,7 +21,7 @@
 	</tr>
 	<!-- END ranks -->			
 	<tr>
-		<td class="catBottom" align="center" colspan="6"><input type="submit" class="mainoption" name="add" value="{L_ADD_RANK}"></td>
+		<td class="catBottom" align="center" colspan="6"><input type="submit" class="mainoption btn btn-primary btn-sm" name="add" value="{L_ADD_RANK}"></td>
 	</tr>
 </table></form>
 <br>

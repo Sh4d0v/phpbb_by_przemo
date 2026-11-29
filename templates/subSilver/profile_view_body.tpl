@@ -4,7 +4,7 @@
 	</tr>
 </table>
 
-<table class="forumline" width="100%" cellspacing="1" cellpadding="3" border="0" align="center">
+<table class="forumline profile-view-table table table-sm align-middle" width="100%" cellspacing="1" cellpadding="3" border="0" align="center">
 	<tr>
 		<th class="thHead" colspan="2" height="25" nowrap="nowrap">{L_VIEWING_PROFILE}</th>
 	</tr>
@@ -12,8 +12,8 @@
 		<td class="catLeft" width="40%" height="28" align="center"><b><span class="gen">{L_AVATAR}</span></b></td>
 		<td class="catRight" width="60%"><span class="gensmall"><b>
 		<!-- BEGIN admin -->
-		<a href="{U_ADMIN_EDIT}" target="_blank">{L_EDIT}</a>&nbsp;
-		<a href="{U_ADMIN_PERMISSION}" target="_blank">{L_PERMISSIONS}</a>&nbsp;
+		<a href="{U_ADMIN_EDIT}" target="_blank" rel="noopener noreferrer">{L_EDIT}</a>&nbsp;
+		<a href="{U_ADMIN_PERMISSION}" target="_blank" rel="noopener noreferrer">{L_PERMISSIONS}</a>&nbsp;
 		<!-- END admin -->
 		<!-- BEGIN add_warning -->
 		<a href="{U_ADD_WARNING}">{L_ADD_WARNING}</a>&nbsp;
@@ -24,7 +24,7 @@
 		</b></span></td>
 	</tr>
 	<tr>
-		<td class="row1" height="6" valign="top" align="center">{AVATAR_IMG}<br><span class="postdetails">{POSTER_RANK}{CUSTOM_RANK}{RANK_IMAGE}</span>
+		<td class="row1 profile-avatar-cell" height="6" valign="top" align="center">{AVATAR_IMG}<br><span class="postdetails">{POSTER_RANK}{CUSTOM_RANK}{RANK_IMAGE}</span>
 			<!-- BEGIN signature -->
 			<br>
 			<table width="100%" border="0" cellspacing="1" cellpadding="1">
@@ -37,8 +37,8 @@
 			</table>
 			<!-- END signature -->
 		</td>
-		<td class="row1" rowspan="2" valign="top">
-			<table width="100%" border="0" cellspacing="1" cellpadding="3">
+		<td class="row1 profile-details-cell" valign="top">
+			<table class="profile-details-table" width="100%" border="0" cellspacing="1" cellpadding="3">
 				<tr>
 					<td valign="middle" align="right" nowrap="nowrap"><span class="gen">{L_JOINED}:&nbsp;</span></td>
 					<td width="100%"><b><span class="gen">{JOINED}</span></b></td>
@@ -62,7 +62,7 @@
 					<br><span class="genmed">[{POST_PERCENT_STATS} / {POST_DAY_STATS}]
 					<br><a href="{U_LAST_POST}"
 					<!-- BEGIN title_overlib -->
-					onMouseOver="return overlib('<left>{posts.title_overlib.POST_TEXT}</left>', ol_width=400, ol_offsetx=10, ol_offsety=10, CAPTION, '<center>{posts.title_overlib.L_POST_TEXT}</center>')" onMouseOut="nd();"
+					onMouseOver="return overlib('<left>{posts.title_overlib.POST_TEXT}</left>', ol_width=400, ol_offsetx=10, ol_offsety=10, CAPTION, '{posts.title_overlib.L_POST_TEXT}')" onMouseOut="nd();"
 					<!-- END title_overlib -->
 					class="genmed">{L_LAST_POST}</a> {LAST_POST_TIME}
 					<br><a href="{U_SEARCH_USER}" class="genmed">{L_SEARCH_USER_POSTS}</a>
@@ -114,6 +114,10 @@
 					<td><b><span class="gen">{GENDER}</span></b></td>
 				</tr>
 				<!-- END gender -->
+				<tr>
+					<td valign="top" align="right" nowrap="nowrap"><span class="gen">{L_TIMEZONE}:&nbsp;</span></td>
+					<td><b><span class="gen">{PROFILE_TIMEZONE}</span></b></td>
+				</tr>
 				<!-- BEGIN warnings -->
 				<tr>
 					<td valign="top" align="right" nowrap="nowrap"><span class="gen">{warnings.WARNINGS}:&nbsp;</span></td>
@@ -164,8 +168,8 @@
 		</td>
 	</tr>
 	<tr> 
-		<td class="row1" valign="top">
-			<table width="100%" border="0" cellspacing="1" cellpadding="3">
+		<td class="row1 profile-contact-cell" colspan="2" valign="top">
+			<table class="profile-contact-table" width="100%" border="0" cellspacing="1" cellpadding="3">
 				<tr>
 					<td colspan="2" class="catLeft" align="center" height="28"><b><span class="gen">{L_CONTACT} {USERNAME} </span></b></td>
 				</tr>

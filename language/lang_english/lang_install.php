@@ -1,4 +1,5 @@
 <?php
+$lang['ENCODING'] = 'iso-8859-2';
 $lang['Empty_server_name'] = 'Empty domain name';
 $lang['Empty_port'] = 'Empty server port';
 $lang['Empty_path'] = 'Empty script path';

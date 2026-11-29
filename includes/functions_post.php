@@ -159,6 +159,35 @@ function unprepare_message($message)
 //
 // Prepare a message for posting
 // 
+function xhtmlspecialchars_post_title($text)
+{
+	$parts = preg_split('/(&#(?:[0-9]+|x[0-9a-f]+);)/i', (string) $text, -1, PREG_SPLIT_DELIM_CAPTURE);
+	if (!is_array($parts))
+	{
+		return xhtmlspecialchars($text);
+	}
+
+	$escaped = '';
+	foreach ($parts as $part)
+	{
+		if (preg_match('/^&#(x?)([0-9a-f]+);$/i', $part, $matches))
+		{
+			$codepoint = ($matches[1] !== '') ? hexdec($matches[2]) : (int) $matches[2];
+			// Legacy form charsets submit characters outside Latin-1 as numeric entities.
+			// Keep Unicode characters, but escape ASCII references that could be HTML delimiters.
+			if ($codepoint > 255 && $codepoint <= 0x10FFFF)
+			{
+				$escaped .= $part;
+				continue;
+			}
+		}
+
+		$escaped .= xhtmlspecialchars($part);
+	}
+
+	return $escaped;
+}
+
 function prepare_post(&$mode, &$post_data, &$bbcode_on, &$html_on, &$smilies_on, &$error_msg, &$username, &$bbcode_uid, &$subject, &$subject_e, &$message, &$poll_title, &$poll_options, &$poll_length, &$max_vote, &$hide_vote, &$tothide_vote, $forum_id = '')
 {
 	global $board_config, $userdata, $lang, $phpEx, $phpbb_root_path;
@@ -187,11 +216,11 @@ function prepare_post(&$mode, &$post_data, &$bbcode_on, &$html_on, &$smilies_on,
 	// Check subject
 	if ( !empty($subject_e) )
 	{
-		$subject_e = xhtmlspecialchars(trim($subject_e));
+		$subject_e = xhtmlspecialchars_post_title(trim($subject_e));
 	}
 	if ( !empty($subject) )
 	{
-		$subject = xhtmlspecialchars(trim($subject));
+		$subject = xhtmlspecialchars_post_title(trim($subject));
 	}
 	else if ( $mode == 'newtopic' || ( $mode == 'editpost' && $post_data['first_post'] ) )
 	{
@@ -601,6 +630,9 @@ function update_post_stats(&$mode, &$post_data, &$forum_id, &$topic_id, &$post_i
 	}
 
 	db_stat_update('posttopic');
+
+	// Close the post transaction even in forums where post counts are disabled.
+	$db->sql_query('', END_TRANSACTION);
 
 	return;
 }

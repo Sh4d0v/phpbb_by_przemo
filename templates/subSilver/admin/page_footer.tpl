@@ -16,13 +16,7 @@
 
 //-->
 
-<table width="100%">
-	<tr>
-		<td align="center">
-			<span class="copyright">Powered by <a href="http://www.phpbb.com" target="_blank" class="copyright">phpBB</a> modified v{PHPBB_VERSION} by <a href="http://www.przemo.org/phpBB2/" class="copyright" target="_blank">Przemo</a> &copy; 2003 phpBB Group<br>{TRANSLATION_INFO}</span>
-		</td>
-	</tr>
-</table>
+<footer class="text-center copyright py-3"><span class="copyright">Powered by <a href="http://www.phpbb.com" target="_blank" rel="noopener noreferrer" class="copyright">phpBB</a> modified v{PHPBB_VERSION} by <a href="http://www.przemo.org/phpBB2/" class="copyright" target="_blank" rel="noopener noreferrer">Przemo</a> &copy; 2003 phpBB Group<br>{TRANSLATION_INFO}</span></footer>
 <!-- BEGIN pagina_pages -->
 <div id="s_pagina" style="display: none; background: {T_TR_COLOR1}; border: solid {T_TR_COLOR3} 1px; width: 50px; height: 37px; position: absolute; filter: alpha(opacity=90); -moz-opacity: 0.90;" >
 	<table align="center" cellspacing="0">
@@ -33,11 +27,12 @@
 		</tr>
 		<tr>
 			<td align="center">
-				<form action="{BASE_URL}" method="post"><select name="start" onchange="this.form.submit();">{pagina_pages.OPTIONS}</select></form>
+				<form action="{BASE_URL}" method="post"><select name="start" onchange="this.form.submit();" class="form-select">{pagina_pages.OPTIONS}</select></form>
 			</td>
 		</tr>
 	</table>
 </div>
 <!-- END pagina_pages -->
+<script defer src="../templates/subSilver/external-link-warning.js?v=20261129a"></script>
 </body>
 </html>

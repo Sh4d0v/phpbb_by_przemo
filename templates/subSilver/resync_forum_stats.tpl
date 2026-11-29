@@ -6,33 +6,33 @@
 <br>
 <form name="post" method="post" action="{S_RESYNC_ACTION}">
 
-<table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline">
+<table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline table table-sm align-middle">
 	<tr>
 		<th colspan="2" class="thHead">{L_RESYNC_OPTIONS}</th>
 	</tr>
 	<tr>
 		<td class="row2"><span class="gen">{L_FORUM_TOPICS}</span></td>
-		<td class="row2"><input type="checkbox" name="forum_topics" value="1"/></td>
+		<td class="row2"><input type="checkbox" name="forum_topics" value="1" class="form-check-input"/></td>
 	</tr>
 	<tr>
 		<td class="row1"><span class="gen">{L_FORUM_POSTS}</span></td>
-		<td class="row1"><input type="checkbox" name="forum_posts" value="1"/></td>
+		<td class="row1"><input type="checkbox" name="forum_posts" value="1" class="form-check-input"/></td>
 	</tr>
 	<tr>
 		<td class="row2"><span class="gen">{L_FORUM_LAST_POST}</span></td>
-		<td class="row2"><input type="checkbox" name="forum_last_post" value="1"/></td>
+		<td class="row2"><input type="checkbox" name="forum_last_post" value="1" class="form-check-input"/></td>
 	</tr>
 	<tr>
 		<td class="row1"><span class="gen">{L_TOPIC_REPLIES}</span></td>
-		<td class="row1"><input type="checkbox" name="topic_replies" value="1"/></td>
+		<td class="row1"><input type="checkbox" name="topic_replies" value="1" class="form-check-input"/></td>
 	</tr>
 	<tr>
 		<td class="row2"><span class="gen">{L_TOPIC_LAST_POST}</span></td>
-		<td class="row2"><input type="checkbox" name="topic_last_post" value="1"/></td>
+		<td class="row2"><input type="checkbox" name="topic_last_post" value="1" class="form-check-input"/></td>
 	</tr>
 </table>
 <br><br>
-<table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline">
+<table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline table table-sm align-middle">
 	<tr>
 	  <th class="thCornerL">{L_CATEGORY}</th>
 	  <th class="thTop">{L_FORUM}</th>
@@ -42,7 +42,7 @@
 	<tr>
 	  <td class="row{forums.ROW_CLASS}" align="center">{forums.CATEGORY_NAME}</td>
 	  <td class="row{forums.ROW_CLASS}" align="center">{forums.FORUM_NAME}</td>
-	  <td class="row{forums.ROW_CLASS}" align="center"><input type="checkbox" name="forum_{forums.FORUM_ID}" value="1"></td>
+	  <td class="row{forums.ROW_CLASS}" align="center"><input type="checkbox" name="forum_{forums.FORUM_ID}" value="1" class="form-check-input"></td>
 	</tr>
 <!-- END forums -->
 <tr>
@@ -50,9 +50,9 @@
 	</tr>
 	<tr>
 	  <td colspan="3" class="catBottom" align="center">
-		<input type="submit" name="doresync" value="{L_DO_RESYNC}" class="mainoption">
+		<input type="submit" name="doresync" value="{L_DO_RESYNC}" class="mainoption btn btn-primary btn-sm">
 		&nbsp;&nbsp;
-		<input type="reset" value="{L_RESET}" class="liteoption" name="reset">
+		<input type="reset" value="{L_RESET}" class="liteoption btn btn-primary btn-sm" name="reset">
 	  </td>
 	</tr>
   </table>

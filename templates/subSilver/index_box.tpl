@@ -3,8 +3,8 @@
 				<!-- BEGIN br -->
 				<div id="hc_{catrow.tablehead.br.CAT_ID}" style="display: ''; position: relative;">
 				<!-- END br -->
-				<table width="100%" cellpadding="2" cellspacing="1" border="0" class="forumline">
-				<tr>
+				<table width="100%" cellpadding="2" cellspacing="1" border="0" class="forumline table table-sm align-middle forum-index-table">
+				<tr class="forum-index-column-head">
 					<th colspan="{catrow.tablehead.INC_SPAN}" width="100%" nowrap="nowrap"<!-- BEGIN br --> onclick="javascript:ShowHide('hc_{catrow.tablehead.CAT_ID}','hc2_{catrow.tablehead.CAT_ID}','hc3_{catrow.tablehead.CAT_ID}');" style="cursor: pointer" title="{L_VHIDE}"<!-- END br -->>&nbsp;{catrow.tablehead.L_FORUM}&nbsp;</th>
 					<th width="50" nowrap="nowrap">&nbsp;{L_TOPICS}&nbsp;</th>
 					<th width="50" nowrap="nowrap">&nbsp;{L_POSTS}&nbsp;</th>
@@ -12,7 +12,7 @@
 				</tr>
 				<!-- END tablehead -->
 				<!-- BEGIN cathead -->
-				<tr>
+				<tr class="forum-index-category-row">
 					<!-- BEGIN inc -->
 					<td width="46" class="{catrow.cathead.inc.INC_CLASS}"><img src="{SPACER}" width="46" height="0"></td>
 					<!-- END inc -->
@@ -21,7 +21,7 @@
 				</tr>
 				<!-- END cathead -->
 				<!-- BEGIN cattitle -->
-				<tr>
+				<tr class="forum-index-category-row forum-index-description-row">
 					<!-- BEGIN inc -->
 					<td width="46" class="{catrow.cattitle.inc.INC_CLASS}"><img src="{SPACER}" width="46" height="0"></td>
 					<!-- END inc -->
@@ -29,12 +29,12 @@
 				</tr>
 				<!-- END cattitle -->
 				<!-- BEGIN forumrow -->
-				<tr>
+				<tr class="forum-index-row">
 					<!-- BEGIN inc -->
 					<td width="46" class="{catrow.forumrow.inc.INC_CLASS}"><img src="{SPACER}" width="46" height="0"></td>
 					<!-- END inc -->
-					<td class="{catrow.forumrow.INC_CLASS}" {ONMOUSE_COLORS}align="center" valign="middle" height="50"><img src="{catrow.forumrow.FORUM_FOLDER_IMG}" alt="" title="{catrow.forumrow.L_FORUM_FOLDER_ALT}"></td>
-					<td class="row1" {ONMOUSE_COLORS}width="100%" height="50" colspan="{catrow.forumrow.INC_SPAN}">
+					<td class="{catrow.forumrow.INC_CLASS} forum-index-icon-cell" {ONMOUSE_COLORS}align="center" valign="middle"><img class="forum-folder-icon" src="{catrow.forumrow.FORUM_FOLDER_IMG}" alt="" title="{catrow.forumrow.L_FORUM_FOLDER_ALT}"></td>
+					<td class="row1 forum-index-description-cell" {ONMOUSE_COLORS}width="100%" colspan="{catrow.forumrow.INC_SPAN}">
 						<span class="forumlink"><a href="{catrow.forumrow.U_VIEWFORUM}" class="forumlink"{catrow.forumrow.FORUM_COLOR}>{catrow.forumrow.FORUM_NAME}</a></span><span class="gensmall">&nbsp;&nbsp;{catrow.forumrow.LAST_POSTMSG}<br></span>
 						<span class="genmed">{catrow.forumrow.FORUM_DESC}<br></span>
 						<span class="gensmall">
@@ -44,12 +44,12 @@
 							<!-- END links -->
 						</span></td>
 					<!-- BEGIN forum_link_no -->
-					<td class="row2" {ONMOUSE2_COLORS}align="center" valign="middle" height="50"><span class="gensmall">{catrow.forumrow.TOPICS}</span></td>
-					<td class="row2" {ONMOUSE2_COLORS}align="center" valign="middle" height="50"><span class="gensmall">{catrow.forumrow.POSTS}</span></td>
-					<td class="row2" {ONMOUSE2_COLORS}align="center" valign="middle" height="50" nowrap="nowrap"><span class="gensmall">{catrow.forumrow.LAST_POST}{catrow.forumrow.NUM_NEW_TOPICS}{catrow.forumrow.NUM_NEW_POSTS}</span></td>
+					<td class="row2 forum-index-topics" data-label="{L_TOPICS}" {ONMOUSE2_COLORS}align="center" valign="middle"><span class="gensmall">{catrow.forumrow.TOPICS}</span></td>
+					<td class="row2 forum-index-posts" data-label="{L_POSTS}" {ONMOUSE2_COLORS}align="center" valign="middle"><span class="gensmall">{catrow.forumrow.POSTS}</span></td>
+					<td class="row2 forum-index-lastpost" data-label="{L_LASTPOST}" {ONMOUSE2_COLORS}align="center" valign="middle" nowrap="nowrap"><span class="gensmall">{catrow.forumrow.LAST_POST}{catrow.forumrow.NUM_NEW_TOPICS}{catrow.forumrow.NUM_NEW_POSTS}</span></td>
 					<!-- END forum_link_no -->
 					<!-- BEGIN forum_link -->
-					<td class="row2" {ONMOUSE2_COLORS}align="center" valign="middle" height="50" colspan="3"><span class="gensmall">{catrow.forumrow.forum_link.HIT_COUNT}</span></td>
+					<td class="row2 forum-index-link-hits" {ONMOUSE2_COLORS}align="center" valign="middle" height="50" colspan="3"><span class="gensmall">{catrow.forumrow.forum_link.HIT_COUNT}</span></td>
 					<!-- END forum_link -->
 				</tr>
 				<!-- END forumrow -->
@@ -62,7 +62,7 @@
 				<!-- BEGIN br_bottom -->
 				</div>
 				<div id="hc2_{catrow.tablefoot.br_bottom.CAT_ID}" style="display: none; position: relative;">
-				<table width="100%" cellpadding="2" cellspacing="1" border="0" class="forumline">
+				<table width="100%" cellpadding="2" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 					<tr>
 						<th width="100%" nowrap="nowrap" onclick="javascript:ShowHide('hc_{catrow.tablefoot.br_bottom.CAT_ID}','hc2_{catrow.tablefoot.br_bottom.CAT_ID}','hc3_{catrow.tablefoot.br_bottom.CAT_ID}');" style="cursor: pointer;">&nbsp;{catrow.tablefoot.br_bottom.CAT_TITLE}&nbsp;</th>
 						<th width="50" nowrap="nowrap">&nbsp;{L_TOPICS}&nbsp;</th>

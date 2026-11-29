@@ -4,7 +4,7 @@
 	</tr>
 </table>
 <form method="post" action="{FORM_ACTION}" name="ignoreform">
-<table border="0" cellpadding="4" cellspacing="1" width="100%" class="forumline">
+<table border="0" cellpadding="4" cellspacing="1" width="100%" class="forumline table table-sm align-middle">
 	<tr>
 		<th align="center" colspan="3" class="thTop">{L_LIST_IGNORE}</th>
 	</tr>
@@ -25,13 +25,13 @@
 	</script>
 	<!-- BEGIN view -->
 	<tr>
-		<td align="center" width="1%" class="row2"><input type="checkbox" name="list_ignore[]" value="{view.TOPIC_ID}"></td>
+		<td align="center" width="1%" class="row2"><input type="checkbox" name="list_ignore[]" value="{view.TOPIC_ID}" class="form-check-input"></td>
 		<td align="left" nowrap="nowrap" class="row1"<span class="topictitle"><a href="{view.U_VIEW_TOPIC}" class="topictitle">{view.TOPIC_TITLE}</a></span></td>
 		<td align="left" nowrap="nowrap" class="row1"<span class="topictitle"><a href="{view.U_VIEW_FORUM}" class="topictitle">{view.FORUM_NAME}</a></span></td>
 	</tr>
 	<!-- END view -->
 	<tr>
-		<td colspan="2" class="catBottom" align="left"><span class="gensmall"><input type="submit" name="unignore_mark" class="liteoption" value="{L_DELETE_MARK}">&nbsp;<a href="#" onclick="setCheckboxes('ignoreform', true); return false;">{L_MARK_ALL}</a></span></td>
+		<td colspan="2" class="catBottom" align="left"><span class="gensmall"><input type="submit" name="unignore_mark" class="liteoption btn btn-primary btn-sm" value="{L_DELETE_MARK}">&nbsp;<a href="#" onclick="setCheckboxes('ignoreform', true); return false;">{L_MARK_ALL}</a></span></td>
 		<td class="catBottom" align="right"><span class="gensmall"><a href="{VIEW_IGNORE}">{L_LIST_IGNORE}</a></span></td>
 	</tr>
 </table>

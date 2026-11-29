@@ -272,11 +272,44 @@ else
 // The following assigns all _common_ variables that may be used at any point
 // in a template.
 //
+$cookie_notice_enabled = (!isset($board_config['cookie_notice_enabled']) || (string) $board_config['cookie_notice_enabled'] !== '0');
+$forum_favicon_url = isset($board_config['favicon_url']) ? trim($board_config['favicon_url']) : '';
+if ($forum_favicon_url !== '' && (preg_match('/[\x00-\x20]/', $forum_favicon_url) || (preg_match('/^[a-z][a-z0-9+.-]*:/i', $forum_favicon_url) && !preg_match('/^https?:\/\//i', $forum_favicon_url))))
+{
+	$forum_favicon_url = '';
+}
+if ($forum_favicon_url === '')
+{
+	$forum_favicon_url = 'templates/subSilver/images/favicon.svg?v=1.13.1';
+}
+if ($cookie_notice_enabled)
+{
+	$cookie_notice_custom = isset($board_config['cookie_notice_text']) ? trim($board_config['cookie_notice_text']) : '';
+	if ($cookie_notice_custom !== '')
+	{
+		$cookie_notice_text = nl2br(xhtmlspecialchars($cookie_notice_custom));
+	}
+	else
+	{
+		$cookie_notice_text = $lang['Cookie_notice_default_text'];
+	}
+	$template->assign_block_vars('cookie_notice', array(
+		'TEXT' => $cookie_notice_text
+	));
+	$cookie_notice_reopen_enabled = !isset($board_config['cookie_notice_reopen_enabled']) || (string) $board_config['cookie_notice_reopen_enabled'] !== '0';
+	if ($cookie_notice_reopen_enabled)
+	{
+		$template->assign_block_vars('cookie_notice.reopen', array());
+	}
+}
+
 $template->assign_vars(array(
 	'SITENAME' => replace_encoded($board_config['sitename']),
 	'SITENAME_COLOR' => replace_encoded($sitename),
 	'SITE_DESCRIPTION' => replace_encoded($site_description),
 	'PAGE_TITLE' => $page_title,
+	'FAVICON_URL' => xhtmlspecialchars($forum_favicon_url),
+	'FORUM_UI_TEXT_JSON' => forum_ui_text_json(array('Copy_link', 'Copy_post_link_title', 'Copy_post_link_copied', 'Copy_post_link_success_aria', 'Copy_post_link_aria', 'Copy_post_link_prompt', 'Theme_switch_to_light', 'Theme_switch_to_dark', 'Theme_light', 'Theme_dark', 'External_link_warning', 'Mention_users_to_tag')),
     'PRIVATE_MESSAGE_INFO' => $l_privmsgs_text,
 	'PRIVATE_MESSAGE_NEW_FLAG' => $s_privmsg_new,
 	'PRIVMSG_IMG' => $icon_pm,
@@ -320,6 +353,7 @@ $template->assign_vars(array(
 	'L_INDEX_LABEL' => $lang['Forum_index'],
 	'L_REGISTER' => $lang['Register'],
 	'L_PROFILE' => $lang['Profile'],
+	'L_PROFILE_EDIT' => $lang['Profile_edit_short'],
 	'L_SEARCH' => $lang['Search'],
 	'L_PRIVATEMSGS' => $lang['Private_Messages'],
 	'L_MEMBERLIST' => $lang['Memberlist'],
@@ -329,6 +363,13 @@ $template->assign_vars(array(
 	'L_SEARCH_SELF' => $lang['Search_your_posts'],
 	'L_RSSUBMIT' => $lang['Submit'],
 	'L_STATISTICS' => $lang['Statistics'],
+	'L_CANCEL' => $lang['Cancel'],
+	'L_COOKIE_NOTICE_TITLE' => $lang['Cookie_notice_title'],
+	'L_COOKIE_NOTICE_CLOSE' => $lang['Cookie_notice_close'],
+	'L_COOKIE_NOTICE_REOPEN' => $lang['Cookie_notice_reopen'],
+	'L_THEME_TOGGLE' => $lang['Theme_toggle'],
+	'L_THEME_DARK' => $lang['Theme_dark'],
+	'L_YOUTUBE_PLAYER_TITLE' => $lang['Youtube_player_title'],
 	'L_NO_TEXT_SELECTED' => $lang['QuoteSelelectedEmpty'],
 	'L_EMPTY_MESSAGE' => $lang['Empty_message'],
 	'L_PAGE_LOAD_PLEASE_WAIT' => $lang['Page_loading_wait'],
@@ -336,7 +377,11 @@ $template->assign_vars(array(
 
 	'U_STAT' => append_sid("statistics.$phpEx"),
 	'U_INDEX' => append_sid('index.'.$phpEx),
+	'U_CONTACT' => append_sid('contact.'.$phpEx),
+	'L_CONTACT' => $lang['Contact_title'],
 	'U_REGISTER' => append_sid('profile.'.$phpEx.'?mode=register'),
+	'U_PROFILE_VIEW' => append_sid('profile.'.$phpEx.'?mode=viewprofile&amp;u='.$userdata['user_id']),
+	'U_PROFILE_EDIT' => append_sid('profile.'.$phpEx.'?mode=editprofile&amp;sid='.$userdata['session_id']),
 	'U_PROFILE' => append_sid('profile.'.$phpEx.'?mode=editprofile&amp;sid='.$userdata['session_id']),
 	'U_PRIVATEMSGS' => append_sid('privmsg.'.$phpEx.'?folder=inbox'),
 	'U_PRIVATEMSGS_POPUP' => append_sid('privmsg.'.$phpEx.'?mode=newpm'),
@@ -731,7 +776,7 @@ $nav_cat_desc = make_cat_nav_tree($nav_key, $nav_pgm);
 
 if ($nav_cat_desc != '')
 {
-	$nav_cat_desc = $nav_separator . $nav_cat_desc;
+	$nav_cat_desc = '<span class="forum-breadcrumb-segment">' . $nav_separator . $nav_cat_desc . '</span>';
 }
 
 // send to template

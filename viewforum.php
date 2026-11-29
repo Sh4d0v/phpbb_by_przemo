@@ -160,7 +160,7 @@ if ( ($athis > -1) && !empty($tree['data'][$athis]['forum_link']))
 	if ( @preg_match('/Microsoft|WebSTAR|Xitami/', getenv('SERVER_SOFTWARE')) )
 	{
 		header('Refresh: 0; URL=' . $url);
-		echo '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"><html><head><meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"><meta http-equiv="refresh" content="0; url=' . $url . '"><title>' . $lang['Redirect'] . '</title></head><body><div align="center">' . sprintf($lang['Rediect_to'], '<a href="' . $url . '">', '</a>') . '</div></body></html>';
+		echo '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"><html><head><meta http-equiv="Content-Type" content="text/html; charset=iso-8859-2"><meta http-equiv="refresh" content="0; url=' . $url . '"><title>' . $lang['Redirect'] . '</title></head><body><div align="center">' . sprintf($lang['Rediect_to'], '<a href="' . $url . '">', '</a>') . '</div></body></html>';
 	}
 
 	// Behave as per HTTP/1.1 spec for others
@@ -340,7 +340,7 @@ else
 	$topic_days = 0;
 }
 
-$select_topic_days = '<select name="topicdays">';
+$select_topic_days = '<select name="topicdays" id="forum-topic-days" class="form-select w-auto">';
 for($i = 0; $i < count($previous_days); $i++)
 {
 	$selected = ($topic_days == $previous_days[$i]) ? ' selected="selected"' : '';

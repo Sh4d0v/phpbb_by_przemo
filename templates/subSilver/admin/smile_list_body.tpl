@@ -3,7 +3,7 @@
 
 <P>{L_SMILEY_TEXT}</p>
 
-<form method="post" action="{S_SMILEY_ACTION}"><table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline">
+<form method="post" action="{S_SMILEY_ACTION}"><table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline table table-sm align-middle">
 	<tr>
 		<th class="thCornerL">{L_CODE}</th>
 		<th class="thTop">{L_SMILE}</th>
@@ -19,10 +19,10 @@
 	</tr>
 	<!-- END smiles -->
 	<tr>
-		<td class="catBottom" colspan="6" align="center">{S_HIDDEN_FIELDS}<input type="submit" name="add" value="{L_SMILEY_ADD}" class="liteoption">&nbsp;&nbsp;<input class="liteoption" type="submit" name="import_pack" value="{L_IMPORT_PACK}">&nbsp;&nbsp;<input class="liteoption" type="submit" name="export_pack" value="{L_EXPORT_PACK}"></td>
+		<td class="catBottom" colspan="6" align="center">{S_HIDDEN_FIELDS}<input type="submit" name="add" value="{L_SMILEY_ADD}" class="liteoption btn btn-primary btn-sm">&nbsp;&nbsp;<input class="liteoption btn btn-primary btn-sm" type="submit" name="import_pack" value="{L_IMPORT_PACK}">&nbsp;&nbsp;<input class="liteoption btn btn-primary btn-sm" type="submit" name="export_pack" value="{L_EXPORT_PACK}"></td>
 	</tr>
 	<tr>
-		<td class="catBottom" colspan="6" align="center"><input class="liteoption" type="submit" name="mass_pre_add" value="{L_MASS_SMILIES_ADD}">&nbsp;&nbsp;<input type="hidden" name="mode" value="delete_all"><input class="liteoption" type="submit" name="delete_all" value="{DELL_ALL_SMILIES}"></td>
+		<td class="catBottom" colspan="6" align="center"><input class="liteoption btn btn-primary btn-sm" type="submit" name="mass_pre_add" value="{L_MASS_SMILIES_ADD}">&nbsp;&nbsp;<input type="hidden" name="mode" value="delete_all"><input class="liteoption btn btn-primary btn-sm" type="submit" name="delete_all" value="{DELL_ALL_SMILIES}"></td>
 	</tr>
 </table></form>
 <br>

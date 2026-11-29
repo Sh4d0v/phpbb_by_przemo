@@ -31,7 +31,7 @@
 // varies ... give it your best guess!
 //
 
-$lang['ENCODING'] = 'iso-8859-1';
+$lang['ENCODING'] = 'iso-8859-2';
 $lang['DIRECTION'] = 'ltr';
 $lang['DATE_FORMAT'] = 'd M Y'; // This should be changed to the default date format for your language, php date() format
 
@@ -140,6 +140,7 @@ $lang['Search_unanswered'] = 'View unanswered posts';
 
 $lang['Register'] = 'Register';
 $lang['Profile'] = 'Profile';
+$lang['Profile_edit_short'] = 'Edit';
 $lang['Edit_profile'] = 'Edit your profile';
 $lang['Search'] = 'Search';
 $lang['Memberlist'] = 'Memberlist';
@@ -302,7 +303,7 @@ $lang['Flood_Error'] = 'You cannot make another post so soon after your last; pl
 $lang['Empty_subject'] = 'You must specify a subject when posting a new topic.';
 $lang['Empty_message'] = 'You must enter a message when posting.';
 $lang['Forum_locked'] = 'This forum is locked: you cannot post, reply to, or edit topics.';
-$lang['Topic_locked'] = 'This topic is locked: you cannot edit posts or make replies.';
+$lang['Topic_locked'] = 'Closed';
 $lang['No_topic_id'] = 'You must select a topic to reply to';
 $lang['No_valid_mode'] = 'You can only post, reply, edit, or quote messages. Please return and try again.';
 $lang['No_such_post'] = 'There is no such post or topic. Please return and try again.';
@@ -771,6 +772,19 @@ $lang['Welcome'] = 'Welcome';
 $lang['Poll'] = 'Poll';
 $lang['Vote'] = 'Vote';
 $lang['bbcode_y_help'] = 'Font Center: [center]text[/center] (alt+y)';
+$lang['bbcode_left_help'] = 'Align text left: [left]text[/left]';
+$lang['bbcode_right_help'] = 'Align text right: [right]text[/right]';
+$lang['bbcode_justify_help'] = 'Justify text: [justify]text[/justify]';
+$lang['bbcode_strike_help'] = 'Strike through text: [s]text[/s]';
+$lang['bbcode_spoiler_help'] = 'Hidden spoiler: [spoiler]text[/spoiler]';
+$lang['bbcode_youtube_help'] = 'Embed a YouTube video: [youtube]https://www.youtube.com/watch?v=VIDEO_ID[/youtube]';
+$lang['bbcode_spoiler_title'] = 'Spoiler';
+$lang['bbcode_left_label'] = 'Left';
+$lang['bbcode_right_label'] = 'Right';
+$lang['bbcode_justify_label'] = 'Justify';
+$lang['bbcode_strike_label'] = 'S';
+$lang['bbcode_spoiler_label'] = 'Spoiler';
+$lang['bbcode_youtube_label'] = 'YouTube';
 $lang['bbcode_e_help'] = 'Fade text: [fade]some text[/fade] (alt+e)';
 $lang['bbcode_k_help'] = 'Scrolling text: [scroll]text[/scroll] (alt+k)';
 $lang['bbcode_s2_help'] = 'Shadow Color: [shadow=red]text[/shadow] Tip: this makes your text shadowed';
@@ -837,7 +851,6 @@ $lang['Staff'] = 'Staff Site';
 $lang['Admin'] = 'Administrator';
 $lang['Junior'] = 'Junior Admin';
 $lang['Period'] = 'since <b>%d</b> days';
-$lang['Topic_bookmark'] = 'Add this topic to your bookmarks';
 $lang['Day_users'] = 'Users last %s hours:';
 $lang['last_visitors_more'] = 'Full list';
 $lang['search_keywords_error'] = 'You used too many words during attempt to search. Max. you can use: <b>%s</b>.';
@@ -1012,7 +1025,9 @@ $lang['your_post'] = 'Your post:';
 $lang['Reason'] = 'Reason';
 $lang['subject_notify_delete'] = 'Your %s was delete';
 $lang['topic_link'] = "\n\rTopic link: %s";
-$lang['forum_service'] = 'Forum service';
+$lang['forum_service'] = 'System';
+$lang['Mention_PM_Subject'] = 'Mention in a topic';
+		$lang['Mention_PM_Body'] = "User %s mentioned you in the topic %s.\n\nView the post: %s";
 $lang['confirm_report_post'] = 'Are you sure you want to report this post to the Moderator and Administrator?';
 $lang['Accept'] = 'Accept';
 $lang['Reject'] = 'Reject';
@@ -1063,5 +1078,62 @@ $lang['Tell_friend_message_missing'] = 'Enter a message to send.';
 //
 // That's all Folks!
 // -------------------------------------------------
+
+
+$lang['Contact_title'] = 'Contact the administrators';
+$lang['Contact_intro'] = 'Your message will be sent to the forum administrators as a private message.';
+$lang['Contact_name'] = 'Your name';
+$lang['Contact_email'] = 'Email address';
+$lang['Contact_subject'] = 'Subject';
+$lang['Contact_message'] = 'Message';
+$lang['Contact_send'] = 'Send';
+$lang['Contact_captcha_answer'] = 'Calculation answer';
+$lang['Contact_success'] = 'Your message has been sent to the forum administrators.';
+$lang['Contact_error_expired'] = 'The form expired or was submitted too quickly. Reload the page and try again.';
+$lang['Contact_error_required'] = 'Enter a valid name, email address, subject, and message.';
+$lang['Contact_error_limit_check'] = 'The sending limit could not be checked. Please try again later.';
+$lang['Contact_error_rate_limit'] = 'A message was recently sent from this network. Please try again in a minute.';
+$lang['Contact_error_admin_query'] = 'The forum administrator could not be found.';
+$lang['Contact_error_no_admin'] = 'No active forum administrator was found.';
+$lang['Contact_error_limit_save'] = 'The sending limit could not be saved. Please try again later.';
+$lang['Contact_error_pm_send'] = 'The message could not be delivered to the administrator.';
+$lang['SiteMap_saved'] = 'Sitemap settings saved.';
+$lang['Mass_email_unsubscribe_title'] = 'Unsubscribe from bulk email';
+$lang['Mass_email_unsubscribe_confirm'] = 'Do you want to stop receiving future bulk emails from this forum?';
+$lang['Mass_email_unsubscribe_button'] = 'Unsubscribe me';
+$lang['Mass_email_unsubscribe_success'] = 'This address has been unsubscribed from bulk email.';
+$lang['Mass_email_unsubscribe_already'] = 'This address is already unsubscribed from bulk email.';
+$lang['Mass_email_unsubscribe_error'] = 'This link is invalid or has expired.';
+
+// Labels introduced by the responsive subSilver interface and related features.
+$lang['Username_too_long'] = 'Usernames may contain no more than 25 characters.';
+$lang['Cookie_notice_title'] = 'Cookie information';
+$lang['Cookie_notice_close'] = 'Close';
+$lang['Cookie_notice_reopen'] = 'Open cookie information';
+$lang['Cookie_notice_default_text'] = 'This forum uses cookies required to maintain sessions, sign-ins, and saved preferences. If you choose automatic sign-in, a token may be stored for up to 12 months. Blocking cookies may prevent sign-in or limit forum functionality. External content embedded in posts may use cookies set by its provider.';
+$lang['Add_warning'] = 'Add warning';
+$lang['Copy_link'] = 'Link';
+$lang['Copy_post_link_title'] = 'Copy post link';
+$lang['Copy_post_link_copied'] = 'Copied';
+$lang['Copy_post_link_success_aria'] = 'Post link copied';
+$lang['Copy_post_link_aria'] = 'Copy post link';
+$lang['Copy_post_link_prompt'] = 'Copy post link:';
+$lang['Theme_toggle'] = 'Change theme';
+$lang['Theme_switch_to_light'] = 'Switch to light mode';
+$lang['Theme_switch_to_dark'] = 'Switch to dark mode';
+$lang['Theme_light'] = 'Light';
+$lang['Theme_dark'] = 'Dark';
+$lang['External_link_warning'] = 'You are leaving this forum for an external website. Do you want to continue?';
+$lang['Mention_users_to_tag'] = 'Users to mention';
+$lang['Registration_calculation_alt'] = 'Solve the displayed calculation';
+$lang['Registration_calculation_label'] = 'Calculation answer';
+$lang['Registration_email_local_part'] = 'Email address part before @';
+$lang['Registration_email_domain_part'] = 'Email address part after @';
+$lang['Hidden_message_requires_reply'] = 'If you are a registered user, you must reply to this topic to view this hidden message.';
+$lang['Html_lang_code'] = 'en';
+
+
+$lang['Registration_calculation_aria'] = 'Calculate: %s';
+$lang['Youtube_player_title'] = 'YouTube video player';
 
 ?>

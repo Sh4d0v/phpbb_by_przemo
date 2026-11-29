@@ -5,7 +5,7 @@
 <!-- BEGIN links_target_1 -->
 <base target="_blank">
 <!-- END links_target_1 -->
-<table width="100%" cellpadding="2" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="2" cellspacing="1" border="0" class="forumline table table-sm align-middle">
   <tr> 
 	<th class="thCornerL" nowrap="nowrap">&nbsp;{L_POST}&nbsp;</th>
 	<th class="thTop" nowrap="nowrap">&nbsp;{L_AUTHOR}&nbsp;</th>

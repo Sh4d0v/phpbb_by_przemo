@@ -4,7 +4,7 @@
   </tr>
 </table>
 
-<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle">
   <tr> 
 	<th width="35%" class="thCornerL" height="25">&nbsp;{L_USERNAME}&nbsp;</th>
 	<th width="25%" class="thTop">&nbsp;{L_LAST_UPDATE}&nbsp;</th>

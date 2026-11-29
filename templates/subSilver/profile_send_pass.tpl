@@ -5,7 +5,7 @@
 	<td align="left"><span class="nav"><a href="{U_INDEX}" class="nav">{L_INDEX}</a></span></td>
   </tr>
 </table>
-  <table border="0" cellpadding="3" cellspacing="1" width="100%" class="forumline">
+  <table border="0" cellpadding="3" cellspacing="1" width="100%" class="forumline table table-sm align-middle">
 	<tr> 
 	  <th class="thHead" colspan="2" height="25" valign="middle">{L_SEND_PASSWORD}</th>
 	</tr>
@@ -14,14 +14,14 @@
 	</tr>
 	<tr> 
 	  <td class="row1" width="38%"><span class="gen">{L_USERNAME}: *</span></td>
-	  <td class="row2"> <input type="text" class="post" onFocus="Active(this)" onBlur="NotActive(this)" style="width: 200px" name="username" size="25" maxlength="40" value="{USERNAME}"></td>
+	  <td class="row2"> <input type="text" class="post form-control" onFocus="Active(this)" onBlur="NotActive(this)" style="width: 200px" name="username" size="25" maxlength="40" value="{USERNAME}"></td>
 	</tr>
 	<tr> 
 	  <td class="row1"><span class="gen">{L_EMAIL_ADDRESS}: *</span></td>
-	  <td class="row2"> <input type="text" class="post" onFocus="Active(this)" onBlur="NotActive(this)" style="width: 200px" name="email" size="25" maxlength="255" value="{EMAIL}"></td>
+	  <td class="row2"> <input type="text" class="post form-control" onFocus="Active(this)" onBlur="NotActive(this)" style="width: 200px" name="email" size="25" maxlength="255" value="{EMAIL}"></td>
 	</tr>
 	<tr> 
-	  <td class="catBottom" colspan="2" align="center" height="28">{S_HIDDEN_FIELDS} <input type="submit" name="submit" value="{L_SUBMIT}" class="mainoption">&nbsp;&nbsp; <input type="reset" value="{L_RESET}" name="reset" class="liteoption"></td>
+	  <td class="catBottom" colspan="2" align="center" height="28">{S_HIDDEN_FIELDS} <input type="submit" name="submit" value="{L_SUBMIT}" class="mainoption btn btn-primary btn-sm">&nbsp;&nbsp; <input type="reset" value="{L_RESET}" name="reset" class="liteoption btn btn-primary btn-sm"></td>
 	</tr>
   </table>
 </form>

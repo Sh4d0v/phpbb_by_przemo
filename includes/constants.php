@@ -180,6 +180,8 @@ define('JR_ADMIN_TABLE', $table_prefix . 'jr_admin_users');
 define('LOGS_TABLE', $table_prefix . 'logs');
 define('MODULES_TABLE', $table_prefix . 'stats_modules');
 define('MASS_EMAIL', $table_prefix . 'mass_email');
+define('MASS_EMAIL_OPTOUTS', $table_prefix . 'mass_email_optouts');
+define('CONTACT_THROTTLE_TABLE', $table_prefix . 'contact_throttle');
 define('READ_HIST_TABLE', $table_prefix . 'read_history');
 define('POSTS_TABLE', $table_prefix . 'posts');
 define('POSTS_TEXT_TABLE', $table_prefix . 'posts_text');

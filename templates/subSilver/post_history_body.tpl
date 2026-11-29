@@ -5,7 +5,7 @@
 	</tr>
 </table>
 
-<table class="forumline" width="100%" cellspacing="1" cellpadding="3" border="0">
+<table class="forumline table table-sm align-middle" width="100%" cellspacing="1" cellpadding="3" border="0">
 	<tr>
 		<th class="thTop" align="center" colspan="6">{L_POST_HISTORY_TITLE}</th>
 	<tr>

@@ -20,7 +20,7 @@
 
 <form method="post" name="shadow_list" action="{S_ATTACH_ACTION}">
 
-  <table width="100%" align="center" cellpadding="4" cellspacing="1" border="0" class="forumline">
+  <table width="100%" align="center" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 	<tr> 
 	  <td class="catHead" colspan="5" align="center" height="28"><span class="cattitle">{L_SHADOW_TITLE}</span> 
 	  </td>
@@ -35,9 +35,9 @@
 	</tr>
   <!-- BEGIN file_shadow_row -->
     <tr> 
-	  <td class="row2" align="center" valign="middle"><span class="postdetails"><a class="postdetails" href="{file_shadow_row.U_ATTACHMENT}" target="_blank">{file_shadow_row.ATTACH_FILENAME}</a></span></td>
+	  <td class="row2" align="center" valign="middle"><span class="postdetails"><a class="postdetails" href="{file_shadow_row.U_ATTACHMENT}" target="_blank" rel="noopener noreferrer">{file_shadow_row.ATTACH_FILENAME}</a></span></td>
 	  <td class="row1" align="center" valign="middle"><span class="postdetails">{file_shadow_row.ATTACH_COMMENT}</span></td>
-	  <td class="row2" align="center" valign="middle"><input type="checkbox" name="attach_file_list[]" value="{file_shadow_row.ATTACH_ID}"></td>
+	  <td class="row2" align="center" valign="middle"><input type="checkbox" name="attach_file_list[]" value="{file_shadow_row.ATTACH_ID}" class="form-check-input"></td>
 	</tr>
   <!-- END file_shadow_row -->
 	<tr> 
@@ -52,12 +52,12 @@
     <tr> 
 	  <td class="row2" align="center" valign="middle"><span class="postdetails">{table_shadow_row.ATTACH_FILENAME}</span></td>
 	  <td class="row1" align="center" valign="middle"><span class="postdetails">{table_shadow_row.ATTACH_COMMENT}</span></td>
-	  <td class="row2" align="center" valign="middle"><input type="checkbox" name="attach_id_list[]" value="{table_shadow_row.ATTACH_ID}"></td>
+	  <td class="row2" align="center" valign="middle"><input type="checkbox" name="attach_id_list[]" value="{table_shadow_row.ATTACH_ID}" class="form-check-input"></td>
 	</tr>
   <!-- END table_shadow_row -->
 	<tr align="right"> 
 	  <td class="catBottom" colspan="5" height="29">
-	  <input type="submit" name="submit" class="liteoption" value="{L_DELETE_MARKED}"></td>
+	  <input type="submit" name="submit" class="liteoption btn btn-primary btn-sm" value="{L_DELETE_MARKED}"></td>
 	</tr>
 </table>
 {S_HIDDEN}

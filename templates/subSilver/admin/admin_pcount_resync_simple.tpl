@@ -6,7 +6,7 @@
 
 <form name="post" method="post" action="{S_RESYNC_ACTION}">
 
-<table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline">
+<table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline table table-sm align-middle">
 	<tr>
 		<th colspan="2" class="thHead">{L_PAGE_TITLE}</th>
 	</tr>
@@ -15,9 +15,9 @@
 	</tr>
 	<tr>
 	  <td colspan="2" class="catBottom" align="center">
-		<input type="submit" name="submit" value="{L_DO_RESYNC}" class="mainoption">
+		<input type="submit" name="submit" value="{L_DO_RESYNC}" class="mainoption btn btn-primary btn-sm">
 		  
-		<input type="reset" value="{L_RESET}" class="liteoption" name="reset">
+		<input type="reset" value="{L_RESET}" class="liteoption btn btn-primary btn-sm" name="reset">
 	  </td>
 	</tr>
 </table></form>

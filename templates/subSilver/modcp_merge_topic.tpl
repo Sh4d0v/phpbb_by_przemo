@@ -5,7 +5,7 @@
 	  <td align="left" class="nav"><a href="{U_INDEX}" class="nav">{L_INDEX}</a></td>
 	</tr>
   </table>
-  <table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline">
+  <table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 	<tr> 
 	  <th height="25" class="thHead"><b>{MESSAGE_TITLE}</b></th>
 	</tr>
@@ -20,9 +20,9 @@
 			  {MESSAGE_TEXT}</span><br>
 			  <br>
 			  {S_HIDDEN_FIELDS} 
-			  <input class="mainoption" type="submit" name="merge2" value="{L_YES}">
+			  <input class="mainoption btn btn-primary btn-sm" type="submit" name="merge2" value="{L_YES}">
 			  &nbsp;&nbsp; 
-			  <input class="liteoption" type="submit" name="cancel" value="{L_NO}">
+			  <input class="liteoption btn btn-primary btn-sm" type="submit" name="cancel" value="{L_NO}">
 			</td>
 		  </tr>
 		  <tr> 

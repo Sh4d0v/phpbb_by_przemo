@@ -212,6 +212,8 @@ header( 'Content-Type: ' . ( $request ? 'application/json' : 'text/plain') . '; 
 
 if( $mode == 'add' )
 {
+	$flood_msg = false;
+	$shoutbox_banned = false;
 	if ( !$is_auth_send )
 	{
 		$alert = shoutbox_alert($lang['login_to_shoutcast'], 5000);

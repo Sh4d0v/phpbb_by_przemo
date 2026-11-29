@@ -17,12 +17,12 @@ function emoticon(text) {
 
 <table width="100%" border="0" cellspacing="0" cellpadding="10">
 	<tr>
-		<td><table width="100%" border="0" cellspacing="1" cellpadding="4" class="forumline">
+		<td><table width="100%" border="0" cellspacing="1" cellpadding="4" class="forumline table table-sm align-middle">
 			<tr>
 				<th class="thHead" height="25">{L_EMOTICONS}</th>
 			</tr>
 			<tr>
-				<td class="row1" align="center"><table width="100" border="0" cellspacing="0" cellpadding="5">
+				<td class="row1" align="center"><table width="100%" border="0" cellspacing="0" cellpadding="5" class="posting-smilies-grid">
 					<!-- BEGIN smilies_row -->
 					<tr align="center" valign="middle"> 
 						<!-- BEGIN smilies_col -->

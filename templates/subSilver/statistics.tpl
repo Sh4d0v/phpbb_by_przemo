@@ -1,5 +1,5 @@
 <!-- BEGIN main_bottom -->
-<center><span class="copyright">{VERSION_INFO}<br>
+<div class="text-center"><span class="copyright">{VERSION_INFO}<br>
 {INSTALL_INFO}<br>
-{VIEWED_INFO}</span></center>
+{VIEWED_INFO}</span></div>
 <!-- END main_bottom -->

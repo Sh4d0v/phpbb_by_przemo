@@ -29,7 +29,10 @@ if ( !defined('IN_PHPBB') )
 
 global $do_gzip_compress;
 
-define('ADMIN_TPL', true);
+if (!defined('ADMIN_TPL'))
+{
+	define('ADMIN_TPL', true);
+}
 
 //
 // Show the overall footer.

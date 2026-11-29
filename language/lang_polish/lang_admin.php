@@ -76,6 +76,14 @@ $lang['Posts_per_day'] = 'Postów dziennie';
 $lang['Number_topics'] = 'Liczba tematów';
 $lang['Topics_per_day'] = 'Tematów dziennie';
 $lang['Number_users'] = 'Liczba u¿ytkowników';
+$lang['Admin_kpi_overview'] = 'Podsumowanie aktywno&#347;ci forum';
+$lang['Admin_kpi_users'] = 'U&#380;ytkownicy';
+$lang['Admin_kpi_topics'] = 'Tematy';
+$lang['Admin_kpi_posts'] = 'Posty';
+$lang['Admin_kpi_active'] = 'Aktywni u&#380;ytkownicy';
+$lang['Admin_kpi_period'] = 'w ostatnich 30 dniach';
+$lang['Admin_kpi_active_period'] = 'zalogowani w ostatnich 30 dniach';
+
 $lang['Users_per_day'] = 'U¿ytkowników dziennie';
 $lang['Board_started'] = 'Start Forum';
 $lang['Avatar_dir_size'] = 'U¿ycie dysku';
@@ -618,6 +626,7 @@ $lang['sb_count_msg'] = 'Ilo¶æ wy¶wietlanych wiadomo¶ci';
 $lang['sb_text_lenght'] = 'Maksymalna ilo¶æ znaków w wiadomo¶ci';
 $lang['sb_word_lenght'] = 'Maksymalna ilo¶æ znaków w jednym wyrazie';
 $lang['setup_shoutbox'] = 'Ustawienia Shoutboxa';
+$lang['shoutbox_configuration_explain'] = 'W tej sekcji skonfigurujesz dost&#281;p do ShoutBoxa, spos&#243;b wy&#347;wietlania wiadomo&#347;ci oraz ich limity.';
 $lang['shout_size'] = 'Rozmiary ShoutBox\'a';
 $lang['sb_banned_send'] = 'Zabroñ wysy³aæ wiadomo¶ci u¿ytkownikowi';
 $lang['sb_banned_send_e'] = 'Wpisz ID u¿ytkownika, któremu chcesz odebraæ mo¿liwo¶æ wysy³ania wiadomo¶ci do ShoutBox\'a, mo¿esz podaæ kilka, oddziel je przecinkami. Przyk³ad: <b>18, 124</b>';
@@ -839,5 +848,26 @@ $lang['Edit_permissions'] = 'Edycja zezwoleñ';
 //
 // That's all Folks!
 // -------------------------------------------------
+
+
+$lang['Site_Map'] = 'Mapa strony (SiteMap)';
+$lang['Mass_Email_Optouts'] = 'Wypisani z masowej korespondencji';
+
+$lang['Site_Map_title'] = 'Mapa strony (SiteMap)';
+$lang['Site_Map_explain'] = 'Mapa XML zawiera tylko fora i tematy dostêpne dla go¶ci. Google u¿ywa jej jako wskazówki do indeksowania.';
+$lang['Site_Map_question'] = 'Publikowaæ mapê strony?';
+$lang['Site_Map_yes'] = 'Tak';
+$lang['Site_Map_no'] = 'Nie';
+$lang['Site_Map_address'] = 'Adres mapy strony';
+$lang['Site_Map_save'] = 'Zapisz';
+
+$lang['Admin_project_title'] = 'phpBB by Przemo - projekt na GitHubie';
+$lang['Admin_project_intro'] = 'Rozwijasz lub administrujesz forum? Tutaj znajdziesz kod &#378;r&#243;d&#322;owy, dokumentacj&#281; i opublikowane wydania projektu.';
+$lang['Admin_project_repository'] = 'Repozytorium projektu';
+$lang['Admin_project_releases'] = 'Wydania i pliki do pobrania';
+$lang['Admin_shell_title'] = 'Panel Administracyjny';
+$lang['Admin_shell_menu'] = 'Menu';
+$lang['Admin_shell_nav_title'] = 'Menu administracyjne';
+$lang['Admin_shell_main_title'] = 'Zawarto&#347;&#263; panelu administracyjnego';
 
 ?>

@@ -23,6 +23,20 @@ if (!$statistics->result_cache_used)
 
 	$agents = $systems = $browsers = $systems_t = $browsers_t = array();
 	$total_systems = $total_browsers = 0;
+	$agent_icon_titles = array(
+		'icon_windows_10_11.svg' => 'Windows 10 / 11',
+		'icon_macos.svg' => 'macOS',
+		'icon_chromeos.svg' => 'ChromeOS',
+		'icon_ios.svg' => 'iOS / iPadOS',
+		'icon_linux_fedora.svg' => 'Fedora Linux',
+		'icon_linux_mint.svg' => 'Linux Mint',
+		'icon_edge.svg' => 'Microsoft Edge',
+		'icon_brave.svg' => 'Brave',
+		'icon_safari.svg' => 'Safari',
+		'icon_vivaldi.svg' => 'Vivaldi',
+		'icon_samsunginternet.svg' => 'Samsung Internet',
+		'icon_chromium.svg' => 'Chromium',
+	);
 
 	while( $row = $db->sql_fetchrow($result) )
 	{
@@ -31,6 +45,8 @@ if (!$statistics->result_cache_used)
 			$agent = @phpbb_safe_unserialize($row['user_agent']);
 			if ( is_array($agent) )
 			{
+				$agent[0] = isset($agent[0]) ? preg_replace('/\.gif$/i', '.svg', $agent[0]) : 'icon_unknown.svg';
+				$agent[1] = isset($agent[1]) ? preg_replace('/\.gif$/i', '.svg', $agent[1]) : 'icon_unknown.svg';
 				if ( !strpos($agent[0], 'unknown') )
 				{
 					if ( @in_array($agent[0], $systems_t) )
@@ -74,7 +90,7 @@ if (!$statistics->result_cache_used)
 
 		$statistics->do_math(max($systems), $val, array_sum($systems));
 
-		$title = ucwords(str_replace(array('icon_', '.gif', '_'), array('', '', ' | '), $key));
+		$title = isset($agent_icon_titles[$key]) ? $agent_icon_titles[$key] : ucwords(str_replace(array('icon_', '.gif', '.svg', '_'), array('', '', '', ' | '), $key));
 		$template->assign_block_vars('s_loop', array(
 			'CLASS' => $class,
 			'SYSTEM' => $images['images'] . '/user_agent/' . $key . '" title="' . $title . '" alt="' . $title ,
@@ -91,7 +107,7 @@ if (!$statistics->result_cache_used)
 
 		$statistics->do_math(max($browsers), $val, array_sum($browsers));
 
-		$title = ucwords(str_replace(array('icon_', '.gif', '_'), array('', '', ' | '), $key));
+		$title = isset($agent_icon_titles[$key]) ? $agent_icon_titles[$key] : ucwords(str_replace(array('icon_', '.gif', '.svg', '_'), array('', '', '', ' | '), $key));
 		if ( strpos($title, 'Ie"') === 0 ) $title = 'Internet Explorer';
 
 		$template->assign_block_vars('b_loop', array(
@@ -109,13 +125,23 @@ else
 	for ($i = 0; $i < $result_cache->block_num_vars('s_loop'); $i++)
 	{
 		// Method 1: We are assigning the block variables from the result cache to the template. ;)
-		$template->assign_block_vars('s_loop', $result_cache->get_block_array('s_loop', $i));
+		$cached_system = $result_cache->get_block_array('s_loop', $i);
+		if (isset($cached_system['SYSTEM']))
+		{
+			$cached_system['SYSTEM'] = str_replace('.gif"', '.svg"', $cached_system['SYSTEM']);
+		}
+		$template->assign_block_vars('s_loop', $cached_system);
 
 	}
 	for ($i = 0; $i < $result_cache->block_num_vars('b_loop'); $i++)
 	{
 		// Method 1: We are assigning the block variables from the result cache to the template. ;)
-		$template->assign_block_vars('b_loop', $result_cache->get_block_array('b_loop', $i));
+		$cached_browser = $result_cache->get_block_array('b_loop', $i);
+		if (isset($cached_browser['BROWSER']))
+		{
+			$cached_browser['BROWSER'] = str_replace('.gif"', '.svg"', $cached_browser['BROWSER']);
+		}
+		$template->assign_block_vars('b_loop', $cached_browser);
 
 	}
 

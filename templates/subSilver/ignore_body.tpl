@@ -6,7 +6,7 @@
 </table>
 
 <form action="{S_ACTION}" {S_FORM_ENCTYPE} method="post" name="post">
-<table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline table table-sm align-middle">
   <tr> 
 	<th height="25" class="thHead">{L_IGNORE_LIST}</th>
   </tr>
@@ -19,9 +19,9 @@
 		<tr> 
 		  <td class="row1"><span class="gen">{L_USERNAME}:</span></td>
 		  <td class="row2">
-		  	<!--<input type="text" class="post" onFocus="Active(this)" onBlur="NotActive(this)" style="width: 150px" name="ignore_username" size="20" maxlength="100">-->
-			<span class="genmed"><input type="text" onFocus="Active(this)" onBlur="NotActive(this)" class="post" name="username" maxlength="25" size="25" tabindex="1" value="{USERNAME}">&nbsp;<input type="submit" name="usersubmit" value="{L_FIND_USERNAME}" class="liteoption" onClick="window.open('{U_SEARCH_USER}', '_phpbbsearch', 'HEIGHT=250,resizable=yes,WIDTH=400');return false;"></span>&nbsp;&nbsp;</td>
-			<td class="row2" align="center"><input type="submit" name="submit" value="{L_SUBMIT}" class="mainoption"></td>
+			<!--<input type="text" class="post form-control" onFocus="Active(this)" onBlur="NotActive(this)" style="width: 150px" name="ignore_username" size="20" maxlength="100">-->
+			<span class="genmed"><input type="text" onFocus="Active(this)" onBlur="NotActive(this)" class="post form-control" name="username" maxlength="25" size="25" tabindex="1" value="{USERNAME}">&nbsp;<input type="submit" name="usersubmit" value="{L_FIND_USERNAME}" class="liteoption btn btn-primary btn-sm" onClick="window.open('{U_SEARCH_USER}', '_phpbbsearch', 'HEIGHT=250,resizable=yes,WIDTH=400');return false;"></span>&nbsp;&nbsp;</td>
+			<td class="row2" align="center"><input type="submit" name="submit" value="{L_SUBMIT}" class="mainoption btn btn-primary btn-sm"></td>
 		</tr>
 	  </table>
 	</td>

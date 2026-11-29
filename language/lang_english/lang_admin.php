@@ -76,6 +76,14 @@ $lang['Posts_per_day'] = 'Posts per day';
 $lang['Number_topics'] = 'Number of topics';
 $lang['Topics_per_day'] = 'Topics per day';
 $lang['Number_users'] = 'Number of users';
+$lang['Admin_kpi_overview'] = 'Forum activity overview';
+$lang['Admin_kpi_users'] = 'Users';
+$lang['Admin_kpi_topics'] = 'Topics';
+$lang['Admin_kpi_posts'] = 'Posts';
+$lang['Admin_kpi_active'] = 'Active users';
+$lang['Admin_kpi_period'] = 'in the last 30 days';
+$lang['Admin_kpi_active_period'] = 'logged in during the last 30 days';
+
 $lang['Users_per_day'] = 'Users per day';
 $lang['Board_started'] = 'Board started';
 $lang['Avatar_dir_size'] = 'Disk usage';
@@ -94,7 +102,7 @@ $lang['files_list'] = 'Available files: %s';
 $lang['Database_Utilities'] = 'Database Utilities';
 $lang['Restore'] = 'Restore';
 $lang['Backup'] = 'Backup';
-$lang['Backup_explain'] = 'Here you can activate automated database backup. The database will be backed up every 24h from the time of activation. <br /> You can chose how many backups are to be stored on the server. The copies will be stored in the directory /db/db_backup The <b>db_backup</b> directory should have write-permissions activated (chmod 777). <br> Here you can also make a backup “on demand” by clicking the link. <br /> The name of the stored file will be i.e. db_backup_phpbb_psmdowhx_date_30-05-2005.sql.gz. The psmdowhx is a random text, which will protect the file from unwanted visitors.  The directory /db_backup/ is not indexable because it contains the file index.html. <br /> You have the option to disable backup of the search and read_history tables. The table search can be rebuilt using the rebuild tool in the admin panel. The tables search and read_history are the most space consuming tables in the database. The read_history table can not be restored in the same way as the search table.';
+$lang['Backup_explain'] = 'Here you can activate automated database backup. The database will be backed up every 24h from the time of activation. <br /> You can chose how many backups are to be stored on the server. The copies will be stored in the directory /db/db_backup The <b>db_backup</b> directory should have write-permissions activated (chmod 777). <br> Here you can also make a backup "on demand" by clicking the link. <br /> The name of the stored file will be i.e. db_backup_phpbb_psmdowhx_date_30-05-2005.sql.gz. The psmdowhx is a random text, which will protect the file from unwanted visitors.  The directory /db_backup/ is not indexable because it contains the file index.html. <br /> You have the option to disable backup of the search and read_history tables. The table search can be rebuilt using the rebuild tool in the admin panel. The tables search and read_history are the most space consuming tables in the database. The read_history table can not be restored in the same way as the search table.';
 $lang['db_backup_enable'] = 'Enable automatic copy database';
 $lang['db_backup_copies'] = 'Number of copies held';
 $lang['db_backup_tables_search'] = 'Copy search table data';
@@ -619,6 +627,7 @@ $lang['sb_count_msg'] = 'Number of viewed messages';
 $lang['sb_text_lenght'] = 'Max messages letters';
 $lang['sb_word_lenght'] = 'Max word letters';
 $lang['setup_shoutbox'] = 'Shoutbox Configuration';
+$lang['shoutbox_configuration_explain'] = 'Configure ShoutBox access, message display, and message limits in this section.';
 $lang['shout_size'] = 'ShoutBox size';
 $lang['sb_banned_send'] = 'Disallow send messages for user';
 $lang['sb_banned_send_e'] = 'User IDs of users who can\'t send messages to ShoutBox. Separate multiple user IDs with commas, for example: <b>18, 124</b>';
@@ -839,5 +848,26 @@ $lang['Edit_permissions'] = 'Edit forum permissions';
 //
 // That's all Folks!
 // -------------------------------------------------
+
+
+$lang['Site_Map'] = 'Sitemap';
+$lang['Mass_Email_Optouts'] = 'Mass email opt-outs';
+
+$lang['Site_Map_title'] = 'Sitemap';
+$lang['Site_Map_explain'] = 'The XML sitemap contains only forums and topics readable by guests. Google uses it as a discovery hint.';
+$lang['Site_Map_question'] = 'Publish the sitemap?';
+$lang['Site_Map_yes'] = 'Yes';
+$lang['Site_Map_no'] = 'No';
+$lang['Site_Map_address'] = 'Sitemap address';
+$lang['Site_Map_save'] = 'Save';
+
+$lang['Admin_project_title'] = 'phpBB by Przemo - GitHub project';
+$lang['Admin_project_intro'] = 'Developing or administering this forum? Find the source code, documentation, and published releases here.';
+$lang['Admin_project_repository'] = 'Project repository';
+$lang['Admin_project_releases'] = 'Releases and downloads';
+$lang['Admin_shell_title'] = 'Administration panel';
+$lang['Admin_shell_menu'] = 'Menu';
+$lang['Admin_shell_nav_title'] = 'Administration menu';
+$lang['Admin_shell_main_title'] = 'Administration panel content';
 
 ?>

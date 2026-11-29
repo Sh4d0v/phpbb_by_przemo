@@ -11,17 +11,17 @@ function update_rank(newimage)
 <p>{L_RANKS_TEXT}</p>
 <body onload="update_rank('{RANK_ONLOAD}');">
 <form action="{S_RANK_ACTION}" method="post">
-<table width="100%" class="forumline" cellpadding="4" cellspacing="1" border="0" align="center">
+<table width="100%" class="forumline table table-sm align-middle" cellpadding="4" cellspacing="1" border="0" align="center">
 	<tr>
 		<th class="thTop" colspan="2">{L_RANKS_TITLE}</th>
 	</tr>
 	<tr>
 		<td class="row1" width="38%"><span class="gen">{L_RANK_TITLE}</span><span class="gensmall"><br>{L_RANK_TITLE_E}</span></td>
-		<td class="row2"><input type="text" name="title" size="35" maxlength="40" value="{RANK}"></td>
+		<td class="row2"><input type="text" name="title" size="35" maxlength="40" value="{RANK}" class="form-control"></td>
 	</tr>
 	<tr>
 		<td class="row1"><span class="gen">{L_RANK_SPECIAL}</span></td>
-		<td class="row2"><input type="radio" name="special_rank" value="1" {SPECIAL_RANK}>{L_YES} &nbsp;&nbsp;<input type="radio" name="special_rank" value="0" {NOT_SPECIAL_RANK}> {L_NO}</td>
+		<td class="row2"><input type="radio" name="special_rank" value="1" {SPECIAL_RANK} class="form-check-input">{L_YES} &nbsp;&nbsp;<input type="radio" name="special_rank" value="0" {NOT_SPECIAL_RANK} class="form-check-input"> {L_NO}</td>
 	</tr>
 <!-- BEGIN switch_group_rank -->
 	<tr>
@@ -32,14 +32,14 @@ function update_rank(newimage)
 <!-- END switch_group_rank -->
 	<tr>
 		<td class="row1" width="38%"><span class="gen">{L_RANK_MINIMUM}:</span></td>
-		<td class="row2"><input type="text" name="min_posts" size="5" maxlength="10" value="{MINIMUM}"></td>
+		<td class="row2"><input type="text" name="min_posts" size="5" maxlength="10" value="{MINIMUM}" class="form-control"></td>
 	</tr>
 	<tr>
 		<td class="row1" width="38%"><span class="gen">{L_RANK_IMAGE}:</span><br><span class="gensmall">{L_RANK_IMAGE_EXPLAIN}</span></td>
-		<td class="row2"><select name="rank_image" onchange="update_rank(this.options[selectedIndex].value);">{RANK_LIST}</select> &nbsp; <img name="rank_image" src="../images/spacer.gif" border="0" alt=""> &nbsp;</td>
+		<td class="row2"><select name="rank_image" onchange="update_rank(this.options[selectedIndex].value);" class="form-select">{RANK_LIST}</select> &nbsp; <img name="rank_image" src="../images/spacer.gif" border="0" alt=""> &nbsp;</td>
 	</tr>
 	<tr>
-		<td class="catBottom" colspan="2" align="center"><input type="submit" name="submit" value="{L_SUBMIT}" class="mainoption">&nbsp;&nbsp;<input type="reset" value="{L_RESET}" class="liteoption"></td>
+		<td class="catBottom" colspan="2" align="center"><input type="submit" name="submit" value="{L_SUBMIT}" class="mainoption btn btn-primary btn-sm">&nbsp;&nbsp;<input type="reset" value="{L_RESET}" class="liteoption btn btn-primary btn-sm"></td>
 	</tr>
 </table>
 {S_HIDDEN_FIELDS}</form>

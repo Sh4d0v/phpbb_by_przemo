@@ -79,7 +79,6 @@ if ( $board_config['expire'] )
 	$template->assign_block_vars('quick_reply.expire_box', array());
 	$template->assign_vars(array(
 		'L_EXPIRE_Q' => $lang['post_expire_q'],
-		'EXPIRE_2_SELECTED' => ($board_config['expire_value']) ? ' selected="selected"' : '',
 		'L_DAYS' => $lang['Days'])
 	);
 }
@@ -144,6 +143,7 @@ $s_hidden_fields = '<input type="hidden" name="przemo_hash" value="' . przemo_cr
 $template->assign_vars(array(
 	'S_HIDDEN_FIELDS' => $s_hidden_fields,
 	'U_MORE_SMILIES' => append_sid("posting.$phpEx?mode=smilies"),
+	'U_MENTION_ENDPOINT' => append_sid("mention.$phpEx", true),
 	'L_USERNAME' => $lang['Username'],
 	'L_PREVIEW' => $lang['Preview'],
 	'L_OPTIONS' => $lang['Options'],

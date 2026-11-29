@@ -12,11 +12,11 @@
 	}
 </script>
 
-<table border="0" cellspacing="0" cellpadding="0" align="center" width="100%">
+<table border="0" cellspacing="0" cellpadding="0" align="center" width="100%" class="pm-overview-layout">
   <tr> 
-	<td align="right"> 
+	<td class="pm-quota-cell" align="right">
 	  <!-- BEGIN switch_box_size_notice -->
-	  <table width="175" cellspacing="1" cellpadding="2" border="0" class="bodyline">
+	  <table width="175" cellspacing="1" cellpadding="2" border="0" class="bodyline pm-quota">
 		<tr> 
 		  <td colspan="3" width="175" class="row1" nowrap="nowrap"><span class="gensmall">{ATTACH_BOX_SIZE_STATUS}</span></td>
 		</tr>
@@ -37,8 +37,8 @@
 	  </table>
 	  <!-- END switch_box_size_notice -->
 	</td>	
-	<td valign="top" align="center" width="100%"> 
-	  <table height="40" cellspacing="2" cellpadding="2" border="0">
+	<td class="pm-folder-nav-cell" valign="top" align="center" width="100%">
+	<table height="40" cellspacing="2" cellpadding="2" border="0" class="pm-folder-nav">
 		<tr valign="middle"> 
 		  <td>{INBOX_IMG}</td>
 		  <td><span class="cattitle">{INBOX} &nbsp;</span></td>
@@ -51,9 +51,9 @@
 		</tr>
 	  </table>
 	</td>
-	<td align="right"> 
+	<td class="pm-quota-cell" align="right">
 	  <!-- BEGIN switch_box_size_notice -->
-	  <table width="175" cellspacing="1" cellpadding="2" border="0" class="bodyline">
+	  <table width="175" cellspacing="1" cellpadding="2" border="0" class="bodyline pm-quota">
 		<tr> 
 		  <td colspan="3" width="100%" class="row1" nowrap="nowrap"><span class="gensmall">{BOX_SIZE_STATUS}</span></td>
 		</tr>
@@ -80,19 +80,19 @@
 <br clear="all">
 
 <form method="post" name="privmsg_list" action="{S_PRIVMSGS_ACTION}">
-  <table width="100%" cellspacing="2" cellpadding="2" border="0" align="center">
-	<tr> 
+  <table width="100%" cellspacing="2" cellpadding="2" border="0" align="center" class="pm-list-toolbar">
+	<tr class="pm-list-header">
 	  <td align="left" valign="middle">{POST_PM_IMG}</td>
 	  <td align="left" width="100%">&nbsp;<span class="nav"><a href="{U_INDEX}" class="nav">{L_INDEX}</a></span></td>
 	  <td align="right" nowrap="nowrap"><span class="gensmall">{L_DISPLAY_MESSAGES}: 
-		<select name="msgdays">{S_SELECT_MSG_DAYS}
+		<select name="msgdays" class="form-select">{S_SELECT_MSG_DAYS}
 		</select>
-		<input type="submit" value="{L_GO}" name="submit_msgdays" class="liteoption"></span></td>
+		<input type="submit" value="{L_GO}" name="submit_msgdays" class="liteoption btn btn-primary btn-sm"></span></td>
 	</tr>
   </table>
 
-  <table border="0" cellpadding="3" cellspacing="1" width="100%" class="forumline">
-	<tr> 
+  <table border="0" cellpadding="3" cellspacing="1" width="100%" class="forumline pm-list-table table table-sm align-middle">
+	<tr class="pm-list-row">
 	  <th width="5%" height="25" class="thCornerL" nowrap="nowrap">&nbsp;{L_FLAG}&nbsp;</th>
 	  <th width="55%" class="thTop" nowrap="nowrap">&nbsp;{L_SUBJECT}&nbsp;</th>
 	  <th width="20%" class="thTop" nowrap="nowrap">&nbsp;{L_FROM_OR_TO}&nbsp;</th>
@@ -101,11 +101,11 @@
 	</tr>
 	<!-- BEGIN listrow -->
 	<tr> 
-	  <td class="{listrow.ROW_CLASS}" width="5%" align="center" valign="middle"><img src="{listrow.PRIVMSG_FOLDER_IMG}" alt="{listrow.L_PRIVMSG_FOLDER_ALT}" title="{listrow.L_PRIVMSG_FOLDER_ALT}"></td>
-	  <td width="55%" valign="middle" class="{listrow.ROW_CLASS}">{listrow.PRIVMSG_ATTACHMENTS_IMG}<span class="topictitle">&nbsp;<a href="{listrow.U_READ}" class="topictitle">{listrow.SUBJECT}</a></span></td>
-	  <td width="20%" valign="middle" align="center" class="{listrow.ROW_CLASS}"><span class="name">&nbsp;<a href="{listrow.U_FROM_USER_PROFILE}" class="name"{listrow.STYLE}>{listrow.FROM}</a></span></td>
-	  <td width="15%" align="center" valign="middle" class="{listrow.ROW_CLASS}"><span class="postdetails">{listrow.DATE}</span></td>
-	  <td width="5%" align="center" valign="middle" class="{listrow.ROW_CLASS}"><span class="postdetails"><input type="checkbox" name="mark[]2" value="{listrow.S_MARK_ID}"></span></td>
+	  <td class="{listrow.ROW_CLASS} pm-list-flag" data-label="{L_FLAG}" width="5%" align="center" valign="middle"><img src="{listrow.PRIVMSG_FOLDER_IMG}" alt="{listrow.L_PRIVMSG_FOLDER_ALT}" title="{listrow.L_PRIVMSG_FOLDER_ALT}"></td>
+	  <td class="{listrow.ROW_CLASS} pm-list-subject" data-label="{L_SUBJECT}" width="55%" valign="middle">{listrow.PRIVMSG_ATTACHMENTS_IMG}<span class="topictitle">&nbsp;<a href="{listrow.U_READ}" class="topictitle">{listrow.SUBJECT}</a></span></td>
+	  <td class="{listrow.ROW_CLASS}" data-label="{L_FROM}" width="20%" valign="middle" align="center"><span class="name">&nbsp;<a href="{listrow.U_FROM_USER_PROFILE}" class="name"{listrow.STYLE}>{listrow.FROM}</a></span></td>
+	  <td class="{listrow.ROW_CLASS}" data-label="{L_DATE}" width="15%" align="center" valign="middle"><span class="postdetails">{listrow.DATE}</span></td>
+	  <td class="{listrow.ROW_CLASS} pm-list-mark" data-label="{L_MARK}" width="5%" align="center" valign="middle"><span class="postdetails"><input type="checkbox" name="mark[]2" value="{listrow.S_MARK_ID}" class="form-check-input"></span></td>
 	</tr>
 	<!-- END listrow -->
 	<!-- BEGIN switch_no_messages -->
@@ -115,16 +115,16 @@
 	<!-- END switch_no_messages -->
 	<tr> 
 	  <td class="catBottom" colspan="5" height="28" align="right"> {S_HIDDEN_FIELDS} 
-		<input type="submit" name="save" value="{L_SAVE_MARKED}" class="mainoption">
+		<input type="submit" name="save" value="{L_SAVE_MARKED}" class="mainoption btn btn-primary btn-sm">
 		&nbsp; 
-		<input type="submit" name="delete" value="{L_DELETE_MARKED}" class="liteoption">
+		<input type="submit" name="delete" value="{L_DELETE_MARKED}" class="liteoption btn btn-primary btn-sm">
 		&nbsp; 
-		<input type="submit" name="deleteall" value="{L_DELETE_ALL}" class="liteoption">
+		<input type="submit" name="deleteall" value="{L_DELETE_ALL}" class="liteoption btn btn-primary btn-sm">
 	  </td>
 	</tr>
   </table>
 
-  <table width="100%" cellspacing="2" border="0" align="center" cellpadding="2">
+  <table width="100%" cellspacing="2" border="0" align="center" cellpadding="2" class="pm-list-pagination">
 	<tr> 
 	  <td align="left" valign="middle"><span class="nav">{POST_PM_IMG}</span></td>
 	  <td align="left" valign="middle" width="100%"><span class="nav">{PAGE_NUMBER}</span></td>
@@ -133,7 +133,7 @@
   </table>
 </form>
 
-<table width="100%" border="0">
+  <table width="100%" border="0" class="pm-list-jumpbox">
   <tr> 
 	<td align="right" valign="top">{JUMPBOX}</td>
   </tr>

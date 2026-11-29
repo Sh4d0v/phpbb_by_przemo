@@ -1,12 +1,12 @@
  
 <table width="100%" cellspacing="2" cellpadding="2" border="0" align="center">
-  <tr> 
+  <tr class="search-topic-header">
 	<td align="left" valign="bottom"><span class="maintitle">{L_SEARCH_MATCHES}</span><br></td>
   </tr>
 </table>
 
 <table width="100%" cellspacing="2" cellpadding="2" border="0" align="center">
-  <tr> 
+  <tr class="search-topic-row">
 	<td align="left"><span class="nav"><a href="{U_INDEX}" class="nav">{L_INDEX}</a></span></td>
 	<!-- BEGIN new_windows -->
 	<td align="right" nowrap="nowrap"><span class="nav">
@@ -51,7 +51,7 @@ function setCheckboxes(the_form, do_check)
 <form method="post" action="{ignore_topics.U_IGNORE_TOPICS}" name="ignoreform">
 <!-- END ignore_topics -->
 
-<table width="100%" cellpadding="2" cellspacing="1" border="0" class="forumline" align="center">
+<table width="100%" cellpadding="2" cellspacing="1" border="0" class="forumline search-topic-results table table-sm align-middle" align="center">
   <tr> 
 	<th width="4%" height="25" class="thCornerL" nowrap="nowrap">&nbsp;</th>
 	<th class="thTop" nowrap="nowrap">&nbsp;{L_FORUM}&nbsp;</th>
@@ -63,20 +63,20 @@ function setCheckboxes(the_form, do_check)
   </tr>
   <!-- BEGIN searchresults -->
   <tr> 
-	<td class="row1" align="center" valign="middle"><img src="{searchresults.TOPIC_FOLDER_IMG}" alt="{searchresults.L_TOPIC_FOLDER_ALT}" title="{searchresults.L_TOPIC_FOLDER_ALT}"></td>
-	<td class="row1"><span class="forumlink"><a href="{searchresults.U_VIEW_FORUM}" class="forumlink"{searchresults.FORUM_COLOR}>{searchresults.FORUM_NAME}</a></span></td>
-	<td class="{searchresults.ROW}"><span class="topictitle">{searchresults.NEWEST_POST_IMG}{searchresults.TOPIC_TYPE}<a href="{searchresults.U_VIEW_TOPIC}" class="topictitle"{searchresults.TOPIC_COLOR}
+	<td class="row1 search-topic-status" align="center" valign="middle"><img src="{searchresults.TOPIC_FOLDER_IMG}" alt="{searchresults.L_TOPIC_FOLDER_ALT}" title="{searchresults.L_TOPIC_FOLDER_ALT}"></td>
+	<td class="row1 search-topic-forum" data-label="{L_FORUM}"><span class="forumlink"><a href="{searchresults.U_VIEW_FORUM}" class="forumlink"{searchresults.FORUM_COLOR}>{searchresults.FORUM_NAME}</a></span></td>
+	<td class="{searchresults.ROW} search-topic-title" data-label="{L_TOPICS}"><span class="topictitle">{searchresults.NEWEST_POST_IMG}{searchresults.TOPIC_TYPE}<a href="{searchresults.U_VIEW_TOPIC}" class="topictitle"{searchresults.TOPIC_COLOR}
 	<!-- BEGIN title_overlib -->
-	 onMouseOver="return overlib('<left>{searchresults.title_overlib.UNREAD_POSTS}<fieldset><legend><b>{searchresults.title_overlib.L_FIRST_POST}</b></legend>{searchresults.title_overlib.O_TEXT1}</fieldset><!-- BEGIN last --><fieldset><legend><b>{searchresults.title_overlib.L_LAST_POST}</b></legend>{searchresults.title_overlib.last.O_TEXT2}</fieldset><!-- END last --></left>', ol_width=400, ol_offsetx=10, ol_offsety=10, CAPTION, '<center>{searchresults.title_overlib.O_TITLE}</center>')" onMouseOut="nd();"
+	 onMouseOver="return overlib('<left>{searchresults.title_overlib.UNREAD_POSTS}<fieldset><legend><b>{searchresults.title_overlib.L_FIRST_POST}</b></legend>{searchresults.title_overlib.O_TEXT1}</fieldset><!-- BEGIN last --><fieldset><legend><b>{searchresults.title_overlib.L_LAST_POST}</b></legend>{searchresults.title_overlib.last.O_TEXT2}</fieldset><!-- END last --></left>', ol_width=400, ol_offsetx=10, ol_offsety=10, CAPTION, '{searchresults.title_overlib.O_TITLE}')" onMouseOut="nd();"
 	<!-- END title_overlib -->
 	{searchresults.TOPIC_COLOR}>{searchresults.TOPIC_TITLE}</a></span><span class="gensmall">{searchresults.TOPIC_TITLE_E}</span><br><span class="gensmall">{searchresults.GOTO_PAGE}</span></td>
 	<!-- BEGIN it -->
-	<td class="row2" align="center" width="1%"><input type="checkbox" name="list_ignore[]" value="{searchresults.it.TOPIC_ID}"></td>
+	<td class="row2 search-topic-ignore" data-label="{L_IGNORE_TOPICS}" align="center" width="1%"><input type="checkbox" name="list_ignore[]" value="{searchresults.it.TOPIC_ID}" class="form-check-input"></td>
 	<!-- END it -->
-	<td class="row1" align="center" valign="middle"><span class="name">{searchresults.TOPIC_AUTHOR}</span></td>
-	<td class="row2" align="center" valign="middle"><span class="postdetails">{searchresults.REPLIES}</span></td>
-	<td class="row1" align="center" valign="middle"><span class="postdetails">{searchresults.VIEWS}</span></td>
-	<td class="row2" align="center" valign="middle" nowrap="nowrap"><span class="postdetails">{searchresults.LAST_POST_TIME}<br>{searchresults.LAST_POST_AUTHOR} {searchresults.LAST_POST_IMG}</span></td>
+	<td class="row1 search-topic-author" data-label="{L_AUTHOR}" align="center" valign="middle"><span class="name">{searchresults.TOPIC_AUTHOR}</span></td>
+	<td class="row2 search-topic-replies" data-label="{L_REPLIES}" align="center" valign="middle"><span class="postdetails">{searchresults.REPLIES}</span></td>
+	<td class="row1 search-topic-views" data-label="{L_VIEWS}" align="center" valign="middle"><span class="postdetails">{searchresults.VIEWS}</span></td>
+	<td class="row2 search-topic-lastpost" data-label="{L_LASTPOST}" align="center" valign="middle" nowrap="nowrap"><span class="postdetails">{searchresults.LAST_POST_TIME}<br>{searchresults.LAST_POST_AUTHOR} {searchresults.LAST_POST_IMG}</span></td>
   </tr>
   <!-- END searchresults -->
   <tr> 
@@ -94,7 +94,7 @@ function setCheckboxes(the_form, do_check)
 <!-- BEGIN ignore_topics -->
 <table width="100%" cellspacing="2" border="0" align="center">
 	<tr> 
-		<td valign="top" align="left"><span class="gensmall"><input type="submit" name="ignore" class="liteoption" value="{ignore_topics.L_IGNORE_MARK}"><br>&nbsp;<span class="gensmall"><a href="javascript:void(0);" onclick="setCheckboxes('ignoreform', true); return false;">{ignore_topics.L_MARK_ALL}</a></span></span></td>
+		<td valign="top" align="left"><span class="gensmall"><input type="submit" name="ignore" class="liteoption btn btn-primary btn-sm" value="{ignore_topics.L_IGNORE_MARK}"><br>&nbsp;<span class="gensmall"><a href="javascript:void(0);" onclick="setCheckboxes('ignoreform', true); return false;">{ignore_topics.L_MARK_ALL}</a></span></span></td>
 	</tr>
 </table>
 </form>

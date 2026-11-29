@@ -6,7 +6,7 @@
 
 <form method="post" action="{S_DBUTILS_ACTION}" name="tablesForm">
 
-<table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline">
+<table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline table table-sm align-middle">
 	
 <tr>
 	<th class="thCornerL"> &nbsp; &nbsp; </th>
@@ -46,7 +46,7 @@
 <tr>
 	<td class="cat" colspan="6" align="center">
 	{S_HIDDEN_FIELDS}
-	<input type="submit" name="ottimizza" value="{L_START_OPTIMIZE}" class="mainoption">
+	<input type="submit" name="ottimizza" value="{L_START_OPTIMIZE}" class="mainoption btn btn-primary btn-sm">
 	</td>
 </tr>
 </table>

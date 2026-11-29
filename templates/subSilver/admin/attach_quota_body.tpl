@@ -4,7 +4,7 @@
 <p>{L_MANAGE_QUOTAS_EXPLAIN}</p>
 
 <form method="post" action="{S_ATTACH_ACTION}">
-  <table width="99%" align="center" cellpadding="4" cellspacing="1" border="0" class="forumline">
+  <table width="99%" align="center" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 	<tr> 
 	  <td class="catHead" colspan="5" align="center" height="28"><span class="cattitle">{L_MANAGE_QUOTAS_TITLE}</span> 
 	  </td>
@@ -15,12 +15,12 @@
 		<th class="thCornerR">{L_ADD_NEW}</th>
 	</tr>
 	<tr>
-		<td class="row1" align="center" valign="middle"><input type="text" size="20" maxlength="25" name="quota_description" class="post" value=""/></td>
-		<td class="row2" align="center" valign="middle"><input type="text" size="8" maxlength="15" name="add_max_filesize" class="post" value="{MAX_FILESIZE}"> {S_FILESIZE}</td>
-		<td class="row1" align="center" valign="middle"><input type="checkbox" name="add_quota_check"></td>
+		<td class="row1" align="center" valign="middle"><input type="text" size="20" maxlength="25" name="quota_description" class="post form-control" value=""/></td>
+		<td class="row2" align="center" valign="middle"><input type="text" size="8" maxlength="15" name="add_max_filesize" class="post form-control" value="{MAX_FILESIZE}"> {S_FILESIZE}</td>
+		<td class="row1" align="center" valign="middle"><input type="checkbox" name="add_quota_check" class="form-check-input"></td>
 	</tr>
 	<tr align="right">
-	  <td class="catBottom" colspan="5" height="29"> {S_HIDDEN_FIELDS} <input type="submit" name="submit" class="liteoption" value="{L_SUBMIT}"></td>
+	  <td class="catBottom" colspan="5" height="29"> {S_HIDDEN_FIELDS} <input type="submit" name="submit" class="liteoption btn btn-primary btn-sm" value="{L_SUBMIT}"></td>
 	</tr>
 	<tr>
 		<th class="thCornerL">{L_DESCRIPTION}</th>
@@ -34,16 +34,16 @@
       <table width="100%" align="center" cellpadding="0" cellspacing="0" border="0">
 	  <tr>
 		<td class="row1" align="center" valign="middle" width="10%" wrap="nowrap"><b><span class="gensmall"><a href="{limit_row.U_VIEW}" class="gensmall">{L_VIEW}</a></span></b></td>
-		<td class="row1" align="left" valign="middle"><input type="text" size="20" maxlength="25" name="quota_desc_list[]" class="post" value="{limit_row.QUOTA_NAME}"></td>
+		<td class="row1" align="left" valign="middle"><input type="text" size="20" maxlength="25" name="quota_desc_list[]" class="post form-control" value="{limit_row.QUOTA_NAME}"></td>
 	  </tr>
 	  </table>
 	  </td>	
-	  <td class="row2" align="center" valign="middle"><input type="text" size="8" maxlength="15" name="max_filesize_list[]" class="post" value="{limit_row.MAX_FILESIZE}"> {limit_row.S_FILESIZE}</td>
-	  <td class="row1" align="center" valign="middle"><input type="checkbox" name="quota_id_list[]" value="{limit_row.QUOTA_ID}"></td>
+	  <td class="row2" align="center" valign="middle"><input type="text" size="8" maxlength="15" name="max_filesize_list[]" class="post form-control" value="{limit_row.MAX_FILESIZE}"> {limit_row.S_FILESIZE}</td>
+	  <td class="row1" align="center" valign="middle"><input type="checkbox" name="quota_id_list[]" value="{limit_row.QUOTA_ID}" class="form-check-input"></td>
 	</tr>
 <!-- END limit_row -->
 	<tr align="right">
-	  <td class="catBottom" colspan="5" height="29"> <input type="submit" name="submit" class="liteoption" value="{L_SUBMIT}"></td>
+	  <td class="catBottom" colspan="5" height="29"> <input type="submit" name="submit" class="liteoption btn btn-primary btn-sm" value="{L_SUBMIT}"></td>
 	</tr>
 </table>
 </form>
@@ -51,18 +51,18 @@
 <!-- {QUOTA_LIMIT_SETTINGS} -->
 
 <!-- BEGIN switch_quota_limit_desc -->
-<center><h1>{L_QUOTA_LIMIT_DESC}</h1></center>
+<div class="text-center"><h1>{L_QUOTA_LIMIT_DESC}</h1></div>
 
 <table width="99%" cellspacing="0" cellpadding="0" border="0" align="center">
 	<tr>
 		<td align="left" width="49%">
-			<table width="100%" class="forumline" cellspacing="1" cellpadding="4" border="0" align="left">
+			<table width="100%" class="forumline table table-sm align-middle" cellspacing="1" cellpadding="4" border="0" align="left">
 				<tr>
 					<th>{L_ASSIGNED_USERS} - {L_UPLOAD_QUOTA}</th>
 				</tr>
 				<tr>
 					<td class="row1" align="center">
-						<select style="width:99%" name="entries[]" multiple="multiple" size="5">
+						<select style="width:99%" name="entries[]" multiple="multiple" size="5" class="form-select">
 <!-- END switch_quota_limit_desc -->
 						<!-- BEGIN users_upload_row -->
 						<option value="{users_upload_row.USER_ID}">{users_upload_row.USERNAME}</option>
@@ -77,13 +77,13 @@
 			&nbsp;&nbsp;&nbsp;
 		</td>
 		<td align="right" width="49%">
-			<table width="100%" class="forumline" cellspacing="1" cellpadding="4" border="0" align="right">
+			<table width="100%" class="forumline table table-sm align-middle" cellspacing="1" cellpadding="4" border="0" align="right">
 				<tr>
 					<th>{L_ASSIGNED_GROUPS} - {L_UPLOAD_QUOTA}</th>
 				</tr>
 				<tr>
 					<td class="row1" align="center">
-					<select style="width:99%" name="entries[]" multiple="multiple" size="5">
+					<select style="width:99%" name="entries[]" multiple="multiple" size="5" class="form-select">
 <!-- END switch_quota_limit_desc -->
 					<!-- BEGIN groups_upload_row -->
 					<option value="{groups_upload_row.GROUP_ID}">{groups_upload_row.GROUPNAME}</option>
@@ -102,13 +102,13 @@
 	</tr>
 	<tr>
 		<td align="left" width="49%">
-			<table width="100%" class="forumline" cellspacing="1" cellpadding="4" border="0" align="left">
+			<table width="100%" class="forumline table table-sm align-middle" cellspacing="1" cellpadding="4" border="0" align="left">
 				<tr>
 					<th>{L_ASSIGNED_USERS} - {L_PM_QUOTA}</th>
 				</tr>
 				<tr>
 					<td class="row1" align="center">
-						<select style="width:99%" name="entries[]" multiple="multiple" size="5">
+						<select style="width:99%" name="entries[]" multiple="multiple" size="5" class="form-select">
 <!-- END switch_quota_limit_desc -->
 						<!-- BEGIN users_pm_row -->
 						<option value="{users_pm_row.USER_ID}">{users_pm_row.USERNAME}</option>
@@ -123,13 +123,13 @@
 			&nbsp;&nbsp;&nbsp;
 		</td>
 		<td align="right" width="49%">
-			<table width="100%" class="forumline" cellspacing="1" cellpadding="4" border="0" align="right">
+			<table width="100%" class="forumline table table-sm align-middle" cellspacing="1" cellpadding="4" border="0" align="right">
 				<tr>
 					<th>{L_ASSIGNED_GROUPS} - {L_PM_QUOTA}</th>
 				</tr>
 				<tr>
 					<td class="row1" align="center">
-					<select style="width:99%" name="entries[]" multiple="multiple" size="5">
+					<select style="width:99%" name="entries[]" multiple="multiple" size="5" class="form-select">
 <!-- END switch_quota_limit_desc -->
 					<!-- BEGIN groups_pm_row -->
 					<option value="{groups_pm_row.GROUP_ID}">{groups_pm_row.GROUPNAME}</option>

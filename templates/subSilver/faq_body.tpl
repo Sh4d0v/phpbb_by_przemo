@@ -5,7 +5,7 @@
 	</tr>
 </table>
 
-<table class="forumline" width="100%" cellspacing="1" cellpadding="3" border="0" align="center">
+<table class="forumline table table-sm align-middle" width="100%" cellspacing="1" cellpadding="3" border="0" align="center">
 	<tr>
 		<th class="thHead">{L_FAQ_TITLE}</th>
 	</tr>
@@ -28,7 +28,7 @@
 <br clear="all">
 
 <!-- BEGIN faq_block -->
-<table class="forumline" width="100%" cellspacing="1" cellpadding="3" border="0" align="center">
+<table class="forumline table table-sm align-middle" width="100%" cellspacing="1" cellpadding="3" border="0" align="center">
 	<tr> 
 		<td class="catHead" height="28" align="center"><span class="cattitle">{faq_block.BLOCK_TITLE}</span></td>
 	</tr>

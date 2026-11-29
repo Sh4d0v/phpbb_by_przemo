@@ -159,7 +159,7 @@ if ( $row = $db->sql_fetchrow($result) )
 		{
 			if ( count($orig_word) )
 			{
-				$message = str_replace('\"', '"', substr(@preg_replace('#(\>(((?>([^><]+|(?R)))*)\<))#se', "@preg_replace(\$orig_word, \$replacement_word_html, '\\0')", '>' . $message . '<'), 1, -1));
+				$message = preg_replace_html_text($orig_word, $replacement_word_html, $message);
 			}
 		}
 		else

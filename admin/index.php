@@ -197,6 +197,10 @@ elseif( isset($HTTP_GET_VARS['pane']) && $HTTP_GET_VARS['pane'] == 'right' )
 	$template->assign_vars(array(
 		"L_WELCOME" => $lang['Welcome_phpBB'],
 		"L_ADMIN_INTRO" => $lang['Admin_intro'],
+		"L_ADMIN_PROJECT_TITLE" => $lang['Admin_project_title'],
+		"L_ADMIN_PROJECT_INTRO" => $lang['Admin_project_intro'],
+		"L_ADMIN_PROJECT_REPOSITORY" => $lang['Admin_project_repository'],
+		"L_ADMIN_PROJECT_RELEASES" => $lang['Admin_project_releases'],
 		"L_FORUM_STATS" => $lang['Forum_stats'],
 		"L_WHO_IS_ONLINE" => $lang['Who_is_Online'],
 		"L_USERNAME" => $lang['Username'],
@@ -211,6 +215,13 @@ elseif( isset($HTTP_GET_VARS['pane']) && $HTTP_GET_VARS['pane'] == 'right' )
 		"L_TOPICS_PER_DAY" => $lang['Topics_per_day'],
 		"L_NUMBER_USERS" => $lang['Number_users'],
 		"L_USERS_PER_DAY" => $lang['Users_per_day'],
+		"L_ADMIN_KPI_OVERVIEW" => $lang['Admin_kpi_overview'],
+		"L_ADMIN_KPI_USERS" => $lang['Admin_kpi_users'],
+		"L_ADMIN_KPI_TOPICS" => $lang['Admin_kpi_topics'],
+		"L_ADMIN_KPI_POSTS" => $lang['Admin_kpi_posts'],
+		"L_ADMIN_KPI_ACTIVE" => $lang['Admin_kpi_active'],
+		"L_ADMIN_KPI_PERIOD" => $lang['Admin_kpi_period'],
+		"L_ADMIN_KPI_ACTIVE_PERIOD" => $lang['Admin_kpi_active_period'],
 		"L_BOARD_STARTED" => $lang['Board_started'],
 		"L_AVATAR_DIR_SIZE" => $lang['Avatar_dir_size'],
 		"L_DB_SIZE" => $lang['Database_size'],
@@ -289,6 +300,23 @@ elseif( isset($HTTP_GET_VARS['pane']) && $HTTP_GET_VARS['pane'] == 'right' )
 	$total_posts = get_db_stat('postcount');
 	$total_users = get_db_stat('usercount');
 	$total_topics = get_db_stat('topiccount');
+	$recent_period_start = CR_TIME - (30 * 86400);
+	$recent_stats_sql = array(
+		'users' => "SELECT COUNT(*) AS total FROM " . USERS_TABLE . " WHERE user_id <> " . ANONYMOUS . " AND user_regdate >= " . $recent_period_start,
+		'topics' => "SELECT COUNT(*) AS total FROM " . TOPICS_TABLE . " WHERE topic_time >= " . $recent_period_start,
+		'posts' => "SELECT COUNT(*) AS total FROM " . POSTS_TABLE . " WHERE post_time >= " . $recent_period_start,
+		'active' => "SELECT COUNT(*) AS total FROM " . USERS_TABLE . " WHERE user_id <> " . ANONYMOUS . " AND user_session_time >= " . $recent_period_start);
+	$recent_stats = array();
+	foreach ($recent_stats_sql as $stat_name => $stat_sql)
+	{
+		if (!$stat_result = $db->sql_query($stat_sql))
+		{
+			message_die(GENERAL_ERROR, 'Could not obtain recent forum statistics.', '', __LINE__, __FILE__, $stat_sql);
+		}
+		$stat_row = $db->sql_fetchrow($stat_result);
+		$recent_stats[$stat_name] = ($stat_row && isset($stat_row['total'])) ? intval($stat_row['total']) : 0;
+		$db->sql_freeresult($stat_result);
+	}
 
 	$start_date = create_date($board_config['default_dateformat'], $board_config['board_startdate'], $board_config['board_timezone']);
 
@@ -545,6 +573,10 @@ elseif( isset($HTTP_GET_VARS['pane']) && $HTTP_GET_VARS['pane'] == 'right' )
 		"NUMBER_OF_POSTS" => $total_posts,
 		"NUMBER_OF_TOPICS" => $total_topics,
 		"NUMBER_OF_USERS" => $total_users,
+		"ADMIN_RECENT_USERS" => $recent_stats['users'],
+		"ADMIN_RECENT_TOPICS" => $recent_stats['topics'],
+		"ADMIN_RECENT_POSTS" => $recent_stats['posts'],
+		"ADMIN_ACTIVE_USERS" => $recent_stats['active'],
 		"START_DATE" => $start_date,
 		"POSTS_PER_DAY" => $posts_per_day,
 		"TOPICS_PER_DAY" => $topics_per_day,
@@ -615,7 +647,7 @@ elseif( isset($HTTP_GET_VARS['pane']) && $HTTP_GET_VARS['pane'] == 'right' )
 				$colored_username = color_username($onlinerow_reg[$i]['user_level'], $onlinerow_reg[$i]['user_jr'], $onlinerow_reg[$i]['user_id'], $username);
 				$username = $colored_username[0];
 
-				if( $onlinerow_reg[$i]['user_allow_viewonline'] || $userdata['user_level'] == ADMIN )
+				if( !empty($onlinerow_reg[$i]['user_allow_viewonline']) || $userdata['user_level'] == ADMIN )
 				{
 					$registered_users++;
 					$hidden = FALSE;
@@ -833,6 +865,19 @@ elseif( isset($HTTP_GET_VARS['pane']) && $HTTP_GET_VARS['pane'] == 'right' )
 }
 else
 {
+	$admin_favicon_url = isset($board_config['favicon_url']) ? trim($board_config['favicon_url']) : '';
+	if ($admin_favicon_url !== '' && (preg_match('/[\x00-\x20]/', $admin_favicon_url) || (preg_match('/^[a-z][a-z0-9+.-]*:/i', $admin_favicon_url) && !preg_match('/^https?:\/\//i', $admin_favicon_url))))
+	{
+		$admin_favicon_url = '';
+	}
+	if ($admin_favicon_url === '')
+	{
+		$admin_favicon_url = '../templates/subSilver/images/favicon.svg?v=1.13.1';
+	}
+	elseif (!preg_match('/^(https?:\/\/|\/|\.\.\/)/i', $admin_favicon_url))
+	{
+		$admin_favicon_url = '../' . $admin_favicon_url;
+	}
 	//
 	// Generate frameset
 	//
@@ -842,7 +887,15 @@ else
 
 	$template->assign_vars(array(
 		"S_FRAME_NAV" => append_sid("index.$phpEx?pane=left"),
-		"S_FRAME_MAIN" => append_sid("index.$phpEx?pane=right"))
+		"S_FRAME_MAIN" => append_sid("index.$phpEx?pane=right"),
+		"FAVICON_URL" => xhtmlspecialchars($admin_favicon_url),
+		"HTML_LANG_CODE" => $lang['Html_lang_code'],
+		"S_CONTENT_ENCODING" => $lang['ENCODING'],
+		"L_ADMIN_SHELL_TITLE" => $lang['Admin_shell_title'],
+		"L_ADMIN_SHELL_MENU" => $lang['Admin_shell_menu'],
+		"L_ADMIN_SHELL_NAV_TITLE" => $lang['Admin_shell_nav_title'],
+		"L_ADMIN_SHELL_MAIN_TITLE" => $lang['Admin_shell_main_title'],
+		"S_VERSION" => isset($board_config['version']) ? htmlspecialchars((string) $board_config['version'], ENT_QUOTES, 'UTF-8') : '1.13.1')
 	);
 
 	header ("Expires: " . gmdate("D, d M Y H:i:s", CR_TIME) . " GMT");

@@ -5,7 +5,7 @@
 	  <td align="left"><span class="nav"><a href="{U_INDEX}" class="nav">{L_INDEX}</a>{NAV_CAT_DESC}</span></td>
 	</tr>
   </table>
-  <table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline">
+  <table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 	<tr> 
 	  <th height="25" class="thHead" colspan="3" nowrap="nowrap">{L_SPLIT_TOPIC}</th>
 	</tr>
@@ -15,7 +15,7 @@
 	<tr> 
 	  <td class="row1" nowrap="nowrap"><span class="gen">{L_SPLIT_SUBJECT}</span></td>
 	  <td class="row2" colspan="2"><span class="courier"> 
-		<input type="text" size="35" style="width: 350px" maxlength="100" name="subject" class="post2" onFocus="Active(this)" onBlur="NotActive(this)">
+		<input type="text" size="35" style="width: 350px" maxlength="100" name="subject" class="post2 form-control" onFocus="Active(this)" onBlur="NotActive(this)">
 		</span></td>
 	</tr>
 	<tr> 
@@ -27,10 +27,10 @@
 		<table width="60%" cellspacing="0" cellpadding="0" border="0" align="center">
 		  <tr> 
 			<td width="50%" align="center"> 
-			  <input class="liteoption" type="submit" name="split_type_all" value="{L_SPLIT_POSTS}">
+			  <input class="liteoption btn btn-primary btn-sm" type="submit" name="split_type_all" value="{L_SPLIT_POSTS}">
 			</td>
 			<td width="50%" align="center"> 
-			  <input class="liteoption" type="submit" name="split_type_beyond" value="{L_SPLIT_AFTER}">
+			  <input class="liteoption btn btn-primary btn-sm" type="submit" name="split_type_beyond" value="{L_SPLIT_AFTER}">
 			</td>
 		  </tr>
 		</table>
@@ -68,10 +68,10 @@
 		<table width="60%" cellspacing="0" cellpadding="0" border="0" align="center">
 		  <tr> 
 			<td width="50%" align="center"> 
-			  <input class="liteoption" type="submit" name="split_type_all" value="{L_SPLIT_POSTS}">
+			  <input class="liteoption btn btn-primary btn-sm" type="submit" name="split_type_all" value="{L_SPLIT_POSTS}">
 			</td>
 			<td width="50%" align="center"> 
-			  <input class="liteoption" type="submit" name="split_type_beyond" value="{L_SPLIT_AFTER}">
+			  <input class="liteoption btn btn-primary btn-sm" type="submit" name="split_type_beyond" value="{L_SPLIT_AFTER}">
 			  {S_HIDDEN_FIELDS} </td>
 		  </tr>
 		</table>

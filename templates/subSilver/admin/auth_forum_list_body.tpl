@@ -4,7 +4,7 @@
 
 <form method="post" action="{S_FORUM_ACTION}">
 
-<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline" align="center">
+<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle" align="center">
 <tr>
 	<th class="thLeft" colspan="{INC_SPAN}" width="75%">{L_FORUM}</th>
 		<!-- BEGIN forum_auth_titles -->
@@ -42,18 +42,18 @@
     <tr>
         <td class="catBottom" align="center" colspan="{INC_SPAN_ALL}">
             <!-- BEGIN buttons_edit -->
-                <input type="submit" value="{buttons_edit.SAVE}" class="liteoption" name="save">
+                <input type="submit" value="{buttons_edit.SAVE}" class="liteoption btn btn-primary btn-sm" name="save">
                 &nbsp; &nbsp;
-                <input type="submit" value="{buttons_edit.CANCEL}" class="liteoption" name="cancel">
+                <input type="submit" value="{buttons_edit.CANCEL}" class="liteoption btn btn-primary btn-sm" name="cancel">
             <!-- END buttons_edit -->
             <!-- BEGIN buttons_custom -->
-                <input type="submit" value="{buttons_custom.EDIT}" class="liteoption" name="edit">
+                <input type="submit" value="{buttons_custom.EDIT}" class="liteoption btn btn-primary btn-sm" name="edit">
             <!-- END buttons_custom -->
         </td></tr>
 </table>
 <!-- BEGIN forums_shadow -->
 <br />
-<table width="100%" cellpadding="7" cellspacing="1" border="0" class="forumline" align="center">
+<table width="100%" cellpadding="7" cellspacing="1" border="0" class="forumline table table-sm align-middle" align="center">
   <tr>
     <th class="thLeft" width="75%" colspan="7">{forums_shadow.L_FORUMS_SHADOW}</th>
   </tr>

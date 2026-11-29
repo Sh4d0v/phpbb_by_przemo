@@ -160,9 +160,10 @@ function notify_delete($post_id, $topic_id, $user_id, $notify_user, $reason, $in
 	return;
 }
 
-function send_forum_pm($user_to_id, $nd_subject, $nd_message)
+function send_forum_pm($user_to_id, $nd_subject, $nd_message, $user_from_id = ANONYMOUS)
 {
-	global $board_config, $lang, $db, $phpbb_root_path, $phpEx, $html_entities_match, $html_entities_replace;
+	global $board_config, $lang, $db, $phpbb_root_path, $phpEx, $html_entities_match, $html_entities_replace, $user_ip;
+	$user_to_id = intval($user_to_id);
 
 	$sql = "SELECT *
 		FROM " . USERS_TABLE . " 
@@ -173,14 +174,18 @@ function send_forum_pm($user_to_id, $nd_subject, $nd_message)
 		return;
 	}
 	$to_userdata = $db->sql_fetchrow($result);
+	if (!$to_userdata)
+	{
+		return false;
+	}
 
 	require_once($phpbb_root_path . 'includes/bbcode.'.$phpEx);
 	require_once($phpbb_root_path . 'includes/functions_post.'.$phpEx);
 
 	$bbcode_uid = make_bbcode_uid();
-	$nd_message = str_replace("'", "''", $nd_message);
-
 	$nd_message = prepare_message(trim($nd_message), 0, 1, 1, $bbcode_uid);
+	$escaped_subject = $db->sql_escape($nd_subject);
+	$escaped_message = $db->sql_escape($nd_message);
 
 	$msg_time = CR_TIME;
 
@@ -216,7 +221,7 @@ function send_forum_pm($user_to_id, $nd_subject, $nd_message)
 	}
 
 	$sql_info = "INSERT INTO " . PRIVMSGS_TABLE . " (privmsgs_type, privmsgs_subject, privmsgs_from_userid, privmsgs_to_userid, privmsgs_date, privmsgs_ip, privmsgs_enable_html, privmsgs_enable_bbcode, privmsgs_enable_smilies, privmsgs_attach_sig)
-		VALUES (" . PRIVMSGS_NEW_MAIL . ", '" . str_replace("\'", "''", $nd_subject) . "', " . ANONYMOUS . ", " . $to_userdata['user_id'] . ", $msg_time, '$user_ip', 0, 1, 1, 1)";
+		VALUES (" . PRIVMSGS_NEW_MAIL . ", '" . $escaped_subject . "', " . intval($user_from_id) . ", " . $to_userdata['user_id'] . ", $msg_time, '$user_ip', 0, 1, 1, 1)";
 
 	if ( !($result = $db->sql_query($sql_info, BEGIN_TRANSACTION)) )
 	{
@@ -226,7 +231,7 @@ function send_forum_pm($user_to_id, $nd_subject, $nd_message)
 	$privmsg_sent_id = $db->sql_nextid();
 
 	$sql = "INSERT INTO " . PRIVMSGS_TEXT_TABLE . " (privmsgs_text_id, privmsgs_bbcode_uid, privmsgs_text)
-		VALUES ($privmsg_sent_id, '" . $bbcode_uid . "', '" . str_replace("\'", "''", $nd_message) . "')";
+		VALUES ($privmsg_sent_id, '" . $bbcode_uid . "', '" . $escaped_message . "')";
 
 	if ( !$db->sql_query($sql, END_TRANSACTION) )
 	{
@@ -241,102 +246,303 @@ function send_forum_pm($user_to_id, $nd_subject, $nd_message)
 		return;
 	}
 
-	return;
+	return true;
 }
 
-function user_agent($agent)
+function user_agent($agent, $client_hints = '', $client_platform = '')
 {
-	$agent_tst = ' ' . strtolower($agent);
-	$sa = $ba = '';
+	$agent_tst = strtolower((string) $agent);
+	$client_platform_tst = strtolower(trim((string) $client_platform, " \t\n\r\0\x0B\"'"));
+	$sa = 'unknown';
+	$ba = 'unknown';
 
-	if (strpos($agent_tst, 'windows') || strpos($agent_tst, 'win9') || strpos($agent_tst, 'win32') || strpos($agent_tst, 'nt 5.') || strpos($agent_tst, 'nt 6.') || strpos($agent_tst, 'nt 4') )
+	// Modern browsers reduce operating-system details in User-Agent.
+	// Windows 10 and 11 usually both report NT 10.0, so keep them as one family.
+	if (strpos($agent_tst, 'windows phone') !== false)
 	{
-		$sa = (strpos($agent_tst, 'windows 9') || strpos($agent_tst, 'nt 4') || strpos($agent_tst, 'windows') || strpos($agent_tst, 'win32')) ? 'windows_98_nt_2000' : $sa;
-		$sa = (strpos($agent_tst, 'nt 5.') || strpos($agent_tst, 'nt 7.') || strpos($agent_tst, 'nt 8.') ) ? 'windows_xp_2003' : $sa;
-		$sa = (strpos($agent_tst, 'nt 6.0')) ? 'windows_vista' : $sa; // Dodano dla Visty
-		$sa = (strpos($agent_tst, 'nt 6.1')) ? 'windows_7' : $sa; // Dodano 7
-		$sa = (strpos($agent_tst, 'nt 6.2')) ? 'windows_8' : $sa; // win 8
-		$sa = (strpos($agent_tst, 'nt 6.3')) ? 'windows_8' : $sa; // win 8.1
-		$sa = (strpos($agent_tst, 'nt 6.4')) ? 'windows_8' : $sa; // win 8.1
-		$sa = (strpos($agent_tst, 'nt 5.0')) ? 'windows_98_nt_2000' : $sa;
-		$sa = (strpos($agent_tst, 'windows ce') || strpos($agent_tst, 'pda') || strpos($agent_tst, 'PPC') || strpos($agent_tst, 'Windows Mobile')) ? 'windows_ce' : $sa; // Win CE 1+2
+		$sa = 'windows_98_nt_2000';
 	}
-	else
+	elseif (strpos($agent_tst, 'windows ce') !== false || strpos($agent_tst, 'windows mobile') !== false || strpos($agent_tst, 'pda') !== false || strpos($agent_tst, 'ppc') !== false)
 	{
-		$sa = (strpos($agent_tst, 'linux')) ? 'linux' : $sa;
-		$sa = (strpos($agent_tst, 'suse')) ? 'linux_suse' : $sa;
-		$sa = (strpos($agent_tst, 'knoppix')) ? 'linux_knoppix' : $sa;
-		$sa = (strpos($agent_tst, 'turbolinux')) ? 'linux_turbolinux' : $sa;
-		$sa = (strpos($agent_tst, 'slackware')) ? 'linux_slackware' : $sa;
-		$sa = (strpos($agent_tst, 'gentoo')) ? 'linux_gentoo' : $sa;
-		$sa = (strpos($agent_tst, 'lycoris')) ? 'linux_lycoris' : $sa;
-		$sa = (strpos($agent_tst, 'debian')) ? 'linux_debian' : $sa;
-		$sa = (strpos($agent_tst, 'redhat')) ? 'linux_redhat' : $sa;
-		$sa = (strpos($agent_tst, 'archlinux')) ? 'linux_arch' : $sa;
-		$sa = (strpos($agent_tst, 'ubuntu')) ? 'linux_ubuntu' : $sa;
-		$sa = (strpos($agent_tst, 'kubuntu')) ? 'linux_kubuntu' : $sa; // dodano Kubuntu
-		$sa = (strpos($agent_tst, 'bsd')) ? 'linux_freebsd' : $sa; // I know, sorry :)
-		$sa = (strpos($agent_tst, 'openbsd')) ? 'linux_openbsd' : $sa; // dodano OpenDsd
-		$sa = (strpos($agent_tst, 'mandriva')) ? 'linux_mandriva' : $sa; // dodano Mandrive
-		$sa = (strpos($agent_tst, 'android')) ? 'android' : $sa;
+		$sa = 'windows_98_nt_2000';
 	}
-	if ( $sa == '')
+	elseif (strpos($agent_tst, 'cros ') !== false || strpos($agent_tst, 'chrome os') !== false || strpos($client_platform_tst, 'chrome os') !== false || strpos($client_platform_tst, 'chromeos') !== false)
 	{
-		$sa = (strpos($agent_tst, 'mac')) ? 'macos' : $sa;
-		$sa = (strpos($agent_tst, 'aix')) ? 'aix' : $sa;
-		$sa = (strpos($agent_tst, 'lindows')) ? 'lindows' : $sa;
-		$sa = (strpos($agent_tst, 'amiga')) ? 'amiga' : $sa;
-		$sa = (strpos($agent_tst, 'athe')) ? 'athe' : $sa;
-		$sa = (strpos($agent_tst, 'beos')) ? 'beos' : $sa;
-		$sa = (strpos($agent_tst, 'zeta')) ? 'beos' : $sa;
-		$sa = (strpos($agent_tst, 'BlueEyed')) ? 'beos' : $sa;
-		$sa = (strpos($agent_tst, 'nextstep')) ? 'nextstep' : $sa;
-		$sa = (strpos($agent_tst, 'warp')) ? 'warp' : $sa;
-		$sa = (strpos($agent_tst, 'qnx')) ? 'qnx' : $sa;
-		$sa = (strpos($agent_tst, 'risc')) ? 'risc' : $sa;
-		$sa = (strpos($agent_tst, 'solaris') || strpos($agent_tst, 'sunos')) ? 'solaris' : $sa; // Dodano SunOS
-		$sa = (strpos($agent_tst, 'unix')) ? 'unix' : $sa;
-		$sa = (strpos($agent_tst, 'macos')) ? 'macos' : $sa;
-		$sa = (strpos($agent_tst, 'mac os')) ? 'macos' : $sa;
-		$sa = (strpos($agent_tst, 'playstation')) ? 'playstation' : $sa;
-		$sa = (strpos($agent_tst, 'symbian')) ? 'symbian' : $sa;
-		$sa = (strpos($agent_tst, 'j2me') || strpos($agent_tst, 'midp')) ? 'symbian' : $sa; // Dodano dla Symbiana
-		$sa = ($sa == '' && strpos($agent_tst, 'win9') || strpos($agent_tst, 'win3') || strpos($agent_tst, 'windows') ) ? 'windows_98_nt_2000' : $sa;
+		$sa = 'chromeos';
+	}
+	elseif (strpos($agent_tst, 'android') !== false || $client_platform_tst == 'android')
+	{
+		$sa = 'android';
+	}
+	elseif (strpos($agent_tst, 'windows nt 11.') !== false || strpos($agent_tst, 'windows 11') !== false || strpos($agent_tst, 'windows nt 10.0') !== false || strpos($agent_tst, 'windows nt 6.4') !== false)
+	{
+		$sa = 'windows_10_11';
+	}
+	elseif (strpos($agent_tst, 'windows nt 6.3') !== false || strpos($agent_tst, 'windows nt 6.2') !== false)
+	{
+		$sa = 'windows_8';
+	}
+	elseif (strpos($agent_tst, 'windows nt 6.1') !== false)
+	{
+		$sa = 'windows_7';
+	}
+	elseif (strpos($agent_tst, 'windows nt 6.0') !== false)
+	{
+		$sa = 'windows_vista';
+	}
+	elseif (strpos($agent_tst, 'windows nt 5.2') !== false || strpos($agent_tst, 'windows nt 5.1') !== false)
+	{
+		$sa = 'windows_xp_2003';
+	}
+	elseif (strpos($agent_tst, 'windows') !== false || strpos($agent_tst, 'win32') !== false || strpos($agent_tst, 'win9') !== false)
+	{
+		$sa = 'windows_98_nt_2000';
+	}
+	elseif (strpos($agent_tst, 'iphone') !== false || strpos($agent_tst, 'ipad') !== false || strpos($agent_tst, 'ipod') !== false || $client_platform_tst == 'ios' || $client_platform_tst == 'ipados')
+	{
+		$sa = 'ios';
+	}
+	elseif (strpos($agent_tst, 'macintosh') !== false || strpos($agent_tst, 'mac os') !== false || strpos($agent_tst, 'macos') !== false || $client_platform_tst == 'macos')
+	{
+		$sa = 'macos';
+	}
+	elseif (strpos($agent_tst, 'freebsd') !== false)
+	{
+		$sa = 'linux_freebsd';
+	}
+	elseif (strpos($agent_tst, 'linux') !== false || $client_platform_tst == 'linux')
+	{
+		$sa = 'linux';
+		if (strpos($agent_tst, 'kubuntu') !== false || strpos($agent_tst, 'ubuntu') !== false)
+		{
+			$sa = 'linux_ubuntu';
+		}
+		elseif (strpos($agent_tst, 'archlinux') !== false)
+		{
+			$sa = 'linux_arch';
+		}
+		elseif (strpos($agent_tst, 'debian') !== false)
+		{
+			$sa = 'linux_debian';
+		}
+		elseif (strpos($agent_tst, 'linux mint') !== false)
+		{
+			$sa = 'linux_mint';
+		}
+		elseif (strpos($agent_tst, 'fedora') !== false)
+		{
+			$sa = 'linux_fedora';
+		}
+		elseif (strpos($agent_tst, 'gentoo') !== false)
+		{
+			$sa = 'linux_gentoo';
+		}
+		elseif (strpos($agent_tst, 'knoppix') !== false)
+		{
+			$sa = 'linux_knoppix';
+		}
+		elseif (strpos($agent_tst, 'lycoris') !== false)
+		{
+			$sa = 'linux_lycoris';
+		}
+		elseif (strpos($agent_tst, 'redhat') !== false)
+		{
+			$sa = 'linux_redhat';
+		}
+		elseif (strpos($agent_tst, 'slackware') !== false)
+		{
+			$sa = 'linux_slackware';
+		}
+		elseif (strpos($agent_tst, 'suse') !== false)
+		{
+			$sa = 'linux_suse';
+		}
+		elseif (strpos($agent_tst, 'turbolinux') !== false)
+		{
+			$sa = 'linux_turbolinux';
+		}
+	}
+	elseif (strpos($agent_tst, 'openbsd') !== false)
+	{
+		$sa = 'unix';
+	}
+	elseif (strpos($agent_tst, 'aix') !== false)
+	{
+		$sa = 'aix';
+	}
+	elseif (strpos($agent_tst, 'amiga') !== false)
+	{
+		$sa = 'amiga';
+	}
+	elseif (strpos($agent_tst, 'athe') !== false)
+	{
+		$sa = 'athe';
+	}
+	elseif (strpos($agent_tst, 'beos') !== false || strpos($agent_tst, 'zeta') !== false || strpos($agent_tst, 'blueeyed') !== false)
+	{
+		$sa = 'beos';
+	}
+	elseif (strpos($agent_tst, 'lindows') !== false)
+	{
+		$sa = 'lindows';
+	}
+	elseif (strpos($agent_tst, 'nextstep') !== false)
+	{
+		$sa = 'nextstep';
+	}
+	elseif (strpos($agent_tst, 'playstation') !== false)
+	{
+		$sa = 'unknown';
+	}
+	elseif (strpos($agent_tst, 'symbian') !== false || strpos($agent_tst, 'j2me') !== false || strpos($agent_tst, 'midp') !== false)
+	{
+		$sa = 'symbian';
+	}
+	elseif (strpos($agent_tst, 'solaris') !== false || strpos($agent_tst, 'sunos') !== false)
+	{
+		$sa = 'solaris';
+	}
+	elseif (strpos($agent_tst, 'warp') !== false)
+	{
+		$sa = 'warp';
+	}
+	elseif (strpos($agent_tst, 'qnx') !== false)
+	{
+		$sa = 'qnx';
+	}
+	elseif (strpos($agent_tst, 'risc') !== false)
+	{
+		$sa = 'risc';
+	}
+	elseif (strpos($agent_tst, 'unix') !== false || strpos($agent_tst, 'bsd') !== false)
+	{
+		$sa = 'unix';
+	}
+	elseif ($client_platform_tst == 'windows')
+	{
+		$sa = 'windows_10_11';
 	}
 
-	$ba = (strpos($agent_tst, 'mozilla')) ? 'mozilla' : $ba;
-	$ba = (strpos($agent_tst, 'msie')) ? 'ie' : $ba;
-	$ba = (strpos($agent_tst, 'msie 7.0')) ? 'ie7' : $ba; // IE7
-	$ba = (strpos($agent_tst, 'msie 8.0')) ? 'ie8' : $ba; // IE8
-	$ba = (strpos($agent_tst, 'iemobile')) ? 'iem' : $ba; // IE Mobile
-	$ba = (strpos($agent_tst, 'netscape')) ? 'netscape' : $ba;
-	$ba = (strpos($agent_tst, 'opera')) ? 'opera' : $ba;
-	$ba = (strpos($agent_tst, 'opera mobi')) ? 'operam' : $ba; // Opera Mobi
-	$ba = (strpos($agent_tst, 'kameleon')) ? 'kameleon' : $ba; // kameleon
-	$ba = (strpos($agent_tst, 'konqueror')) ? 'konqueror' : $ba;
-	$ba = (strpos($agent_tst, 'galeon')) ? 'galeon' : $ba;
-	$ba = (strpos($agent_tst, 'firefox')) ? 'firefox' : $ba;
-	$ba = (strpos($agent_tst, 'netsprint')) ? 'netsprint' : $ba;
-	$ba = (strpos($agent_tst, 'firebird')) ? 'firebird' : $ba;
-	$ba = (strpos($agent_tst, 'links')) ? 'links' : $ba;
-	$ba = (strpos($agent_tst, 'lynx')) ? 'lynx' : $ba; // Dodano Lynx
-	$ba = (strpos($agent_tst, 'dillo')) ? 'dillo' : $ba;
-	$ba = (strpos($agent_tst, 'omniweb')) ? 'omniweb' : $ba;
-	$ba = (strpos($agent_tst, 'avant')) ? 'avant' : $ba;
-	$ba = (strpos($agent_tst, 'myie2')) ? 'myie2' : $ba;
-	$ba = (strpos($agent_tst, 'seamonkey')) ? 'seamonkey' : $ba;
-	$ba = (strpos($agent_tst, 'maxthon')) ? 'maxthon' : $ba;
-	$ba = (strpos($agent_tst, 'netfront')) ? 'nf35' : $ba; // NetFront
-	$ba = (strpos($agent_tst, 'chrome')) ? 'chrome' : $ba; // Chrome Google
-	$ba = (strpos($agent_tst, 'minefield')) ? 'minefield' : $ba; // minefield
-	$ba = (strpos($agent_tst, 'shiretoko')) ? 'shiretoko' : $ba; // shiretoko
+	// Check distinctive tokens before Chrome, Safari and Mozilla compatibility tokens.
+	if (strpos($agent_tst, 'brave/') !== false || preg_match('/"brave"\s*;\s*v\s*=/i', (string) $client_hints))
+	{
+		$ba = 'brave';
+	}
+	elseif (preg_match('/"microsoft edge"\s*;\s*v\s*=/i', (string) $client_hints) || preg_match('/(?:edg|edga|edgios|edge)\/[0-9]/i', (string) $agent))
+	{
+		$ba = 'edge';
+	}
+	elseif (preg_match('/"opera"\s*;\s*v\s*=/i', (string) $client_hints) || strpos($agent_tst, 'opera mini') !== false || strpos($agent_tst, 'opera mobi') !== false || strpos($agent_tst, 'opera') !== false || preg_match('/(?:opr|opt)\/[0-9]/i', (string) $agent))
+	{
+		$ba = 'opera';
+	}
+	elseif (strpos($agent_tst, 'samsungbrowser/') !== false)
+	{
+		$ba = 'samsunginternet';
+	}
+	elseif (strpos($agent_tst, 'vivaldi/') !== false)
+	{
+		$ba = 'vivaldi';
+	}
+	elseif (strpos($agent_tst, 'seamonkey') !== false)
+	{
+		$ba = 'seamonkey';
+	}
+	elseif (strpos($agent_tst, 'firefox/') !== false || strpos($agent_tst, 'fxios/') !== false || strpos($agent_tst, 'fennec/') !== false)
+	{
+		$ba = 'firefox';
+	}
+	elseif (strpos($agent_tst, 'crios/') !== false)
+	{
+		$ba = 'chrome';
+	}
+	elseif (strpos($agent_tst, 'chromium/') !== false)
+	{
+		$ba = 'chromium';
+	}
+	elseif (strpos($agent_tst, 'chrome/') !== false)
+	{
+		$ba = 'chrome';
+	}
+	elseif (strpos($agent_tst, 'safari/') !== false)
+	{
+		$ba = 'safari';
+	}
+	elseif (strpos($agent_tst, 'msie 8.0') !== false)
+	{
+		$ba = 'ie8';
+	}
+	elseif (strpos($agent_tst, 'msie') !== false || strpos($agent_tst, 'trident/') !== false || strpos($agent_tst, 'iemobile') !== false)
+	{
+		$ba = 'ie';
+	}
+	elseif (strpos($agent_tst, 'netscape') !== false)
+	{
+		$ba = 'netscape';
+	}
+	elseif (strpos($agent_tst, 'kameleon') !== false)
+	{
+		$ba = 'mozilla';
+	}
+	elseif (strpos($agent_tst, 'konqueror') !== false)
+	{
+		$ba = 'konqueror';
+	}
+	elseif (strpos($agent_tst, 'galeon') !== false)
+	{
+		$ba = 'galeon';
+	}
+	elseif (strpos($agent_tst, 'netsprint') !== false)
+	{
+		$ba = 'netsprint';
+	}
+	elseif (strpos($agent_tst, 'firebird') !== false)
+	{
+		$ba = 'firebird';
+	}
+	elseif (strpos($agent_tst, 'links') !== false)
+	{
+		$ba = 'links';
+	}
+	elseif (strpos($agent_tst, 'lynx') !== false)
+	{
+		$ba = 'links';
+	}
+	elseif (strpos($agent_tst, 'dillo') !== false)
+	{
+		$ba = 'dillo';
+	}
+	elseif (strpos($agent_tst, 'omniweb') !== false)
+	{
+		$ba = 'omniweb';
+	}
+	elseif (strpos($agent_tst, 'avant') !== false)
+	{
+		$ba = 'avant';
+	}
+	elseif (strpos($agent_tst, 'myie2') !== false)
+	{
+		$ba = 'myie2';
+	}
+	elseif (strpos($agent_tst, 'maxthon') !== false)
+	{
+		$ba = 'maxthon';
+	}
+	elseif (strpos($agent_tst, 'netfront') !== false)
+	{
+		$ba = 'unknown';
+	}
+	elseif (strpos($agent_tst, 'minefield') !== false || strpos($agent_tst, 'shiretoko') !== false)
+	{
+		$ba = 'firefox';
+	}
+	elseif (strpos($agent_tst, 'mozilla') !== false)
+	{
+		$ba = 'mozilla';
+	}
 
-	$ba = ($ba == '') ? 'unknown' : $ba;
-	$sa = ($sa == '') ? 'unknown' : $sa;
-
-	return array('icon_' . $sa . '.gif', 'icon_' . $ba . '.gif', $agent);
+	return array('icon_' . $sa . '.svg', 'icon_' . $ba . '.svg', $agent);
 }
-
 function bbencode_strip($text, $uid)
 {
 	// pad it with a space so we can distinguish between FALSE and matching the 1st char (index 0).

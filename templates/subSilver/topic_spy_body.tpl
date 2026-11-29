@@ -6,7 +6,7 @@
 	</tr>
 </table>
 
-<table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 	<tr>
 		<th class="thTop" nowrap="nowrap">{L_FORUM}</th>
 		<th class="thTop" nowrap="nowrap">{L_TOPIC_TITLE}</th>
@@ -24,7 +24,7 @@
 	</tr>
 	<!-- END spy_row -->
 	<tr>
-		<td class="catHead" colspan="2" align="left"><span class="genmed"><input type="text" name="username" value="{SEARCHED_USERNAME}" class="post" size="12" style="font-weight: bold;"> <input type="submit" name="submit" value="{L_SEARCH}" class="mainoption"></span></td>
+		<td class="catHead" colspan="2" align="left"><span class="genmed"><input type="text" name="username" value="{SEARCHED_USERNAME}" class="post form-control" size="12" style="font-weight: bold;"> <input type="submit" name="submit" value="{L_SEARCH}" class="mainoption btn btn-primary btn-sm"></span></td>
 		<td class="catHead" colspan="3" align="right"><span class="nav"><a href="{U_INDEX}" class="nav">{L_INDEX}</a></span></td>
 	</tr>
 </table>

@@ -7,12 +7,12 @@
         <td><span class="genmed"><b>{INFO_MESSAGE}</b></span></td>
         <td align="right" nowrap="nowrap"><span class="genmed">{L_SELECT_SORT_METHOD}:&nbsp;{S_MODE_SELECT}&nbsp;&nbsp;
                                                              {L_ORDER}&nbsp;{S_ORDER_SELECT}&nbsp;&nbsp; <input type="submit" name="submit" value="{L_SUBMIT}" 
-                                                              class="liteoption"></span></td>
+                                                              class="liteoption btn btn-primary btn-sm"></span></td>
   </tr>
 </table>
 	<!-- END there_are_users -->
 
-<table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline table table-sm align-middle">
   <tr> 
         <th height="25" class="thCornerL" nowrap="nowrap">#</th>
         <th class="thTop" nowrap="nowrap">{L_USERNAME}</th>

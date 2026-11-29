@@ -27,7 +27,7 @@
 // $nav_separator : used in the navigation sentence : ie Forum Index -> MainCat -> Forum -> Topic
 // --------------
 //--------------------------------------------------------------------------------------------------
-$nav_separator = ' &raquo;&nbsp;';
+$nav_separator = ' <span class="forum-breadcrumb-separator" aria-hidden="true">&rsaquo;</span> ';
 
 // $tree : designed to get all the hierarchy
 //	indexes :
@@ -298,7 +298,32 @@ function var_adds(&$arr, $allowed_array, $space_clean = 'false')
 
 function xhtmlspecialchars($s)
 {
-    return htmlspecialchars($s, ENT_COMPAT | ENT_HTML401, "ISO-8859-1");
+    // PHP no longer supports ISO-8859-2 as an htmlspecialchars() charset.
+    // Escape HTML metacharacters while preserving the forum's existing byte
+    // encoding, including UTF-8 emoji, for the page's declared charset.
+    return strtr((string) $s, array(
+        '&' => '&amp;',
+        '<' => '&lt;',
+        '>' => '&gt;',
+        '"' => '&quot;'
+    ));
+}
+
+function forum_ui_text_json($keys)
+{
+	global $lang;
+	$text = array();
+	foreach ($keys as $key)
+	{
+		if (isset($lang[$key]))
+		{
+			// Language entries may use numeric HTML entities for the legacy ISO-8859-2 pages.
+			// Decode as UTF-8 before JSON encoding; json_encode then emits non-ASCII as \\u escapes.
+			$text[$key] = html_entity_decode((string) $lang[$key], ENT_QUOTES, 'UTF-8');
+		}
+	}
+	$json = json_encode($text, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+	return is_string($json) ? xhtmlspecialchars($json) : '{}';
 }
 
 function get_object_lang($cur, $field)
@@ -931,7 +956,7 @@ function make_cat_nav_tree($cur, $pgm = '', $nav_class = 'nav')
 
 		if ( !empty($field_name) )
 		{
-			$res = '<a href="' . append_sid('./' . $pgm_name . (($field_name != '') ? "?$param_type=$param_value" : '')) . '" class="' . $nav_class . '">' . $field_name . '</a>' . (($res != '') ? $nav_separator . $res : '');
+			$res = '<span class="forum-breadcrumb-item"><a href="' . append_sid('./' . $pgm_name . (($field_name != '') ? "?$param_type=$param_value" : '')) . '" class="' . $nav_class . '">' . $field_name . '</a></span>' . (($res != '') ? '<span class="forum-breadcrumb-segment">' . $nav_separator . $res . '</span>' : '');
 		}
 
 		// find parent object
@@ -1662,6 +1687,25 @@ function obtain_word_list(&$orig_word, &$replacement_word, &$replacement_word_ht
 }
 
 
+// Apply regular-expression replacements to rendered text nodes without touching
+// HTML tags or evaluating a replacement string as PHP code.
+function preg_replace_html_text($pattern, $replacement, $string)
+{
+	$wrapped = ">" . $string . "<";
+	$result = preg_replace_callback('#>([^<>]*)<#s', function($matches) use ($pattern, $replacement)
+	{
+		$text = preg_replace($pattern, $replacement, $matches[1]);
+		return ">" . (($text === null) ? $matches[1] : $text) . "<";
+	}, $wrapped);
+
+	if ($result === null)
+	{
+		return $string;
+	}
+
+	return str_replace('\"', '"', substr($result, 1, -1));
+}
+
 // Filter supplied string on supplied bad words, except for users with moderator
 // privilege, who get to see the original bad words highlighted instead
 function replace_bad_words(&$orig_word, &$replacement_word, &$string)
@@ -2078,7 +2122,7 @@ function redirect($url)
 	if ( @preg_match('/Microsoft|WebSTAR|Xitami/', getenv('SERVER_SOFTWARE')) )
 	{
 		header('Refresh: 0; URL=' . $server_protocol . $server_name . $server_port . $script_name . $url);
-		echo '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"><html><head><meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"><meta http-equiv="refresh" content="0; url=' . $server_protocol . $server_name . $server_port . $script_name . $url . '"><title>Redirect</title></head><body><div align="center">If your browser does not support meta redirection please click <a href="' . $server_protocol . $server_name . $server_port . $script_name . $url . '">HERE</a> to be redirected</div></body></html>';
+		echo '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"><html><head><meta http-equiv="Content-Type" content="text/html; charset=iso-8859-2"><meta http-equiv="refresh" content="0; url=' . $server_protocol . $server_name . $server_port . $script_name . $url . '"><title>Redirect</title></head><body><div align="center">If your browser does not support meta redirection please click <a href="' . $server_protocol . $server_name . $server_port . $script_name . $url . '">HERE</a> to be redirected</div></body></html>';
 		exit;
 	}
 
@@ -2451,10 +2495,18 @@ function confirm($confirm_lang, $address, $sid = '')
 function replace_encoded($text)
 {
 	global $lang;
-	return ($lang['ENCODING'] == 'iso-8859-2') ? $text : str_replace(
-		array('ê', 'ó', '±', '¶', '³', '¿', '¼', 'æ', 'ñ', 'Ê', 'Ó', '¡', '¦', '£', '¯', '¬', 'Æ', 'Ñ'),
+	$text = ($lang['ENCODING'] == 'iso-8859-2') ? $text : str_replace(
+		array('?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?'),
 		array('e', 'o', 'a', 's', 'l', 'z', 'z', 'c', 'n', 'E', 'O', 'A', 'S', 'L', 'Z', 'Z', 'C', 'N'), $text
 	);
+
+	// Recover Unicode numeric references that were double-escaped by older subject handling.
+	return preg_replace_callback('/&amp;(#(?:[0-9]+|x[0-9a-f]+);)/i', function ($matches)
+	{
+		preg_match('/^#(x?)([0-9a-f]+);$/i', $matches[1], $entity);
+		$codepoint = ($entity[1] !== '') ? hexdec($entity[2]) : (int) $entity[2];
+		return ($codepoint > 255 && $codepoint <= 0x10FFFF) ? '&' . $matches[1] : $matches[0];
+	}, $text);
 }
 
 function sql_cache($mode, $file, $data = '')

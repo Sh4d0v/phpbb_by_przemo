@@ -1,13 +1,18 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html dir="{S_CONTENT_DIRECTION}">
+<!doctype html>
+<html dir="{S_CONTENT_DIRECTION}" data-bs-theme="dark" data-forum-ui-text="{FORUM_UI_TEXT_JSON}">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 {META}
 <meta http-equiv="Content-Type" content="text/html; charset={S_CONTENT_ENCODING}" >
-<link rel="stylesheet" href="../templates/subSilver/{T_HEAD_STYLESHEET}" type="text/css">
+<link rel="icon" href="{FAVICON_URL}">
+<link rel="shortcut icon" href="{FAVICON_URL}">
+<link rel="stylesheet" href="../templates/subSilver/bootstrap/bootstrap.min.css" type="text/css">
+<link rel="stylesheet" href="../templates/subSilver/{T_HEAD_STYLESHEET}?v=20261129a" type="text/css">
+<link rel="stylesheet" href="../templates/subSilver/admin/admin-bootstrap.css" type="text/css">
 <style type="text/css">
 <!--
-p, td		{ font-size : 11; }
-h1,h2		{ font-family: "Trebuchet MS", Verdana, Arial, Helvetica, sans-serif; font-size : 19px; font-weight : bold; text-decoration : none; line-height : 100%; color : #000000;}
+p, td		{ font-size : 0.9rem; }
+h1,h2		{ font-family: "Trebuchet MS", Verdana, Arial, Helvetica, sans-serif; font-size : 1.2rem; font-weight : bold; text-decoration : none; line-height : 1.2; color : var(--admin-text);}
 -->
 </style>
 <script language="Javascript" type="text/javascript">
@@ -24,7 +29,7 @@ var csecure = '{COOKIE_SECURE}';
 <script language="JavaScript" type="text/javascript" src="../images/jsscripts.js"></script>
 <title>{SITENAME} - {L_PHPBB_ADMIN}</title>
 </head>
-<body bgcolor="{T_BODY_BGCOLOR}" text="{T_BODY_TEXT}" link="{T_BODY_LINK}" vlink="{T_BODY_VLINK}">
+<body class="admin-page" bgcolor="{T_BODY_BGCOLOR}" text="{T_BODY_TEXT}" link="{T_BODY_LINK}" vlink="{T_BODY_VLINK}">
 
 <a name="top"></a>
 

@@ -4,7 +4,7 @@
   </tr>
 </table>
 
-<table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline table table-sm align-middle">
   <tr>
         <th class="thTop">{L_USERNAME}</th>
         <th class="thTop">{L_FORUMS}</th>

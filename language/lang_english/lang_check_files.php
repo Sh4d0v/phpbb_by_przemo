@@ -40,7 +40,7 @@ $lang['users'] = 'Users';
 $lang['all'] = 'All';
 $lang['sync_explain'] = '(This operation can take more time and much load server for huge databases!)';
 $lang['back'] = 'Back';
-$lang['CF_back'] = 'Back to CheckFiles';
+$lang['CF_back'] = 'Check again';
 $lang['users_wrong_posts'] = 'Users with wrong post count';
 $lang['non_exists_posters'] = 'Non exists posters';
 $lang['non_exists_topic_authors'] = 'Non exists topic authors';
@@ -82,4 +82,10 @@ $lang['Missing_table_fields'] = 'In table "%s" missing column';
 $lang['Missing_field'] = 'In table: %s missing column';
 $lang['Missing_inserts'] = 'In table: %s missing insert';
 $lang['sync_unread_pms'] = 'Unread pms';
+
+$lang['checking_files'] = 'Files being checked: %s';
+$lang['check_again'] = 'Check again';
+$lang['invalid_repair_request'] = 'Invalid repair request. Reload the report and try again.';
+$lang['cf_check_address'] = 'Check address';
+$lang['cf_cookie_secure'] = 'Secure cookies';
 ?>

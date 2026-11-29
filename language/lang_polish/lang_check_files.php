@@ -39,7 +39,7 @@ $lang['users'] = 'U¿ytkownicy';
 $lang['all'] = 'Wszystkie';
 $lang['sync_explain'] = '(Przy du¿ych bazach danych, ta czynno¶æ mo¿e trwaæ bardzo d³ugo i znacznie obci±¿yæ serwer!)';
 $lang['back'] = 'Powrót';
-$lang['CF_back'] = 'Powrót do CheckFiles';
+$lang['CF_back'] = 'Sprawd¼ jeszcze raz';
 $lang['users_wrong_posts'] = 'U¿ytkowników z niew³a¶ciw± ilo¶ci± postów';
 $lang['non_exists_posters'] = 'Nieistniej±cych autorów postów';
 $lang['non_exists_topic_authors'] = 'Nieistniej±cych autorów tematów';
@@ -81,4 +81,10 @@ $lang['Missing_table_fields'] = 'W tabeli "%s" brak kolumn';
 $lang['Missing_field'] = 'W tabeli: %s brak kolumn';
 $lang['Missing_inserts'] = 'W tabeli: %s brak wpisów';
 $lang['sync_unread_pms'] = 'Nieprzeczytane PW';
+
+$lang['checking_files'] = 'Sprawdzanych plik&#243;w: %s';
+$lang['check_again'] = 'Sprawd&#378; jeszcze raz';
+$lang['invalid_repair_request'] = 'Nieprawid&#322;owe &#380;&#261;danie naprawy. Od&#347;wie&#380; raport i spr&#243;buj ponownie.';
+$lang['cf_check_address'] = 'Adres testowy';
+$lang['cf_cookie_secure'] = 'Bezpieczne ciasteczka';
 ?>

@@ -107,7 +107,12 @@ function smtpmail($mail_to, $subject, $message, $headers = '')
 
 	// Ok we have error checked as much as we can to this point let's get on
 	// it already.
-	if( !$socket = @fsockopen($board_config['smtp_host'], 25, $errno, $errstr, 20) )
+	$smtp_port = isset($board_config['smtp_port']) ? (int) $board_config['smtp_port'] : 25;
+	if ($smtp_port < 1 || $smtp_port > 65535)
+	{
+		$smtp_port = 25;
+	}
+	if( !$socket = @fsockopen($board_config['smtp_host'], $smtp_port, $errno, $errstr, 20) )
 	{
 		message_die(GENERAL_ERROR, "Could not connect to smtp host : $errno : $errstr", "", __LINE__, __FILE__);
 	}

@@ -90,7 +90,7 @@ for($i = 0; $i < count($custom_fields[0]); $i++)
 	}
 }
 
-$select_sort_mode = '<select name="mode">';
+$select_sort_mode = '<select name="mode" id="memberlist-sort-mode" class="form-select">';
 for($i = 0; $i < count($mode_types_text); $i++)
 {
 	if($mode_types_text[$i] != '')
@@ -101,7 +101,7 @@ for($i = 0; $i < count($mode_types_text); $i++)
 }
 $select_sort_mode .= '</select>';
 
-$select_sort_order = '<select name="order">';
+$select_sort_order = '<select name="order" class="form-select">';
 if($sort_order == 'ASC')
 {
 	$select_sort_order .= '<option value="ASC" selected="selected">' . $lang['Sort_Ascending'] . '</option><option value="DESC">' . $lang['Sort_Descending'] . '</option>';
@@ -155,6 +155,7 @@ if ( $board_config['cllogin'] )
 
 $template->assign_vars(array(
 	'L_SELECT_SORT_METHOD' => $lang['Select_sort_method'],
+	'L_AVATAR' => $lang['Avatar'],
 	'L_EMAIL' => $lang['Email'],
 	'L_WEBSITE' => $lang['Website'],
 	'L_FROM' => $l_from,
@@ -170,7 +171,7 @@ $template->assign_vars(array(
 	'S_ORDER_SELECT' => $select_sort_order,
 	'S_MODE_ACTION' => append_sid("memberlist.$phpEx"),
 	'U_STAFF' => ($board_config['staff_enable']) ? '<a href="' . append_sid("staff.$phpEx") . '" class="nav">' . $lang['Staff'] . '</a>' : '',
-	'U_SEARCH_USERS' => '<a href="' . append_sid("seeker.$phpEx") . '" class="nav">' . $lang['Seeker'] . '</a>')
+	'U_SEARCH_USERS' => '<a href="' . append_sid("seeker.$phpEx") . '" class="btn btn-primary btn-sm memberlist-search-button">' . $lang['Seeker'] . '</a>')
 );
 $hide_user = '';
 switch( $mode )
@@ -345,7 +346,7 @@ if ( $row = $db->sql_fetchrow($result) )
 			$email_uri = ( $board_config['board_email_form'] ) ? append_sid("profile.$phpEx?mode=email&amp;" . POST_USERS_URL .'=' . $user_id) : 'mailto:' . $row['user_email'];
 
 			$email_img = '<a href="' . $email_uri . '"><img src="' . $images['icon_email'] . '" alt="" border="0" /></a>';
-			$email = '<a href="' . $email_uri . '">' . $lang['Send_email'] . '</a>';
+			$email = '<a href="' . $email_uri . '" class="btn btn-outline-primary btn-sm memberlist-action">E-mail</a>';
 		}
 		else
 		{
@@ -355,10 +356,10 @@ if ( $row = $db->sql_fetchrow($result) )
 
 		$temp_url = append_sid("privmsg.$phpEx?mode=post&amp;" . POST_USERS_URL . "=$user_id");
 		$pm_img = '<a href="' . $temp_url . '"><img src="' . $images['icon_pm'] . '" alt="" border="0" /></a>';
-		$pm = '<a href="' . $temp_url . '">' . $lang['Send_private_message'] . '</a>';
+		$pm = '<a href="' . $temp_url . '" class="btn btn-outline-primary btn-sm memberlist-action">Napisz</a>';
 
 		$www_img = ( $row['user_website'] ) ? '<a href="' . $row['user_website'] . '" target="_userwww" rel="nofollow"><img src="' . $images['icon_www'] . '" alt="" border="0" /></a>' : '';
-		$www = ( $row['user_website'] ) ? '<a href="' . $row['user_website'] . '" target="_userwww" rel="nofollow">' . $lang['Visit_website'] . '</a>' : '';
+		$www = ( $row['user_website'] ) ? '<a href="' . $row['user_website'] . '" target="_userwww" rel="nofollow" class="btn btn-outline-primary btn-sm memberlist-action">WWW</a>' : '';
 
 
 		$temp_url = append_sid("profile.$phpEx?mode=viewprofile&amp;" . POST_USERS_URL . "=$user_id");

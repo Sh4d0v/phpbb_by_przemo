@@ -1,5 +1,5 @@
 #
-# Basic DB data for phpBB2 modified v1.13.0 by Przemo
+# Basic DB data for phpBB2 modified v1.13.1 by Przemo
 #
 
 # -- attachments_config
@@ -75,6 +75,7 @@ INSERT INTO phpbb_config (config_name, config_value) VALUES ('board_email_sig', 
 INSERT INTO phpbb_config (config_name, config_value) VALUES ('board_email', 'twojlogin@twojadres.pl');
 INSERT INTO phpbb_config (config_name, config_value) VALUES ('smtp_delivery', '0');
 INSERT INTO phpbb_config (config_name, config_value) VALUES ('smtp_host', '');
+INSERT INTO phpbb_config (config_name, config_value) VALUES ('smtp_port', '25');
 INSERT INTO phpbb_config (config_name, config_value) VALUES ('smtp_username', '');
 INSERT INTO phpbb_config (config_name, config_value) VALUES ('smtp_password', '');
 INSERT INTO phpbb_config (config_name, config_value) VALUES ('require_activation', '0');
@@ -89,14 +90,13 @@ INSERT INTO phpbb_config (config_name, config_value) VALUES ('smilies_path', 'im
 INSERT INTO phpbb_config (config_name, config_value) VALUES ('default_style', '1');
 INSERT INTO phpbb_config (config_name, config_value) VALUES ('default_dateformat', 'Y-m-d, H:i');
 INSERT INTO phpbb_config (config_name, config_value) VALUES ('board_timezone', '1.00');
+INSERT INTO phpbb_config (config_name, config_value) VALUES ('force_ssl', '0');
 INSERT INTO phpbb_config (config_name, config_value) VALUES ('prune_enable', '0');
 INSERT INTO phpbb_config (config_name, config_value) VALUES ('privmsg_disable', '0');
 INSERT INTO phpbb_config (config_name, config_value) VALUES ('gzip_compress', '0');
-INSERT INTO phpbb_config (config_name, config_value) VALUES ('coppa_fax', '');
-INSERT INTO phpbb_config (config_name, config_value) VALUES ('coppa_mail', '');
 INSERT INTO phpbb_config (config_name, config_value) VALUES ('record_online_users', '0');
 INSERT INTO phpbb_config (config_name, config_value) VALUES ('record_online_date', '0');
-INSERT INTO phpbb_config (config_name, config_value) VALUES ('version', '1.13.0');
+INSERT INTO phpbb_config (config_name, config_value) VALUES ('version', '1.13.1');
 INSERT INTO phpbb_config (config_name, config_value) VALUES ('allow_autologin', '1');
 INSERT INTO phpbb_config (config_name, config_value) VALUES ('allow_photo_remote', '0');
 INSERT INTO phpbb_config (config_name, config_value) VALUES ('allow_photo_upload', '0');

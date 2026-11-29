@@ -19,13 +19,13 @@
 	<form method="post" action="{S_MODE_ACTION}">
 	<tr>
 		<td align="right" nowrap="nowrap" colspan="2"><span class="genmed">{L_CHOOSE_SORT} :&nbsp;{S_MODE_SELECT}&nbsp;&nbsp;{L_ORDER}&nbsp;{S_ORDER_SELECT}&nbsp;&nbsp;</span>
-		<input type="submit" name="submit" value="{L_GO}" class="liteoption">
+		<input type="submit" name="submit" value="{L_GO}" class="liteoption btn btn-primary btn-sm">
 		</td>
 	</tr>
 	</form>
 </table>
 
-<table width="99%" cellpadding="4" cellspacing="1" border="0" align="center" class="forumline">
+<table width="99%" cellpadding="4" cellspacing="1" border="0" align="center" class="forumline table table-sm align-middle">
 <form method="post" name="log_list" action="{S_MODE_ACTION}">
 <tr>
 		<th>{L_ID_LOG}</th>
@@ -38,20 +38,20 @@
 </tr>
 <!-- BEGIN record_row -->
 <tr>
-		<td class="row2"><center>{record_row.ID_LOG}</center></td>
-		<td class="row1"><center><span class="nav">{record_row.ACTION}</span></center></td>
-		<td class="row2"><center>{record_row.TOPIC}&nbsp;&nbsp;&nbsp;{record_row.TOPIC_IMG}</center></td>
-		<td class="row1"><center>{record_row.USERNAME}</center></td>
-		<td class="row2"><center><a href="{record_row.U_WHOIS_IP}" target="_blank">{record_row.USER_IP}</a></center></td>
-		<td class="row1"><center>{record_row.DATE}</center></td>
-		<td class="row2" align="center" valign="middle"><input type="checkbox" name="log_list[]" value="{record_row.ID_LOG}"></td>
+		<td class="row2"><div class="text-center">{record_row.ID_LOG}</div></td>
+		<td class="row1"><div class="text-center"><span class="nav">{record_row.ACTION}</span></div></td>
+		<td class="row2"><div class="text-center">{record_row.TOPIC}&nbsp;&nbsp;&nbsp;{record_row.TOPIC_IMG}</div></td>
+		<td class="row1"><div class="text-center">{record_row.USERNAME}</div></td>
+		<td class="row2"><div class="text-center"><a href="{record_row.U_WHOIS_IP}" target="_blank" rel="noopener noreferrer">{record_row.USER_IP}</a></div></td>
+		<td class="row1"><div class="text-center">{record_row.DATE}</div></td>
+		<td class="row2" align="center" valign="middle"><input type="checkbox" name="log_list[]" value="{record_row.ID_LOG}" class="form-check-input"></td>
 </tr>
 <!-- END record_row -->
 <tr>
  <td class="catHead" colspan="4" height="28" align="left"><span class="gensmall"><a href="{S_DELETE_ALL}">{L_DELETE_ALL}</a></span></td>
  <td class="catHead" colspan="5" height="28" align="right"> 
-		<input type="submit" name="delete" class="liteoption" value="{L_DELETE}">
-		<input type="submit" name="{L_CANCEL}" class="liteoption" value="{L_CANCEL}" onClick="self.location.href='{S_CANCEL_ACTION}'">
+		<input type="submit" name="delete" class="liteoption btn btn-primary btn-sm" value="{L_DELETE}">
+		<input type="submit" name="{L_CANCEL}" class="liteoption btn btn-primary btn-sm" value="{L_CANCEL}" onClick="self.location.href='{S_CANCEL_ACTION}'">
 	  </td>
 </tr>
 <tr> 

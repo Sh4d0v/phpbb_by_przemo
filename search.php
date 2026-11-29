@@ -95,7 +95,7 @@ if($search_keywords == '*' || $search_author == '*')
 {
 	message_die(GENERAL_MESSAGE, $lang['No_search_match']);
 }
-$search_author = ( $HTTP_GET_VARS['search_author_all'] == '*' ) ? '*' : $search_author;
+$search_author = (isset($HTTP_GET_VARS['search_author_all']) && $HTTP_GET_VARS['search_author_all'] == '*') ? '*' : $search_author;
 
 // Search time
 $previous_days = array(0, 15, 30, 60, 120, 360, 720, 1440, 2880, 4320, 5760, 7200, 8640, 10080, 20160, 43200, 129600, 259200, 524160);
@@ -254,7 +254,7 @@ else if ( $search_keywords != '' || $search_author != '' || $search_id )
 					message_die(GENERAL_MESSAGE, $lang['No_search_match']);
 				}
 
-				if ( $HTTP_GET_VARS['gh'] == 'helped' )
+				if ( isset($HTTP_GET_VARS['gh']) && $HTTP_GET_VARS['gh'] == 'helped' )
 				{
 					$sql = "SELECT post_id 
 						FROM " . POSTS_TABLE . "
@@ -309,6 +309,18 @@ else if ( $search_keywords != '' || $search_author != '' || $search_id )
 			$split_search = split_words(clean_words('search', $stripped_keywords, $stopword_array, $synonym_array), 'search');
 			unset($stripped_keywords);
 
+			$phrase_search = trim(stripslashes($search_keywords));
+			$is_phrase_search = (strlen($phrase_search) >= 2 && substr($phrase_search, 0, 1) == '"' && substr($phrase_search, -1) == '"');
+			$phrase_query_done = false;
+			$phrase_like = '';
+			$phrase_search_raw = '';
+			if ($is_phrase_search)
+			{
+				$phrase_search = substr($phrase_search, 1, -1);
+				$phrase_search_raw = $phrase_search;
+				$phrase_search = str_replace(array('\\', '%', '_'), array('\\\\', '\\%', '\\_'), $phrase_search);
+				$phrase_like = "'%" . $db->sql_escape($phrase_search) . "%'";
+			}
 			$word_count = 0;
 			$current_match_type = 'or';
 
@@ -343,33 +355,30 @@ else if ( $search_keywords != '' || $search_author != '' || $search_id )
 							$current_match_type = 'and';
 						}
 
-						// Searching by phrase but from posts text table it can load server
-						$search_phrase = str_replace('\\', '', $search_keywords);
-						if ( substr($search_phrase, -1) == '"' && substr($search_phrase, 0, 1) == '"' )
+						if ($is_phrase_search)
 						{
-							$phrase = stripslashes($search_keywords);
+							if ($phrase_query_done)
+							{
+								continue 2;
+							}
+							$phrase_query_done = true;
 
-							switch ( $search_fields )
+							switch ($search_fields)
 							{
 								case 'msgonly':
-									$search_match = "WHERE p.post_text LIKE '%" . str_replace('"', '', str_replace("\'", "''", $phrase)) . "%'";
+									$sql = "SELECT p.post_id FROM " . POSTS_TEXT_TABLE . " p WHERE p.post_text LIKE $phrase_like";
 									break;
 								case 'titleonly':
-									$search_match = "WHERE p.post_subject LIKE '%" . str_replace('"', '', str_replace("\'", "''", $phrase)) . "%'";
+									$sql = "SELECT p.post_id FROM " . POSTS_TEXT_TABLE . " p WHERE p.post_subject LIKE $phrase_like";
 									break;
 								case 'title_e_only':
-									$search_match = ", " . TOPICS_TABLE . " t WHERE t.topic_title_e LIKE '%" . str_replace('"', '', str_replace("\'", "''", $phrase)) . "%' AND t.topic_first_post_id = p.post_id";
+									$sql = "SELECT t.topic_first_post_id AS post_id FROM " . TOPICS_TABLE . " t WHERE t.topic_title_e LIKE $phrase_like";
 									break;
-								default: // Disable search in post_subject and topic explain to no kill the MySQL server
-									$search_match = "WHERE p.post_text LIKE '%" . str_replace('"', '', str_replace("\'", "''", $phrase)) . "%'";
+								default:
+									$sql = "SELECT p.post_id FROM " . POSTS_TEXT_TABLE . " p WHERE (p.post_text LIKE $phrase_like OR p.post_subject LIKE $phrase_like) UNION SELECT t.topic_first_post_id AS post_id FROM " . TOPICS_TABLE . " t WHERE t.topic_title_e LIKE $phrase_like";
 									break;
 							}
-
-							$sql = "SELECT p.post_id
-								FROM " . POSTS_TEXT_TABLE . " p
-								$search_match";
 						}
-//						else if ( !strstr($multibyte_charset, $lang['ENCODING']) )
 						else
 						{
 							$match_word = str_replace('*', '%', $split_search[$i]);
@@ -397,32 +406,6 @@ else if ( $search_keywords != '' || $search_author != '' || $search_id )
 									AND w.word_common <> 1
 									$search_match";
 						}
-/*
-						else
-						{
-							$match_word = addslashes('%' . str_replace('*', '', $split_search[$i]) . '%');
-
-							switch ( $search_fields )
-							{
-								case 'msgonly':
-									$search_match = "post_text LIKE '$match_word'";
-									break;
-								case 'titleonly':
-									$search_match = "post_subject LIKE '$match_word'";
-									break;
-//								case 'title_e_only':
-//									$search_match = "AND m.title_match = 2";
-//									break;
-								default:
-									$search_match = "post_text LIKE '$match_word' OR post_subject LIKE '$match_word'";
-									break;
-							}
-
-							$sql = "SELECT post_id
-								FROM " . POSTS_TEXT_TABLE . "
-								WHERE " . $search_match;
-						}
-*/
 						if ( !($result = $db->sql_query($sql)) )
 						{
 							message_die(GENERAL_MESSAGE, $lang['No_search_match']);
@@ -452,7 +435,7 @@ else if ( $search_keywords != '' || $search_author != '' || $search_id )
 							@reset($result_list);
 							foreach ((array) ($result_list) as $post_id => $match_count)
 							{
-								if ( !$row[$post_id] )
+								if ( empty($row[$post_id]) )
 								{
 									$result_list[$post_id] = 0;
 								}
@@ -478,6 +461,41 @@ else if ( $search_keywords != '' || $search_author != '' || $search_id )
 			
 			unset($result_list);
 			$total_match_count = count($search_ids);
+
+			if ($total_match_count)
+			{
+				$hidden_only_ids = array();
+				foreach (array_chunk($search_ids, 100) as $search_id_chunk)
+				{
+					$chunk_ids = implode(', ', array_map('intval', $search_id_chunk));
+					$sql = "SELECT p.post_id, pt.post_text, pt.post_subject, t.topic_title_e
+						FROM (" . POSTS_TABLE . " p, " . POSTS_TEXT_TABLE . " pt, " . TOPICS_TABLE . " t)
+						WHERE p.post_id IN ($chunk_ids)
+							AND pt.post_id = p.post_id
+							AND t.topic_id = p.topic_id
+							AND pt.post_text LIKE '%[hide%'";
+					if (!$hidden_result = $db->sql_query($sql))
+					{
+						message_die(GENERAL_ERROR, 'Could not verify hidden search content', '', __LINE__, __FILE__, $sql);
+					}
+					while ($hidden_row = $db->sql_fetchrow($hidden_result))
+					{
+						if (!search_visible_post_matches_query($hidden_row['post_text'], $hidden_row['post_subject'], $hidden_row['topic_title_e'], $split_search, $search_fields, $search_terms, $is_phrase_search, $phrase_search_raw, $stopword_array, $synonym_array))
+						{
+							$hidden_only_ids[(int) $hidden_row['post_id']] = true;
+						}
+					}
+					$db->sql_freeresult($hidden_result);
+				}
+
+				if ($hidden_only_ids)
+				{
+					$search_ids = array_values(array_filter($search_ids, function ($post_id) use ($hidden_only_ids) {
+						return !isset($hidden_only_ids[(int) $post_id]);
+					}));
+					$total_match_count = count($search_ids);
+				}
+			}
 		}
 
 		// If user is logged in then we'll check to see which (if any) private
@@ -755,7 +773,7 @@ else if ( $search_keywords != '' || $search_author != '' || $search_id )
 	{
 		$colspan = '1';
 		$colspan2 = '7';
-		if ( $board_config['ignore_topics'] && $userdata['session_logged_in'] && isset($HTTP_GET_VARS['search_id']) == 'newposts' && $userdata['view_ignore_topics'] )
+		if ( $board_config['ignore_topics'] && $userdata['session_logged_in'] && $search_id == 'newposts' && $userdata['view_ignore_topics'] )
 		{
 			$template->assign_block_vars('ignore_topics', array(
 				'U_IGNORE_TOPICS' => append_sid("ignore_topics.$phpEx"),
@@ -851,6 +869,14 @@ else if ( $search_keywords != '' || $search_author != '' || $search_id )
 		while( $row = $db->sql_fetchrow($result) )
 		{
             if($row['post_start_time']>0) $row['post_time'] = $row['post_start_time'];
+			if (isset($row['post_text']))
+			{
+				$row['post_text'] = search_strip_hidden_content($row['post_text']);
+			}
+			if (isset($row['last_post_text']))
+			{
+				$row['last_post_text'] = search_strip_hidden_content($row['last_post_text']);
+			}
 			$searchset[] = $row;
 		}
 
@@ -896,7 +922,8 @@ else if ( $search_keywords != '' || $search_author != '' || $search_id )
 
 			if ( $split_word != 'and' && $split_word != 'or' && $split_word != 'not' )
 			{
-				$highlight_match[] = '#\b(' . str_replace("*", "([\w]+)?", $split_word) . ')\b#is';
+				$highlight_word = str_replace('\\*', '[\\w\\x80-\\xFF]*', preg_quote($split_word, '#'));
+				$highlight_match[] = '#(?<![\\w\\x80-\\xFF])(' . $highlight_word . ')(?![\\w\\x80-\\xFF])#i';
 				$highlight_active .= " " . $split_word;
 
 				for ($k = 0; $k < count($synonym_array); $k++)
@@ -905,7 +932,8 @@ else if ( $search_keywords != '' || $search_author != '' || $search_id )
 
 					if ( $replace_synonym == $split_word )
 					{
-						$highlight_match[] = '#\b(' . str_replace("*", "([\w]+)?", $replace_synonym) . ')\b#is';
+						$highlight_word = str_replace('\\*', '[\\w\\x80-\\xFF]*', preg_quote($replace_synonym, '#'));
+						$highlight_match[] = '#(?<![\\w\\x80-\\xFF])(' . $highlight_word . ')(?![\\w\\x80-\\xFF])#i';
 						$highlight_active .= ' ' . $match_synonym;
 					}
 				} 
@@ -1025,7 +1053,7 @@ else if ( $search_keywords != '' || $search_author != '' || $search_id )
 							$message = str_replace("\n", "\n<br />\n", $message);
 						}
 
-						$highlight_active = false;
+
 						if ( $highlight_active )
 						{
 							if ( preg_match('/<.*>/', $message) )
@@ -1457,7 +1485,7 @@ else if ( $search_keywords != '' || $search_author != '' || $search_id )
 					'U_VIEW_TOPIC' => $topic_url)
 				);
 
-				if ( $board_config['ignore_topics'] && $userdata['session_logged_in'] && $userdata['view_ignore_topics'] && isset($HTTP_GET_VARS['search_id']) == 'newposts' )
+				if ( $board_config['ignore_topics'] && $userdata['session_logged_in'] && $userdata['view_ignore_topics'] && $search_id == 'newposts' )
 				{
 					$template->assign_block_vars('searchresults.it', array('TOPIC_ID' => $topic_id));
 				}

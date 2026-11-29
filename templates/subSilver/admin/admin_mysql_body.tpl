@@ -1,4 +1,4 @@
-<table width="100%" cellpadding="8" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="8" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 	<tr>
 		<th class="thHead" height="25" colspan="4">MySQL</th>
 	</tr>
@@ -8,14 +8,14 @@
 	</tr>
 </table>
 <br>
-<center>
+<div class="text-center">
 <form action="{MYSQL_ACTION}" method="post">
-<table width="100%" cellpadding="8" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="8" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 	<tr>
 		<td class="catBottom" align="center" height="28" colspan="6"><span class="gen"><b>{L_DO_QUERY}</b></span></td>
 	</tr>
 	<tr>
-		<td align="center" class="row1" colspan="6"><span class="gensmall">{L_QUERY_E}<br></span><textarea name="this_query" rows="10" cols="80" style="width:650px" tabindex="3" class="post">{THIS_QUERY}</textarea><br><br><input type="submit" value="{L_SUBMIT}" name="query_submit" class="liteoption"><br></td>
+		<td align="center" class="row1" colspan="6"><span class="gensmall">{L_QUERY_E}<br></span><textarea name="this_query" rows="10" cols="80" style="width:650px" tabindex="3" class="post form-control">{THIS_QUERY}</textarea><br><br><input type="submit" value="{L_SUBMIT}" name="query_submit" class="liteoption btn btn-primary btn-sm"><br></td>
 	</tr>
 </table>
 </form>
@@ -23,7 +23,7 @@
 <br>
 
 <!-- BEGIN result -->
-<table width="100%" cellpadding="8" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="8" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 	<tr>
 		<th>{result.L_RESULT}</th>
 	</tr>
@@ -32,7 +32,7 @@
 	</tr>
 </table>
 
-<table width="100%" cellpadding="8" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="8" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 {result.BODY}
 </table>
 <br>
@@ -40,5 +40,5 @@
 <br>
 <!-- END result -->
 
-</center>
+</div>
 <br>

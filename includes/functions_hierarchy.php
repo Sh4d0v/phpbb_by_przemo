@@ -285,10 +285,67 @@ function build_index($cur = 'Root', $cat_break = false, &$forum_moderators, $rea
 
 			if ( $data['tree.topic_last_post_id'] )
 			{
-				$topic_title = $data['tree.topic_title'];
-				if ( strlen($topic_title) > (intval($board_config['last_topic_title_length']) -3 ) )
+				$topic_title = replace_encoded((string) $data['tree.topic_title']);
+				$topic_title = html_entity_decode($topic_title, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+				$topic_title_is_utf8 = (preg_match('//u', $topic_title) === 1);
+				if (!$topic_title_is_utf8 && function_exists('iconv'))
 				{
-					$topic_title = htmlentities(substr(html_entity_decode($topic_title), 0, intval($board_config['last_topic_title_length']))) . '...';
+					$utf8_topic_title = @iconv('ISO-8859-2', 'UTF-8', $topic_title);
+					if ($utf8_topic_title !== false)
+					{
+						$topic_title = $utf8_topic_title;
+						$topic_title_is_utf8 = true;
+					}
+				}
+
+				$topic_title_length = max(0, intval($board_config['last_topic_title_length']));
+				$topic_title_visible = $topic_title;
+				$topic_title_truncated = false;
+				if ($topic_title_is_utf8)
+				{
+					$title_character_count = preg_match_all('/./us', $topic_title, $unused_matches);
+					if ($title_character_count !== false && $title_character_count > ($topic_title_length - 3))
+					{
+						preg_match('/^.{0,' . $topic_title_length . '}/us', $topic_title, $title_match);
+						$topic_title_visible = isset($title_match[0]) ? $title_match[0] : '';
+						$topic_title_truncated = true;
+					}
+
+					$topic_title_to_html = function ($text)
+					{
+						$escaped = htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+						return preg_replace_callback('/[^\x00-\x7F]/u', function ($character)
+						{
+							$bytes = array_values(unpack('C*', $character[0]));
+							$first = $bytes[0];
+							if ($first < 0xE0)
+							{
+								$codepoint = (($first & 0x1F) << 6) | ($bytes[1] & 0x3F);
+							}
+							elseif ($first < 0xF0)
+							{
+								$codepoint = (($first & 0x0F) << 12) | (($bytes[1] & 0x3F) << 6) | ($bytes[2] & 0x3F);
+							}
+							else
+							{
+								$codepoint = (($first & 0x07) << 18) | (($bytes[1] & 0x3F) << 12) | (($bytes[2] & 0x3F) << 6) | ($bytes[3] & 0x3F);
+							}
+							return '&#' . $codepoint . ';';
+						}, $escaped);
+					};
+
+					$topic_title_href = $topic_title_to_html($topic_title);
+					$topic_title = $topic_title_to_html($topic_title_visible) . ($topic_title_truncated ? '...' : '');
+				}
+				else
+				{
+					if (strlen($topic_title) > ($topic_title_length - 3))
+					{
+						$topic_title_visible = substr($topic_title, 0, $topic_title_length);
+						$topic_title_truncated = true;
+					}
+					$topic_title_href = xhtmlspecialchars($topic_title);
+					$topic_title = xhtmlspecialchars($topic_title_visible) . ($topic_title_truncated ? '...' : '');
 				}
 
 				if ( !$data['tree.topic_accept'] )
@@ -298,19 +355,15 @@ function build_index($cur = 'Root', $cat_break = false, &$forum_moderators, $rea
 
 					if ( ($data['tree.topic_poster'] == $userdata['user_id'] && $userdata['user_id'] != ANONYMOUS) || $is_auth['auth_mod'] )
 					{
-						$topic_title_href = $data['tree.topic_title'].' ('.$lang['Post_no_approved'].')';
+						$topic_title_href .= ' (' . xhtmlspecialchars($lang['Post_no_approved']) . ')';
 						$topic_title = $topic_title . ' (<i><b>' . $lang['Post_no_approved'] . '</b></i>)';
 						
 					}
 					else
 					{
 						$topic_title = '<i><b>' . $lang['Post_no_approved'] . '</b></i>';
-						$topic_title_href = $lang['Post_no_approved'];
+						$topic_title_href = xhtmlspecialchars($lang['Post_no_approved']);
 					}							
-				}
-				else
-				{	
-					$topic_title_href = $data['tree.topic_title'];
 				}
 				$topic_title = '<a href="' . append_sid("viewtopic.$phpEx?" . POST_POST_URL . "=" . $data['tree.topic_last_post_id']) . '#' . $data['tree.topic_last_post_id'] . '" title="' . $topic_title_href . '" class="gensmall">' . $topic_title . '</a>';
 				

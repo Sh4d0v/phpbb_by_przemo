@@ -1,5 +1,5 @@
 #
-# Basic DB data for phpBB2 modified v1.13.0 by Przemo
+# Basic DB data for phpBB2 modified v1.13.1 by Przemo
 #
 
 #
@@ -337,6 +337,27 @@ CREATE TABLE phpbb_mass_email (
   mass_email_html tinyint(1) default '0' NOT NULL,
   mass_email_to varchar(128) default '' NULL,
   PRIMARY KEY (mass_email_user_id)
+) DEFAULT CHARSET latin2 COLLATE latin2_general_ci;
+
+#
+# Table structure for table 'phpbb_mass_email_optouts'
+#
+CREATE TABLE phpbb_mass_email_optouts (
+  user_id mediumint(8) NOT NULL,
+  token_hash char(64) NOT NULL default '',
+  opted_out_at int(11) DEFAULT '0' NOT NULL,
+  PRIMARY KEY (token_hash),
+  KEY user_id (user_id),
+  KEY opted_out_at (user_id, opted_out_at)
+) DEFAULT CHARSET latin2 COLLATE latin2_general_ci;
+
+#
+# Table structure for table 'phpbb_contact_throttle'
+#
+CREATE TABLE phpbb_contact_throttle (
+  user_ip char(8) NOT NULL default '0',
+  sent_at int(11) DEFAULT '0' NOT NULL,
+  PRIMARY KEY (user_ip)
 ) DEFAULT CHARSET latin2 COLLATE latin2_general_ci;
 
 #

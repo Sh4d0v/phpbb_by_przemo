@@ -53,7 +53,7 @@ if ( isset($HTTP_GET_VARS['sleep']) && $_SERVER['REQUEST_URI'] && $server_name )
 	{
 		header('Refresh: ' . intval($HTTP_GET_VARS['sleep']) . '; URL=' . $url);
 	}
-	echo '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"><html><head><meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"><meta http-equiv="refresh" content="' . intval($HTTP_GET_VARS['sleep']) . '; url=' . $url . '"><title>Redirect</title></head><body><div align="center">If your browser does not support meta redirection please click <a href="' . $url . '">HERE</a> to be redirected</div></body></html>';
+	echo '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"><html><head><meta http-equiv="Content-Type" content="text/html; charset=iso-8859-2"><meta http-equiv="refresh" content="' . intval($HTTP_GET_VARS['sleep']) . '; url=' . $url . '"><title>Redirect</title></head><body><div align="center">If your browser does not support meta redirection please click <a href="' . $url . '">HERE</a> to be redirected</div></body></html>';
 	exit;
 }
 
@@ -1192,7 +1192,7 @@ $ignore_status = '';
 
 if ( $board_config['ignore_topics'] && $session_logged_in && $userdata['view_ignore_topics'] )
 {
-	$ignore_status = ($ignore_this_topic) ? '&nbsp;&nbsp;&nbsp;<span class="gensmall">[ <a href="' . append_sid("ignore_topics.$phpEx?mode=view&amp;topic_ignore=$topic_id") . '">' . $lang['current_topic_ignore'] . '</a> ]</span>' : '&nbsp;&nbsp;&nbsp;&nbsp;<a href="' . append_sid("ignore_topics.$phpEx?topic_id=$topic_id&amp;sid=" . $session_id . "") . '"><img src="' . $images['icon_delpost'] . '" alt="' . $lang['ignore_topic'] . '" title="' . $lang['ignore_topic'] . '" border="0" align="top"/></a>';
+	$ignore_status = ($ignore_this_topic) ? '<span class="forum-topic-ignored gensmall">[ <a href="' . append_sid("ignore_topics.$phpEx?mode=view&amp;topic_ignore=$topic_id") . '">' . $lang['current_topic_ignore'] . '</a> ]</span>' : '<a class="btn btn-outline-secondary btn-sm forum-ignore-topic-btn" href="' . append_sid("ignore_topics.$phpEx?topic_id=$topic_id&amp;sid=" . $session_id . "") . '" aria-label="' . $lang['ignore_topic'] . '" title="' . $lang['ignore_topic'] . '">&times;</a>';
 }
 
 if ( $board_config['cignore'] && $userdata['cignore'] && $userdata['session_logged_in'] )
@@ -1322,7 +1322,6 @@ $template->assign_vars(array(
 	'L_DELETE_TOPIC' => $lang['Delete_topic'],
 	'L_GOTO_PAGE' => $lang['Goto_page'],
 	'L_LEVEL' => $lang['l_level'],
-	'L_TOPIC_BOOKMARK' => $lang['Topic_bookmark'],
 	'L_REJECT' => $lang['Reject'],
 	'L_ACCEPT' => $lang['Accept'],
 
@@ -1342,8 +1341,7 @@ $template->assign_vars(array(
 	'U_POST_NEW_TOPIC' => $new_topic_url,
 	'U_POST_REPLY_TOPIC' => $reply_topic_url,
 	'U_INDEX' => $u_index_check,
-	'U_PRINT' => append_sid("printview.$phpEx?" . POST_TOPIC_URL . "=$topic_id&amp;start=$start"),
-	'U_TOPIC_BOOKMARK' => $server_protocol . $server_name . $server_port . $script_name . "/viewtopic.$phpEx?" . POST_TOPIC_URL . "=$topic_id")
+	'U_PRINT' => append_sid("printview.$phpEx?" . POST_TOPIC_URL . "=$topic_id&amp;start=$start"))
 );
 
 //
@@ -1614,6 +1612,17 @@ $poster_ids = $check_for_mod_here = $userdata_reply_buffered = '';
 $mods_ids = moderarots_list($forum_id, 'mod');
 $show_reject_panel = false;
 
+$make_post_action_button = function($link, $label)
+{
+	if ( !$link || !preg_match('~<a\b([^>]*)>.*?</a>~is', $link, $matches) )
+	{
+		return '';
+	}
+
+	$attributes = preg_replace('~\sclass\s*=\s*(["\']).*?\1~is', '', $matches[1]);
+	return '<a' . $attributes . ' class="btn btn-outline-secondary btn-sm forum-post-action-button">' . $label . '</a>';
+};
+
 for($i = 0; $i < $total_posts; $i++)
 {
 	$poster_age = '';
@@ -1633,28 +1642,6 @@ for($i = 0; $i < $total_posts; $i++)
 	if ( !$forum_topic_data['topic_tree_width'] )
 	{
 		$postrow[$i]['post_parent'] = '';
-	}
-
-	if ( $postrow[$i]['post_parent'] )
-	{
-		if ( !isset($parents_data) )
-		{
-			$parents_data = array();
-			$sql = "SELECT post_id, post_parent
-				FROM " . POSTS_TABLE . "
-				WHERE topic_id = $topic_id
-					AND post_parent > 0
-					ORDER by post_id";
-			if ( !($result = $db->sql_query($sql)) )
-			{
-				message_die(GENERAL_ERROR, 'Could not query post data information', '', __LINE__, __FILE__, $sql);
-			}
-
-			while( $row = $db->sql_fetchrow($result) )
-			{
-				$parents_data[$row['post_id']] = (($parents_data[$row['post_parent']]) ? $parents_data[$row['post_parent']] : 0) + $forum_topic_data['topic_tree_width'];
-			}
-		}
 	}
 
 	$row_class = $post_reply_img = '';
@@ -1721,7 +1708,9 @@ for($i = 0; $i < $total_posts; $i++)
 	{
 		$post_date = create_date($board_config['default_dateformat'], $post_time, $board_config['board_timezone']);
 
-		$message = (!$show_post) ? '<i><b>' . $lang['Post_no_approved'] . '</b></i>' : $lang['Post_user_ignored'] . ' ' . sprintf($lang['Click_view_ignore'], '<a href="' . append_sid("viewtopic.$phpEx?p=" . $postrow_post_id . "&amp;bypass=" . $postrow_post_id . "#" . $postrow_post_id) . '">', '</a>') . ' ' . sprintf($lang['Click_return_ignore'], '<a href="' . append_sid("ignore.$phpEx") . '">', '</a>');
+		$message = (!$show_post)
+			? '<div class="alert alert-warning forum-post-status-message" role="status"><strong>' . $lang['Post_no_approved'] . '</strong></div>'
+			: $lang['Post_user_ignored'] . ' ' . sprintf($lang['Click_view_ignore'], '<a href="' . append_sid("viewtopic.$phpEx?p=" . $postrow_post_id . "&amp;bypass=" . $postrow_post_id . "#" . $postrow_post_id) . '">', '</a>') . ' ' . sprintf($lang['Click_return_ignore'], '<a href="' . append_sid("ignore.$phpEx") . '">', '</a>');
 
 		$poster = '';
 		$poster_username = '';
@@ -1766,6 +1755,9 @@ for($i = 0; $i < $total_posts; $i++)
 		$quote = '';
 		$quote_username = '';
 		$edit_img = '';
+		$edit = '';
+		$ip_img = '';
+		$ip = '';
 		$rank_image = '';
 		$report_img = '';
 		$report = '';
@@ -1942,7 +1934,7 @@ for($i = 0; $i < $total_posts; $i++)
 			else if ( $session_logged_in )
 			{
 				$temp_url = append_sid("ignore.$phpEx?mode=add&amp;ignore_id=$poster_id&amp;topic=$topic_id&amp;sid=" . $session_id . "");
-				$ignore = ($board_config['graphic']) ? '<a href="' . $temp_url . '"><img src="' . $images['icon_ignore'] . '" alt="" title="' . $lang['Ignore_add'] . '" border="0" /></a> ' : '<a href="' . $temp_url . '" class="gen" title="' . $lang['Ignore_add'] . '">[<b>' . $lang['Ignore_mini'] . '</b>]</a> ';
+				$ignore = '<a href="' . $temp_url . '" title="' . $lang['Ignore_add'] . '">' . $lang['Ignore_mini'] . '</a> ';
 			}
 
 			$temp_url = append_sid("profile.$phpEx?mode=viewprofile&amp;" . POST_USERS_URL . "=$poster_id");
@@ -2042,7 +2034,7 @@ for($i = 0; $i < $total_posts; $i++)
 			}
 			$username_color = ($username_color) ? $username_color : 'style="font-size: 12"';
 			$temp_url = append_sid("profile.$phpEx?mode=viewprofile&amp;" . POST_USERS_URL . "=$poster_id");
-			$poster = ($show_quickreply) ? '<a href="javascript:em(\'[b]' . str_replace("'", "\'", $poster_username) . '[/b], \')" class="gensmall" ' . $username_color . '>' . $poster_color_username . '</a>' : '<a href="' . $temp_url . '" title="' . $lang['Read_profile'] . '" class="gensmall"' . $username_color . '>' . $poster_color_username . '</a>';
+			$poster = '<a href="' . $temp_url . '" title="' . $lang['Read_profile'] . '" class="gensmall"' . $username_color . '>' . $poster_color_username . '</a>';
 		}
 		else
 		{
@@ -2292,7 +2284,8 @@ for($i = 0; $i < $total_posts; $i++)
 		{
 			// This was shamelessly 'borrowed' from volker at multiartstudio dot de
 			// via php.net's annotated manual
-			$message = str_replace('\"', '"', substr(@preg_replace('#(\>(((?>([^><]+|(?R)))*)\<))#se', "@preg_replace('#\b(" . str_replace('\\', '\\\\', addslashes($highlight_match)) . ")\b#i', '<span style=\"color:#" . $theme['fontcolor3'] . "\"><b>\\\\1</b></span>', '\\0')", '>' . $message . '<'), 1, -1));
+			$highlight_color = preg_match('/^[a-f0-9]{3,6}$/i', $theme['fontcolor3']) ? $theme['fontcolor3'] : '000000';
+			$message = preg_replace_html_text('#\\b(' . $highlight_match . ')\\b#i', '<span style="color:#' . $highlight_color . '"><b>\\1</b></span>', $message);
 		}
 
 		// Replace naughty words
@@ -2304,10 +2297,10 @@ for($i = 0; $i < $total_posts; $i++)
 
 				if ( $user_sig != '' )
 				{
-					$user_sig = str_replace('\"', '"', substr(@preg_replace('#(\>(((?>([^><]+|(?R)))*)\<))#se', "@preg_replace(\$orig_word, \$replacement_word_html, '\\0')", '>' . $user_sig . '<'), 1, -1));
+					$user_sig = preg_replace_html_text($orig_word, $replacement_word_html, $user_sig);
 				}
 
-				$message = str_replace('\"', '"', substr(@preg_replace('#(\>(((?>([^><]+|(?R)))*)\<))#se', "@preg_replace(\$orig_word, \$replacement_word_html, '\\0')", '>' . $message . '<'), 1, -1));
+				$message = preg_replace_html_text($orig_word, $replacement_word_html, $message);
 			}
 		}
 		else
@@ -2429,10 +2422,30 @@ for($i = 0; $i < $total_posts; $i++)
 	}
 
 	$user_agent = ($board_config['cagent'] && $postrow[$i]['user_agent'] && !$ignore_this_post && $show_post && $userdata['cagent']) ? phpbb_safe_unserialize($postrow[$i]['user_agent']) : '';
+	if (is_array($user_agent))
+	{
+		foreach (array(0, 1) as $user_agent_icon_index)
+		{
+			if (isset($user_agent[$user_agent_icon_index]))
+			{
+				$user_agent[$user_agent_icon_index] = preg_replace('/\.gif$/i', '.svg', $user_agent[$user_agent_icon_index]);
+			}
+		}
+	}
+	$post_expire_notice = ($post_expire_date != '') ? '<div class="alert alert-warning forum-post-expire-notice">' . $post_expire_date . '</div>' : '';
+	$copy_post_url = htmlspecialchars("viewtopic.$phpEx?" . POST_POST_URL . '=' . $postrow_post_id . '#' . $postrow_post_id, ENT_QUOTES, 'UTF-8');
+	$copy_post_button = '<button type="button" class="btn btn-outline-secondary btn-sm forum-post-action-button forum-copy-post-link" data-copy-post-url="' . $copy_post_url . '" title="' . $lang['Copy_post_link_title'] . '">' . $lang['Copy_link'] . '</button>';
+	$add_warning_button = '';
+	if ( $board_config['warnings_enable'] && $show_post && $poster_id > 0 && $poster_id != ANONYMOUS && ($userdata['user_level'] == ADMIN || ($userdata['user_level'] == MOD && $board_config['mod_warnings'])) )
+	{
+		$warning_url = append_sid("warnings.$phpEx?mode=add&amp;userid=" . intval($poster_id));
+		$add_warning_button = '<a href="' . $warning_url . '" class="btn btn-outline-secondary btn-sm forum-post-action-button forum-add-post-warning">' . $lang['Add_warning'] . '</a>';
+	}
 
 	$template->assign_block_vars('postrow', array(
 		'ICON' => $icon,
 		'POST_EXPIRE' => $post_expire_date,
+		'POST_EXPIRE_NOTICE' => $post_expire_notice,
 		'ROW_COLOR' => '#' . (!($i % 2)) ? $theme['td_color1'] : $theme['td_color2'],
 		'ROW_CLASS' => (!$row_class) ? (!($i % 2)) ? $theme['td_class1'] : $theme['td_class2'] : $row_class,
 		'POSTER_NAME' => (!$show_post && $userdata['user_id'] != $poster_id) ? '' : $poster,
@@ -2449,60 +2462,48 @@ for($i = 0; $i < $total_posts; $i++)
 		'POST_SUBJECT' => $post_subject,
 		'HELPED_ME' => $helped_me_show,
 		'SPECIAL_RANK' => $special_rank,
-		'VIEW_USER_AGENT' => (is_array($user_agent)) ? '&nbsp;&nbsp;<img src="' . $images['images'] . '/user_agent/' . $user_agent[0] . '" alt="" />&nbsp;<img src="' . $images['images'] . '/user_agent/' . $user_agent[1] . '" alt="" title="' . $user_agent[2] . '" />' : '',
-		'MESSAGE' => (!$show_post && (($userdata['user_id'] == $poster_id && $poster_id != ANONYMOUS) || (!$postrow[$i]['post_approve'] && $is_auth['auth_mod']))) ? '<i><b>' . $lang['Post_no_approved'] . '</b></i><br /><br />' . $message : $message,
+		'VIEW_USER_AGENT' => (is_array($user_agent)) ? '<img class="forum-user-agent-system" src="' . $images['images'] . '/user_agent/' . $user_agent[0] . '" alt="" /><img class="forum-user-agent-browser" src="' . $images['images'] . '/user_agent/' . $user_agent[1] . '" alt="" title="' . $user_agent[2] . '" />' : '',
+		'MESSAGE' => $message,
 		'SIGNATURE' => $user_sig, 
 		'SIG_IMAGE' => $user_sig_image,
 		'EDITED_MESSAGE' => $l_edited_by, 
 		'MINI_POST_IMG' => $mini_post_img,
 		'PROFILE_IMG' => $profile_img, 
 		'PROFILE' => $profile, 
-		'IGNORE' => $ignore,
+		'PROFILE_BUTTON' => $make_post_action_button($profile, $lang['Profile']),
+		'IGNORE' => $make_post_action_button($ignore, $lang['Ignore_mini']),
 		'PM_IMG' => $pm_img,
 		'PM' => $pm,
+		'PM_BUTTON' => $make_post_action_button($pm, $lang['pm_mini']),
 		'EMAIL_IMG' => $email_img,
 		'EMAIL' => $email,
+		'EMAIL_BUTTON' => $make_post_action_button($email, $lang['Email']),
 		'WWW_IMG' => $www_img,
 		'WWW' => $www,
+		'WWW_BUTTON' => $make_post_action_button($www, 'WWW'),
 		'EDIT_IMG' => $edit_img,
 		'EDIT' => $edit,
+		'EDIT_BUTTON' => $make_post_action_button($edit, $lang['edit_mini']),
 		'QUOTE_IMG' => $quote_img,
 		'QUOTE' => $quote,
+		'QUOTE_BUTTON' => $make_post_action_button($quote, $lang['quote_mini']),
 		'QUOTE_USERNAME' => $quote_username,
 		'POST_REPLY_IMG' => $post_reply_img,
 		'IP_IMG' => $ip_img,
 		'IP' => $ip,
+		'IP_BUTTON' => $make_post_action_button($ip, 'IP'),
 		'DELETE_IMG' => $delpost_img,
 		'DELETE' => $delpost,
+		'DELETE_BUTTON' => $make_post_action_button($delpost, $lang['Delete']),
 		'REPORT_IMG' => $report_img,
 		'REPORT' => $report,
+		'REPORT_BUTTON' => $make_post_action_button($report, $lang['Report_post']),
+		'COPY_LINK_BUTTON' => ($show_post) ? $copy_post_button : '',
+		'ADD_WARNING_BUTTON' => $add_warning_button,
 		'NEW_POST' => ($new_post) ? $lang['unread_post'] : '',
 		'U_MINI_POST' => $mini_post_url,
 		'U_POST_ID' => $postrow_post_id)
 	);
-
-	if ( $postrow[$i]['post_parent'] )
-	{
-		if ( $parents_data[$postrow[$i]['post_id']] == $forum_topic_data['topic_tree_width'] )
-		{
-			$tree_id = $postrow[$i]['post_id'];
-		}
-
-		if ( $parents_data[$postrow[$i]['post_id']] > ($forum_topic_data['topic_tree_width'] * $forum_topic_data['forum_tree_grade']) )
-		{
-			$val = ($forum_topic_data['topic_tree_width'] > 15) ? 2 : 10;
-			$cross_grade = $parents_data[$postrow[$i]['post_id']] / $forum_topic_data['topic_tree_width'];
-
-			$shift_decrease = (($cross_grade - $forum_topic_data['forum_tree_grade']) * ($forum_topic_data['topic_tree_width'] / 2)) + (($cross_grade - $forum_topic_data['forum_tree_grade']) * ($cross_grade / $val));
-
-			$parents_data[$postrow[$i]['post_id']] = floor($parents_data[$postrow[$i]['post_id']] - $shift_decrease);
-		}
-
-		$template->assign_block_vars('postrow.post_tree', array(
-			'TREE_ID' => $tree_id,
-			'TREE_WIDTH' => $parents_data[$postrow[$i]['post_id']])
-		);
-	}
 
 	if ( $forum_topic_data['forum_moderate'] && !$postrow[$i]['post_approve'] && $is_auth['auth_mod'] )
 	{
@@ -2639,15 +2640,12 @@ for($i = 0; $i < $total_posts; $i++)
 		$template->assign_block_vars('postrow.signature', array());
 	}
 
-	if ( $board_config['post_footer'] && !$postrow[$i]['post_parent'] )
-	{
-		$template->assign_block_vars('postrow.footer', array());
-	}
-
 	if ( $board_config['post_footer'] && $show_post && !$postrow[$i]['post_parent'] )
 	{
 		$template->assign_block_vars('postrow.top', array(
-			'TOP_IMG' => ($i == 0) ? '<a href="#' . $postrow[($total_posts-1)]['post_id']	 . '"><img src="' . $images['topic_mod_merge'] . '" alt="" border="0" /></a>' : '<a href="#top"><img src="' . $images['topic_mod_move'] . '" alt="" border="0" /></a>')
+			'TOP_IMG' => ($i == 0)
+				? '<a href="#' . $postrow[($total_posts-1)]['post_id'] . '" class="btn btn-outline-secondary btn-sm forum-post-jump-button" title="' . $lang['Last_Post'] . '" aria-label="' . $lang['Last_Post'] . '">&#8595;</a>'
+				: '<a href="#top" class="btn btn-outline-secondary btn-sm forum-post-jump-button" title="' . $lang['Back_to_top'] . '" aria-label="' . $lang['Back_to_top'] . '">&#8593;</a>')
 		);
 	}
 

@@ -737,7 +737,7 @@ $template->assign_vars(array(
 	'S_ACTION' => ($mode != 'archive') ? append_sid("warnings.$phpEx") : append_sid("warnings.$phpEx?mode=archive"),
 	'S_ACTION_ADD' => append_sid("warnings.$phpEx?mode=add"),
 	'U_INDEX_WARNING' => '<a href="' . append_sid("warnings.$phpEx") . '" class="nav">' . $lang['index_warning'] . '</a>',
-	'U_ADD_WARNING' => ($can_add) ? '<a href="' . append_sid("warnings.$phpEx?mode=add$add_username") . '" class="nav">' . $lang['add_warning'] . '</a>' : '')
+	'U_ADD_WARNING' => ($can_add) ? '<a href="' . append_sid("warnings.$phpEx?mode=add$add_username") . '" class="btn btn-danger btn-sm forum-add-warning-button">' . $lang['add_warning'] . '</a>' : '')
 );
 
 if ( !$mode )

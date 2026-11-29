@@ -1,7 +1,7 @@
 
 <h1>{L_STATS_MANAGE}</h1>
 
-<table class="forumline" align="center" width="45%">
+<table class="forumline table table-sm align-middle" align="center" width="45%">
 	<tr>
 		<th class="thHead">{L_MESSAGES}</th>
 	</tr>
@@ -12,7 +12,7 @@
 
 <br>
 
-<table class="forumline" align="center" width="80%">
+<table class="forumline table table-sm align-middle" align="center" width="80%">
 	<tr>
 		<td class="row3" align="center"><span class="gen"><a href="{U_AUTO_SET}" class="gen">{L_AUTO_SET}</a></td>
 	</tr>
@@ -20,7 +20,7 @@
 
 <br>
 
-<table class="forumline" width="100%" align="center" cellpadding="3" cellspacing="1">
+<table class="forumline table table-sm align-middle" width="100%" align="center" cellpadding="3" cellspacing="1">
 	<tr>
 		<th align="center">{L_NAME}</td>
 		<th align="center">{L_DNAME}</td>
@@ -41,5 +41,5 @@
 	<!-- END modulerow -->
 </table>
 
-<br><center><span class="copyright">{VERSION_INFO}<br>{INSTALL_INFO}</span></center>
+<br><div class="text-center"><span class="copyright">{VERSION_INFO}<br>{INSTALL_INFO}</span></div>
 <br>

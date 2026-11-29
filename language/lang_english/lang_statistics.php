@@ -97,4 +97,45 @@ $lang['Module_install_error'] = 'There was an error of some type installing this
 $lang['Preview_debug_info'] = 'This Module was generated in %f seconds: %d queries were executed.'; // Replace %f with seconds and %d with queries
 $lang['Update_time_recommend'] = 'The Statistics Mod recommends (depending on the debug info) a update time of <b>%d</b> Minutes.'; // Replace %d with Minutes
 
+
+// Responsive statistics dashboard
+$lang['Stats_dashboard_title'] = 'Forum statistics';
+$lang['Stats_period_today'] = 'Today';
+$lang['Stats_period_7d'] = 'Last 7 days';
+$lang['Stats_period_30d'] = 'Last 30 days';
+$lang['Stats_period_1y'] = 'Last year';
+$lang['Stats_period_label'] = 'Date range';
+$lang['Stats_period_apply'] = 'Show';
+$lang['Stats_overview_summary'] = 'Activity: %s. Counts and chart cover this range; modules below show overall data.';
+$lang['Stats_new_users'] = 'New users';
+$lang['Stats_new_topics'] = 'New topics';
+$lang['Stats_new_posts'] = 'New posts';
+$lang['Stats_period_total'] = '%s &middot; total: %s';
+$lang['Stats_active_users'] = 'Active users';
+$lang['Stats_active_period'] = 'Last active &middot; %s';
+$lang['Stats_activity_period_title'] = 'Activity in selected period';
+$lang['Stats_activity_period_desc'] = 'New accounts, topics and posts';
+$lang['Stats_activity_chart_aria'] = 'Activity chart for selected period';
+$lang['Stats_series_new_users'] = 'New users';
+$lang['Stats_series_new_topics'] = 'New topics';
+$lang['Stats_series_new_posts'] = 'New posts';
+$lang['Stats_gender_profile_title'] = 'User profile';
+$lang['Stats_gender_profile_desc'] = 'Overall, by selected gender';
+$lang['Stats_gender_chart_aria'] = 'User profile chart';
+$lang['Stats_gender_male'] = 'Men';
+$lang['Stats_gender_female'] = 'Women';
+$lang['Stats_gender_unspecified'] = 'Unspecified';
+$lang['Stats_generic_data'] = 'Data';
+$lang['Stats_generic_title'] = 'Statistics';
+$lang['Stats_month_activity_aria'] = '%s - activity by month';
+$lang['Stats_no_data_to_display'] = 'No data to display';
+$lang['Stats_no_activity_period'] = 'No activity in this period';
+$lang['Stats_no_data'] = 'No data';
+$lang['Stats_generic_value'] = 'Value';
+$lang['Stats_generic_number'] = 'Count';
+$lang['Stats_generic_statistic'] = 'Statistic';
+$lang['Stats_comparison_chart_aria'] = '%s - comparison chart';
+$lang['Stats_error_activity'] = 'Could not retrieve analytics data';
+$lang['Stats_error_gender'] = 'Could not retrieve member analytics';
+$lang['Stats_error_summary'] = 'Could not retrieve analytics summary';
 ?>

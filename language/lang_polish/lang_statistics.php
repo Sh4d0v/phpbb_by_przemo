@@ -100,4 +100,45 @@ $lang['Module_install_error'] = 'Wyst±pi³ b³±d podczas instalowania modu³u. Byæ 
 $lang['Preview_debug_info'] = 'Modu³ wygenerowany w %f sekund: %d wygenerowanych zapytañ.'; // Replace %f with seconds and %d with queries
 $lang['Update_time_recommend'] = 'Proponowany czas uaktualniania minut: <b>%d</b>.'; // Replace %d with Minutes
 
+
+// Responsive statistics dashboard
+$lang['Stats_dashboard_title'] = 'Statystyki forum';
+$lang['Stats_period_today'] = 'Dzi&#347;';
+$lang['Stats_period_7d'] = 'Ostatnie 7 dni';
+$lang['Stats_period_30d'] = 'Ostatnie 30 dni';
+$lang['Stats_period_1y'] = 'Ostatni rok';
+$lang['Stats_period_label'] = 'Zakres czasu';
+$lang['Stats_period_apply'] = 'Poka&#380;';
+$lang['Stats_overview_summary'] = 'Aktywno&#347;&#263;: %s. Liczby i wykres obejmuj&#261; ten zakres; modu&#322;y poni&#380;ej pokazuj&#261; dane zbiorcze.';
+$lang['Stats_new_users'] = 'Nowi u&#380;ytkownicy';
+$lang['Stats_new_topics'] = 'Nowe tematy';
+$lang['Stats_new_posts'] = 'Nowe posty';
+$lang['Stats_period_total'] = '%s &middot; &#322;&#261;cznie: %s';
+$lang['Stats_active_users'] = 'Aktywni u&#380;ytkownicy';
+$lang['Stats_active_period'] = 'Ostatnia aktywno&#347;&#263; &middot; %s';
+$lang['Stats_activity_period_title'] = 'Aktywno&#347;&#263; w wybranym okresie';
+$lang['Stats_activity_period_desc'] = 'Liczba nowych kont, temat&#243;w i post&#243;w';
+$lang['Stats_activity_chart_aria'] = 'Wykres aktywno&#347;ci w wybranym okresie';
+$lang['Stats_series_new_users'] = 'Nowi u&#380;ytkownicy';
+$lang['Stats_series_new_topics'] = 'Nowe tematy';
+$lang['Stats_series_new_posts'] = 'Nowe posty';
+$lang['Stats_gender_profile_title'] = 'Profil u&#380;ytkownik&#243;w';
+$lang['Stats_gender_profile_desc'] = 'Og&#243;&#322;em, wed&#322;ug ustawionej p&#322;ci';
+$lang['Stats_gender_chart_aria'] = 'Wykres struktury u&#380;ytkownik&#243;w';
+$lang['Stats_gender_male'] = 'M&#281;&#380;czy&#378;ni';
+$lang['Stats_gender_female'] = 'Kobiety';
+$lang['Stats_gender_unspecified'] = 'Nie podano';
+$lang['Stats_generic_data'] = 'Dane';
+$lang['Stats_generic_title'] = 'Statystyki';
+$lang['Stats_month_activity_aria'] = '%s - aktywno&#347;&#263; w kolejnych miesi&#261;cach';
+$lang['Stats_no_data_to_display'] = 'Brak danych do wy&#347;wietlenia';
+$lang['Stats_no_activity_period'] = 'Brak aktywno&#347;ci w tym okresie';
+$lang['Stats_no_data'] = 'Brak danych';
+$lang['Stats_generic_value'] = 'Warto&#347;&#263;';
+$lang['Stats_generic_number'] = 'Liczba';
+$lang['Stats_generic_statistic'] = 'Statystyka';
+$lang['Stats_comparison_chart_aria'] = '%s - wykres por&#243;wnawczy';
+$lang['Stats_error_activity'] = 'Nie uda&#322;o si&#281; pobra&#263; danych statystycznych';
+$lang['Stats_error_gender'] = 'Nie uda&#322;o si&#281; pobra&#263; statystyk u&#380;ytkownik&#243;w';
+$lang['Stats_error_summary'] = 'Nie uda&#322;o si&#281; pobra&#263; podsumowania statystyk';
 ?>

@@ -19,6 +19,8 @@ $modules_data = array(
 		'ShoutBox' => array("admin_shoutbox.$phpEx", 4),
 		'Styles' => array("xs_frameset.$phpEx?action=menu", 6),
 		'Mass_Email' => array("admin_mass_email.$phpEx", 7),
+		'Mass_Email_Optouts' => array("admin_mass_email_optouts.$phpEx", 7),
+		'Site_Map' => array("admin_sitemap.$phpEx", 7),
 		'Smilies' => array("admin_smilies.$phpEx", 9),
 		'Word_Censor' => array("admin_words.$phpEx", 10),
 		'Advert_title' => array("admin_advert.$phpEx", 11),

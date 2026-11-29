@@ -59,6 +59,37 @@ if(empty($board_config)) {
     $sql_work = sql_cache('write', 'board_config', $board_config);
 }
 
+// Older installations do not have this setting yet; add its default so it is
+// handled by the same configuration form and cache as the other SMTP values.
+if (!isset($board_config['smtp_port']))
+{
+	$sql = "INSERT INTO " . CONFIG_TABLE . " (config_name, config_value) VALUES ('smtp_port', '25')";
+	if (!$db->sql_query($sql))
+	{
+		message_die(GENERAL_ERROR, 'Could not add SMTP port configuration', '', __LINE__, __FILE__, $sql);
+	}
+	$board_config['smtp_port'] = '25';
+	sql_cache('clear', 'board_config');
+	sql_cache('write', 'board_config', $board_config);
+}
+
+// Add cookie notice settings to existing installations without requiring a
+// manual database migration. These values remain in the shared config table.
+foreach (array('cookie_notice_enabled' => '1', 'cookie_notice_reopen_enabled' => '1', 'cookie_notice_text' => '', 'favicon_url' => '') as $cookie_config_name => $cookie_config_default)
+{
+	if (!isset($board_config[$cookie_config_name]))
+	{
+		$sql = "INSERT INTO " . CONFIG_TABLE . " (config_name, config_value) VALUES ('" . $cookie_config_name . "', '" . $cookie_config_default . "')";
+		if (!$db->sql_query($sql))
+		{
+			message_die(GENERAL_ERROR, 'Could not add cookie notice configuration', '', __LINE__, __FILE__, $sql);
+		}
+		$board_config[$cookie_config_name] = $cookie_config_default;
+		sql_cache('clear', 'board_config');
+		sql_cache('write', 'board_config', $board_config);
+	}
+}
+
 $disallowed  = array('ban_warnings', 'write_warnings', 'warnings_mods_public', 'warnings_enable', 'mod_warnings', 'mod_edit_warnings', 'expire_warnings', 'mod_value_warning');
 foreach($board_config as $config_name => $config_value)
 {
@@ -79,6 +110,14 @@ foreach($board_config as $config_name => $config_value)
         {
             message_die(GENERAL_MESSAGE, sprintf($lang['wrong_config_parametr'],$par[0]));
         }
+		if ( $config_name == 'smtp_port' )
+		{
+			$new[$config_name] = (int) $new[$config_name];
+			if ( $new[$config_name] < 1 || $new[$config_name] > 65535 )
+			{
+				$new[$config_name] = 25;
+			}
+		}
 
         if ( $config_name == 'disable_type' && isset($HTTP_POST_VARS['board_disable']) )
         {
@@ -129,6 +168,34 @@ if ( $clear_cache )
     sql_cache('clear', 'board_config');
 }
 
+if ( $mode == 'ssl' && isset($HTTP_POST_VARS['submit']) )
+{
+	$force_ssl = (isset($HTTP_POST_VARS['force_ssl']) && (string) $HTTP_POST_VARS['force_ssl'] === '1') ? 1 : 0;
+	$sql = "SELECT config_value FROM " . CONFIG_TABLE . " WHERE config_name = 'force_ssl'";
+	$result = $db->sql_query($sql) or message_die(GENERAL_ERROR, 'Could not read HTTPS configuration', '', __LINE__, __FILE__, $sql);
+	$row = $db->sql_fetchrow($result);
+	$db->sql_freeresult($result);
+
+	if ($row)
+	{
+		$sql = "UPDATE " . CONFIG_TABLE . " SET config_value = '$force_ssl' WHERE config_name = 'force_ssl'";
+	}
+	else
+	{
+		$sql = "INSERT INTO " . CONFIG_TABLE . " (config_name, config_value) VALUES ('force_ssl', '$force_ssl')";
+	}
+	$db->sql_query($sql) or message_die(GENERAL_ERROR, 'Could not save HTTPS configuration', '', __LINE__, __FILE__, $sql);
+	sql_cache('clear', 'board_config');
+	$board_config['force_ssl'] = $force_ssl;
+	if ($force_ssl)
+	{
+		phpbb_force_ssl_redirect();
+	}
+
+	$message = $lang['Config_updated'] . "<br /><br />" . sprintf($lang['Click_return_config'], "<a href=\"" . append_sid("admin_board.$phpEx?mode=ssl") . "\">", "</a>") . "<br /><br />" . sprintf($lang['Click_return_admin_index'], "<a href=\"" . append_sid("index.$phpEx?pane=right") . "\">", "</a>");
+	message_die(GENERAL_MESSAGE, $message);
+}
+
 if ( isset($HTTP_POST_VARS['submit']) )
 {
     $message = $lang['Config_updated'] . "<br /><br />" . sprintf($lang['Click_return_config'], "<a href=\"" . append_sid("admin_board.$phpEx?mode=$mode") . "\">", "</a>") . "<br /><br />" . sprintf($lang['Click_return_admin_index'], "<a href=\"" . append_sid("index.$phpEx?pane=right") . "\">", "</a>");
@@ -155,11 +222,32 @@ $template->assign_vars(array(
 	'L_POSTING' => $lang['conf_posting'],
 	'L_ADDON_POSTING' => $lang['l_addon_posting'],
 	'L_ADDON_VIEWTOPIC' => $lang['l_addon_viewtopic'],
+	'L_SSL' => $lang['conf_ssl'],
 	'L_YES' => $lang['Yes'],
 	'L_NO' => $lang['No'])
 );
 
-if ( $mode == 'config' || $mode == '' )
+if ( $mode == 'ssl' )
+{
+	$template->set_filenames(array(
+		'body' => 'admin/board_config_ssl_body.tpl')
+	);
+	$template->assign_vars(array(
+		'L_FORCE_SSL' => $lang['force_ssl'],
+		'L_FORCE_SSL_EXPLAIN' => $lang['force_ssl_explain'],
+		'L_COOKIE_SECURE' => $lang['Cookie_secure'],
+		'L_COOKIE_SECURE_EXPLAIN' => $lang['Cookie_secure_explain'],
+		'L_SUBMIT' => $lang['Submit'],
+		'L_YES' => $lang['Yes'],
+		'L_NO' => $lang['No'],
+		'FORCE_SSL_YES' => (!empty($board_config['force_ssl'])) ? $checked : '',
+		'FORCE_SSL_NO' => (empty($board_config['force_ssl'])) ? $checked : '',
+		'S_COOKIE_SECURE_ENABLED' => (!empty($new['cookie_secure'])) ? $checked : '',
+		'S_COOKIE_SECURE_DISABLED' => (empty($new['cookie_secure'])) ? $checked : '',
+		'S_HIDDEN_FIELDS' => '<input type="hidden" name="mode" value="ssl">')
+	);
+}
+else if ( $mode == 'config' || $mode == '' )
 {
 	$template->set_filenames(array(
 		'body' => 'admin/board_config_body.tpl')
@@ -176,6 +264,15 @@ if ( $mode == 'config' || $mode == '' )
 		'L_SITE_NAME' => $lang['Site_name'],
 		'L_COLOR' => $lang['Font_color'],
 		'L_SITE_DESCRIPTION' => $lang['Site_desc'],
+		'L_FAVICON_URL' => $lang['Favicon_url'],
+		'L_FAVICON_URL_EXPLAIN' => $lang['Favicon_url_explain'],
+		'L_COOKIE_NOTICE' => $lang['Cookie_notice_title'],
+		'L_COOKIE_NOTICE_ENABLE' => $lang['Cookie_notice_enable'],
+		'L_COOKIE_NOTICE_EXPLAIN' => $lang['Cookie_notice_explain'],
+		'L_COOKIE_NOTICE_REOPEN' => $lang['Cookie_notice_reopen'],
+		'L_COOKIE_NOTICE_REOPEN_EXPLAIN' => $lang['Cookie_notice_reopen_explain'],
+		'L_COOKIE_NOTICE_CUSTOM' => $lang['Cookie_notice_custom'],
+		'L_COOKIE_NOTICE_CUSTOM_EXPLAIN' => $lang['Cookie_notice_custom_explain'],
 		'L_DISABLE_BOARD' => $lang['Deactivate'],
 		'L_DISABLE_BOARD_EXPLAIN' => $lang['Board_disable_explain'],
 		'L_NONE' => $lang['None'],
@@ -209,10 +306,6 @@ if ( $mode == 'config' || $mode == '' )
 		'L_INBOX_LIMIT' => $lang['Inbox_limits'],
 		'L_SENTBOX_LIMIT' => $lang['Sentbox_limits'],
 		'L_SAVEBOX_LIMIT' => $lang['Savebox_limits'],
-		'L_COPPA_SETTINGS' => $lang['COPPA_settings'],
-		'L_COPPA_FAX' => $lang['COPPA_fax'],
-		'L_COPPA_MAIL' => $lang['COPPA_mail'],
-		'L_COPPA_MAIL_EXPLAIN' => $lang['COPPA_mail_explain'],
 		'L_EMAIL_SETTINGS' => $lang['Email_settings'],
 		'L_BOARD_EMAIL_FORM' => $lang['Board_email_form'],
 		'L_BOARD_EMAIL_FORM_EXPLAIN' => $lang['Board_email_form_explain'],
@@ -225,6 +318,7 @@ if ( $mode == 'config' || $mode == '' )
 		'L_USE_SMTP' => $lang['Use_SMTP'],
 		'L_USE_SMTP_EXPLAIN' => $lang['Use_SMTP_explain'],
 		'L_SMTP_SERVER' => $lang['SMTP_server'],
+		'L_SMTP_PORT' => $lang['SMTP_port'],
 		'L_SMTP_USERNAME' => $lang['SMTP_username'],
 		'L_SMTP_USERNAME_EXPLAIN' => $lang['SMTP_username_explain'],
 		'L_SMTP_PASSWORD' => $lang['SMTP_password'],
@@ -244,6 +338,12 @@ if ( $mode == 'config' || $mode == '' )
 		'CHECK_ADDRESS_NO' => (!$new['check_address']) ? $checked : '',
 		'SITENAME' => $new['sitename'],
 		'SITE_DESCRIPTION' => $new['site_desc'],
+		'FAVICON_URL' => $new['favicon_url'],
+		'COOKIE_NOTICE_ENABLED_YES' => ($new['cookie_notice_enabled']) ? $checked : '',
+		'COOKIE_NOTICE_ENABLED_NO' => (!$new['cookie_notice_enabled']) ? $checked : '',
+		'COOKIE_NOTICE_REOPEN_ENABLED_YES' => ($new['cookie_notice_reopen_enabled']) ? $checked : '',
+		'COOKIE_NOTICE_REOPEN_ENABLED_NO' => (!$new['cookie_notice_reopen_enabled']) ? $checked : '',
+		'COOKIE_NOTICE_TEXT' => $new['cookie_notice_text'],
 		'DESC_COLOR' => $new['desc_color'],
 		'NAME_COLOR' => $new['name_color'],
 		'FLOOD_INTERVAL' => $new['flood_interval'],
@@ -278,8 +378,6 @@ if ( $mode == 'config' || $mode == '' )
 		'INBOX_LIMIT' => $new['max_inbox_privmsgs'],
 		'SENTBOX_LIMIT' => $new['max_sentbox_privmsgs'],
 		'SAVEBOX_LIMIT' => $new['max_savebox_privmsgs'],
-		'COPPA_MAIL' => $new['coppa_mail'],
-		'COPPA_FAX' => $new['coppa_fax'],
 		'BOARD_EMAIL_FORM_ENABLE' => ($new['board_email_form']) ? $checked : '',
 		'BOARD_EMAIL_FORM_DISABLE' => (!$new['board_email_form']) ? $checked : '',
 		'BOARD_EMAIL' => $new['board_email'],
@@ -289,6 +387,7 @@ if ( $mode == 'config' || $mode == '' )
 		'SMTP_YES' => ($new['smtp_delivery']) ? $checked : '',
 		'SMTP_NO' => (!$new['smtp_delivery']) ? $checked : '',
 		'SMTP_HOST' => $new['smtp_host'],
+		'SMTP_PORT' => $new['smtp_port'],
 		'SMTP_USERNAME' => $new['smtp_username'],
 		'SMTP_PASSWORD' => $new['smtp_password'],
 		'AA_CHECK_0' => (!$new['allow_autologin']) ? ' selected="selected"' : '',

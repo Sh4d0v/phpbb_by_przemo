@@ -5,3 +5,7 @@ Message sent to you follows:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 {MESSAGE}
+
+
+To stop receiving bulk emails, use this unsubscribe link:
+{UNSUBSCRIBE_URL}

@@ -1,5 +1,5 @@
 Subject: A user has reported a post
-Charset: iso-8859-1
+Charset: iso-8859-2
 
 Hello {USERNAME}!
 

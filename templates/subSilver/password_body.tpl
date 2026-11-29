@@ -7,18 +7,18 @@
   </tr>
 </table>
 
-<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline" align="center">
+<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle" align="center">
   <tr> 
 	<th colspan="2" height="25" class="thHead" nowrap="nowrap">{L_ENTER_PASSWORD}</th>
   </tr>
   <tr>
 	<td width="50%" class="row1" align="right"><span class="gen">{L_PASSWORD}:</span></td>
 	<td width="50%" class="row1"> 
-	  <input type="password" class="post" name="password" size="30" maxlength="20">
+	  <input type="password" class="post form-control" name="password" size="30" maxlength="20">
 	</td>
   </tr>
   <tr> 
-	<td colspan="2" align="center" class="catBottom" height="28">{S_HIDDEN_FIELDS}<input type="submit" name="submit" class="mainoption" value="{L_SUBMIT}">&nbsp;&nbsp;<input type="submit" name="cancel" class="mainoption" value="{L_CANCEL}"></td>
+	<td colspan="2" align="center" class="catBottom" height="28">{S_HIDDEN_FIELDS}<input type="submit" name="submit" class="mainoption btn btn-primary btn-sm" value="{L_SUBMIT}">&nbsp;&nbsp;<input type="submit" name="cancel" class="mainoption btn btn-primary btn-sm" value="{L_CANCEL}"></td>
   </tr>
 </table>
 

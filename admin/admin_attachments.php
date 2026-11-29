@@ -95,11 +95,29 @@ $check_upload = (isset($HTTP_POST_VARS['settings'])) ? TRUE : FALSE;
 $check_image_cat = (isset($HTTP_POST_VARS['cat_settings'])) ? TRUE : FALSE;
 $search_imagick = (isset($HTTP_POST_VARS['search_imagick'])) ? TRUE : FALSE;
 
+$yes_no_switches = array('disable_mod', 'allow_pm_attach', 'allow_ftp_upload', 'attachment_topic_review', 'display_order', 'show_apcp', 'ftp_pasv_mode');
+
 $clear_cache = false;
 foreach( $attach_config as $config_name => $config_value )
 {
 
 	$new_attach[$config_name] = get_var($config_name, trim($attach_config[$config_name]));
+
+	// Read yes/no settings directly from POST so the explicit radio value '0' is saved.
+	if ($submit && ($mode == 'manage' || $mode == 'cats') && in_array($config_name, $yes_no_switches, true))
+	{
+		$new_attach[$config_name] = trim($config_value);
+
+		if (array_key_exists($config_name, $HTTP_POST_VARS) && !is_array($HTTP_POST_VARS[$config_name]))
+		{
+			$posted_value = (string) $HTTP_POST_VARS[$config_name];
+
+			if ($posted_value === '0' || $posted_value === '1')
+			{
+				$new_attach[$config_name] = $posted_value;
+			}
+		}
+	}
 
 	if (!$size && !$submit && $config_name == 'max_filesize')
 	{
@@ -463,8 +481,6 @@ if ($mode == 'manage')
 	$template->set_filenames(array(
 		'body' => 'admin/attach_manage_body.tpl')
 	);
-
-	$yes_no_switches = array('disable_mod', 'allow_pm_attach', 'allow_ftp_upload', 'attachment_topic_review', 'display_order', 'show_apcp', 'ftp_pasv_mode');
 
 	for ($i = 0; $i < sizeof($yes_no_switches); $i++)
 	{

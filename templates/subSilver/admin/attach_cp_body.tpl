@@ -7,12 +7,12 @@
   <table width="100%" cellspacing="2" cellpadding="2" border="0" align="center">
 	<tr> 
 	  <td align="right" nowrap="nowrap"><span class="genmed">{L_VIEW}:&nbsp;{S_VIEW_SELECT}&nbsp;&nbsp; 
-		<input type="submit" name="submit" value="{L_SUBMIT}" class="liteoption">
+		<input type="submit" name="submit" value="{L_SUBMIT}" class="liteoption btn btn-primary btn-sm">
 		</span></td>
 	</tr>
   </table>
 
-<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle">
   <tr> 
 	<th width="50%" nowrap="nowrap" height="25" class="thCornerL">{L_STATISTIC}</th>
 	<th width="50%" height="25" class="thCornerR">{L_VALUE}</th>

@@ -74,11 +74,13 @@
   <table width="100%" cellspacing="2" cellpadding="2" border="0" align="center">
 	<tr> 
 	  <td align="right" nowrap="nowrap"><span class="genmed">{L_SELECT_SORT_FIELD}:&nbsp;{S_FIELD_SELECT}&nbsp;&nbsp;{L_SORT_ORDER}:&nbsp;{S_ORDER_SELECT}&nbsp;&nbsp; 
-		<input type="submit" name="submit" value="{L_SUBMIT}" class="liteoption">
+		<input type="submit" name="submit" value="{L_SUBMIT}" class="liteoption btn btn-primary btn-sm">
 		</span>
 	  </td>
 	</tr>
-<table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline"> 
+  </table>
+</form>
+<table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 	<tr> 
 		<th class="thCornerL" height="20" valign="middle" nowrap="nowrap">{L_VOTE_ID}</th> 
 		<th class="thTop" height="20" valign="middle" nowrap="nowrap">{L_POLL_TOPIC}</th> 

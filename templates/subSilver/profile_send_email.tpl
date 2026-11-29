@@ -30,7 +30,7 @@ function checkForm(formObj) {
 	</tr>
 </table>
 
-<table border="0" cellpadding="3" cellspacing="1" width="100%" class="forumline">
+<table border="0" cellpadding="3" cellspacing="1" width="100%" class="forumline table table-sm align-middle">
 	<tr> 
 		<th class="thHead" colspan="2" height="25"><b>{L_SEND_EMAIL_MSG}</b></th>
 	</tr>
@@ -40,23 +40,23 @@ function checkForm(formObj) {
 	</tr>
 	<tr> 
 		<td class="row1" width="22%"><span class="gen"><b>{L_SUBJECT}</b></span></td>
-		<td class="row2" width="78%"><span class="gen"><input type="text" name="subject" size="45" maxlength="100" style="width:450px" tabindex="2" class="post" onFocus="Active(this)" onBlur="NotActive(this)" value="{SUBJECT}"></span></td>
+		<td class="row2" width="78%"><span class="gen"><input type="text" name="subject" size="45" maxlength="100" style="width:450px" tabindex="2" class="post form-control" onFocus="Active(this)" onBlur="NotActive(this)" value="{SUBJECT}"></span></td>
 	</tr>
 	<tr> 
 		<td class="row1" valign="top"><span class="gen"><b>{L_MESSAGE_BODY}</b></span><br><span class="gensmall">{L_MESSAGE_BODY_DESC}</span></td>
-		<td class="row2"><span class="gen"><textarea name="message" rows="25" cols="40" style="width:450px" tabindex="3" class="post" onFocus="Active(this)" onBlur="NotActive(this)" >{MESSAGE}</textarea></span></td>
+		<td class="row2"><span class="gen"><textarea name="message" rows="25" cols="40" style="width:450px" tabindex="3" class="post form-control" onFocus="Active(this)" onBlur="NotActive(this)" >{MESSAGE}</textarea></span></td>
 	</tr>
 	<tr> 
 		<td class="row1" valign="top"><span class="gen"><b>{L_OPTIONS}</b></span></td>
 		<td class="row2"><table cellspacing="0" cellpadding="1" border="0">
 			<tr> 
-				<td><input type="checkbox" name="cc_email"  value="1" checked="checked"></td>
+				<td><input type="checkbox" name="cc_email"  value="1" checked="checked" class="form-check-input"></td>
 				<td><span class="gen">{L_CC_EMAIL}</span></td>
 			</tr>
 		</table></td>
 	</tr>
 	<tr>
-		<td class="catBottom" colspan="2" align="center" height="28"><input type="submit" tabindex="6" name="submit" class="mainoption" value="{L_SEND_EMAIL}">{S_HIDDEN_FIELDS}</td>
+		<td class="catBottom" colspan="2" align="center" height="28"><input type="submit" tabindex="6" name="submit" class="mainoption btn btn-primary btn-sm" value="{L_SEND_EMAIL}">{S_HIDDEN_FIELDS}</td>
 	</tr>
 </table>
 

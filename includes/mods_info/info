@@ -15,7 +15,7 @@ Ponizej zamieszczam przyklad zastosowania.
 
 Plik memberlist.php i includes/functions.php w CheckFiles po instalacji moda:
 
-                                     [ suma obecna ] > [ suma prawid³owa ] Iloœæ znaków: Aktualnie > Oryginalnie
+                                     [ suma obecna ] > [ suma prawid³owa ] Ilo¶æ znaków: Aktualnie > Oryginalnie
 memberlist.php: [ 68608e284b88a649309a3e1a6a0cddc5 ] > [ 642f20c1cd5f591de21982176855507111 ] | 17340 > 17290 (50) 
 functions.php:  [ fbb1d67f9ad74e39b201144f10ddbf0f ] > [ d079425d1c6773039f0d573036d23f33 ] | 69376 > 69476 (-100)
 

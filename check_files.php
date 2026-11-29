@@ -54,9 +54,6 @@ else
 	include($phpbb_root_path . 'language/lang_polish/lang_check_files.' . $phpEx);
 }
 
-$lang['checksum_correct'] = ($lang['checksum_correct']) ? $lang['checksum_correct'] : 'correct checksum';
-$lang['checksum_current'] = ($lang['checksum_current']) ? $lang['checksum_current'] : 'current checksum';
-
 $mode = isset($_POST['mode']) ? $_POST['mode'] : (isset($_GET['mode']) ? $_GET['mode'] : '');
 $type = isset($_POST['type']) ? $_POST['type'] : (isset($_GET['type']) ? $_GET['type'] : '');
 $cf = 'check_files.' . $phpEx;
@@ -77,7 +74,7 @@ if (isset($userdata) && is_array($userdata) && $userdata['user_level'] == ADMIN)
 	if ($repair_requested && (strtoupper(isset($_SERVER['REQUEST_METHOD']) ? $_SERVER['REQUEST_METHOD'] : '') !== 'POST' || !check_sid(isset($_POST['sid']) ? $_POST['sid'] : '')))
 	{
 		http_response_code(403);
-		exit('Invalid repair request. Reload the report and try again.');
+		exit($lang['invalid_repair_request']);
 	}
 }
 
@@ -92,37 +89,57 @@ function check_files_repair_form_start($type, $field)
 
 function md5_checksum($file)
 {
-	if ( @file_exists($file) )
+	if (@file_exists($file))
 	{
 		$fd = @fopen($file, 'rb');
-		$fileContents = @fread($fd, @filesize($file));
+		if (!$fd)
+		{
+			return false;
+		}
+		$fileSize = @filesize($file);
+		if ($fileSize === false)
+		{
+			@fclose($fd);
+			return false;
+		}
+		$fileContents = ($fileSize > 0) ? @fread($fd, $fileSize) : '';
 		@fclose($fd);
+		if ($fileContents === false)
+		{
+			return false;
+		}
 		$fileContents = str_replace("\r\n", "\n", $fileContents);
 		$fileContents = str_replace("\r", "\n", $fileContents);
 		return md5($fileContents);
-
 	}
-	else
-	{
-		return false;
-	}
+	return false;
 }
 
 function strlen_used_chars($file)
 {
-	if ( @file_exists($file) )
+	if (@file_exists($file))
 	{
 		$fd = @fopen($file, 'rb');
-		$fileContents = @fread($fd, @filesize($file));
+		if (!$fd)
+		{
+			return false;
+		}
+		$fileSize = @filesize($file);
+		if ($fileSize === false)
+		{
+			@fclose($fd);
+			return false;
+		}
+		$fileContents = ($fileSize > 0) ? @fread($fd, $fileSize) : '';
 		@fclose($fd);
-		return strlen(str_replace(array(" ","\t","\n","\r"), '', $fileContents));
+		if ($fileContents === false)
+		{
+			return false;
+		}
+		return strlen(str_replace(array(" ", "\t", "\n", "\r"), '', $fileContents));
 	}
-	else
-	{
-		return false;
-	}
+	return false;
 }
-
 echo'<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
  <head>
@@ -158,9 +175,9 @@ echo'<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 				<td class="bodyline" valign="top">';
 
 
-$dbversion = '1.13.0';
+$dbversion = '1.13.1';
 
-echo '<h3>CheckFiles - phpBB by Przemo ' . $lang['version'] . ' ' . $dbversion . '</h3>' . $version_check . (($mode) ? '<h5>' . $lang['sql_checkng'] . '</h5>' : '');
+echo '<h3>CheckFiles - phpBB by Przemo ' . $lang['version'] . ' ' . $dbversion . '</h3>' . (($mode) ? '<h5>' . $lang['sql_checkng'] . '</h5>' : '');
 if ( @filesize("config.$phpEx") > 50 && $userdata['user_level'] == ADMIN )
 {
 	echo '<font size="1">' . $lang['admin_explain'] . '</font>';
@@ -169,6 +186,9 @@ if ( @filesize("config.$phpEx") > 50 && $userdata['user_level'] == ADMIN )
 echo '<hr>';
 
 include($phpbb_root_path . 'check_data.'.$phpEx);
+
+// Drive the integrity scan from every file registered in the generated manifest.
+$file_list = array_keys($md5_sum);
 
 if ( defined('PHPBB_INSTALLED') )
 {
@@ -948,7 +968,8 @@ if ( defined('PHPBB_INSTALLED') )
 	{
 		echo '<tr><td colspan="2"><a href="' . $cf.(($mode) ? '' : '?mode=sql') . '">' . (($mode) ? $lang['back'] : $lang['check_SQL']) . '</a></td></tr>';
 	}
-	echo '<tr><td colspan="2"><a href="index.php">Forum</a><br /><br /></td></tr>';
+	$check_again_url = function_exists('append_sid') ? append_sid($cf) : $cf;
+	echo '<tr><td colspan="2"><a href="' . $check_again_url . '">' . $lang['check_again'] . '</a><br /><br /></td></tr>';
 	if ( phpversion() < 4.1 )
 	{
 		$phpver = '<font color="#FF0000"><b>' . phpversion() . ' - ' . $lang['to_low_php'] . '</b></font>';
@@ -997,11 +1018,23 @@ if ( defined('PHPBB_INSTALLED') )
 	$ini_val = ( @phpversion() >= '4.0.0' ) ? 'ini_get' : 'get_cfg_var';
 	echo '<tr><td valign="top"><table border="0">';
 	echo '<tr><td>' . $lang['domain_name'] . '</td><td>: ' . $board_config['server_name'] . '</font></td></tr>';
-	echo '<tr><td>Check address</td><td>: ' . $board_config['check_address'] . '</td></tr>';
-	echo '<tr><td>Cookie secure</td><td>: ' . $board_config['cookie_secure'] . '</td></tr>';
+	echo '<tr><td>' . $lang['cf_check_address'] . '</td><td>: ' . $board_config['check_address'] . '</td></tr>';
+	echo '<tr><td>' . $lang['cf_cookie_secure'] . '</td><td>: ' . $board_config['cookie_secure'] . '</td></tr>';
 	echo '<tr><td>PHP version</td><td>: ' . $phpver . '</td></tr>';
 	echo '<tr><td>' . $lang['gzip'] . '</td><td>: ' . $l_gzip_compress . '</td></tr>';
-	echo '<tr><td>' . $lang['Wrong_sql_version'] . '</td><td>: ' . (($board_config['version'] != $dbversion) ? '<font color="#FF0000"><b>' . $board_config['version'] . '</b></font>' : $board_config['version'] . ' - <font color="#009900"><b>OK</b></font>') . '</td></tr>';
+	$checkfiles_dbversion = isset($board_config['version']) ? (string) $board_config['version'] : '';
+	$checkfiles_version_sql = "SELECT config_value FROM " . CONFIG_TABLE . " WHERE config_name = 'version'";
+	if ($checkfiles_version_result = $db->sql_query($checkfiles_version_sql))
+	{
+		$checkfiles_version_row = $db->sql_fetchrow($checkfiles_version_result);
+		if (is_array($checkfiles_version_row) && isset($checkfiles_version_row['config_value']))
+		{
+			$checkfiles_dbversion = (string) $checkfiles_version_row['config_value'];
+		}
+		$db->sql_freeresult($checkfiles_version_result);
+	}
+	$checkfiles_dbversion_html = xhtmlspecialchars($checkfiles_dbversion);
+	echo '<tr><td>' . $lang['Wrong_sql_version'] . '</td><td>: ' . (($checkfiles_dbversion != $dbversion) ? '<font color="#FF0000"><b>' . $checkfiles_dbversion_html . '</b></font>' : $checkfiles_dbversion_html . ' - <font color="#009900"><b>OK</b></font>') . '</td></tr>';
 	echo '</table></td><td>&nbsp;&nbsp;&nbsp;</td><td valign="top"><table border="0">';
 	echo '<tr><td>MySql version</td><td>: ' . $version . '</td></tr>';
 	$cf_cache_work = 'Cache: <b>' . (($sql_work) ? $lang['Yes'] : (($sql_cache_enable) ? $lang['No'] : $lang['Disabled']));
@@ -1195,45 +1228,59 @@ if ( isset($HTTP_GET_VARS['set_size']) )
 	exit;
 }
 
-echo '<hr /><table><tr><td><b>' . $lang['fcr'] . '</b></td></tr></table>';
+echo '<hr /><table><tr><td><b>' . $lang['fcr'] . '</b><br /><font size="1">' . sprintf($lang['checking_files'], count($file_list)) . '</font></td></tr></table>';
+if (function_exists('ob_get_level') && ob_get_level() > 0 && function_exists('ob_flush'))
+{
+	@ob_flush();
+}
+@flush();
 
 $result = '';
 for($i=0; count($file_list) > $i; $i++)
 {
-	if ( md5_checksum($file_list[$i]) != trim($md5_sum[$file_list[$i]]) )
-	{
-		$content = md5_checksum($file_list[$i]);
-		$filesize = strlen_used_chars($phpbb_root_path . $file_list[$i]);
-		$mod_file = (isset($add_size[$file_list[$i]])) ? true : false;
-		if ( !$mod_file || ($filesize != $sizes[$file_list[$i]] + $add_size[$file_list[$i]]) )
-		{
-			$file_name = ($add_size[$file_list[$i]]) ? '<font color="#0033CC">' . $file_list[$i] . '</font>' : $file_list[$i];
-			$result .= ($content) ? '
-			<tr>
-				<td><b><font style="font-family: Arial, Helvetica; font-size: 11px;">' . $file_name . '</font></b></td>
-				<td nowrap="nowrap">: <b><font style="font-family: Arial; font-size: 11px;" color="#FF0000">' . $lang['wrong_content'] . ' !</font></b><font style="font-family: Arial; font-size: 11px;"> [ ' . $content . ' ] &gt; [ ' . trim($md5_sum[$file_list[$i]]) . ' ]</font> </td>
-				<td align="right" nowrap="nowrap"><font style="font-family: Arial; font-size: 11px;"> ' . $filesize . ' - ' . $sizes[$file_list[$i]] . ' (' . ($filesize - $sizes[$file_list[$i]] - $add_size[$file_list[$i]]) . ')</font></td>
-			</tr>
-			' : '
-			<tr>
-				<td><font color="#FF0000" style="font-family: Arial, Helvetica; font-size: 11px;"><b>' . $file_list[$i] . '</b></font></td><td>: <b>' . $lang['file_missing'] . ' !</b></td>
-			</tr>';
-			$wrong_content = true;
-		}
-		else if ($mod_file)
-		{
-			$result .= ($content) ? '
-			<tr>
-				<td><b><font color="#0033CC" style="font-family: Arial, Helvetica; font-size: 11px;">' . $file_list[$i] . '</font></b></td>
-				<td nowrap="nowrap">: <b><font color="#009900" style="font-family: Arial; font-size: 11px;">' . $lang['modified'] . ' </font></b><font style="font-family: Arial; font-size: 11px;"> [ ' . $content . ' ] &gt; [ ' . trim($md5_sum[$file_list[$i]]) . ' ]</font> </td>
-				<td align="right" nowrap="nowrap"><font style="font-family: Arial; font-size: 11px;"> ' . $filesize . ' - ' . $sizes[$file_list[$i]] . ' (' . ($filesize - $sizes[$file_list[$i]] - $add_size[$file_list[$i]]) . ')</font></td>
-			</tr>
-			' : '
-			<tr>
-				<td><font color="#FF0000" style="font-family: Arial, Helvetica; font-size: 11px;"><b>' . $file_list[$i] . '</b></font></td><td>: <b>' . $lang['file_missing'] . ' !</b></td>
-			</tr>';
-		}
-	}
+    $file_path = $file_list[$i];
+    $current_md5 = md5_checksum($file_path);
+    $expected_md5 = isset($md5_sum[$file_path]) ? trim($md5_sum[$file_path]) : '';
+    $expected_size = isset($sizes[$file_path]) ? intval($sizes[$file_path]) : null;
+    $added_size = isset($add_size[$file_path]) ? intval($add_size[$file_path]) : 0;
+    $mod_file = isset($add_size[$file_path]);
+
+    if ($expected_md5 === '' || $current_md5 != $expected_md5)
+    {
+        $content = $current_md5;
+        $filesize = strlen_used_chars($phpbb_root_path . $file_path);
+        $size_matches = ($expected_size !== null && $filesize == $expected_size + $added_size);
+        $display_size = ($expected_size !== null) ? $expected_size : '?';
+        $display_delta = ($expected_size !== null) ? ($filesize - $expected_size - $added_size) : '?';
+        if (!$mod_file || !$size_matches)
+        {
+            $file_name = ($added_size) ? '<font color="#0033CC">' . $file_path . '</font>' : $file_path;
+            $result .= ($content) ? '
+            <tr>
+                <td><b><font style="font-family: Arial, Helvetica; font-size: 11px;">' . $file_name . '</font></b></td>
+                <td nowrap="nowrap">: <b><font style="font-family: Arial; font-size: 11px;" color="#FF0000">' . $lang['wrong_content'] . ' !</font></b><font style="font-family: Arial; font-size: 11px;"> [ ' . $content . ' ] &gt; [ ' . $expected_md5 . ' ]</font> </td>
+                <td align="right" nowrap="nowrap"><font style="font-family: Arial; font-size: 11px;"> ' . $filesize . ' - ' . $display_size . ' (' . $display_delta . ')</font></td>
+            </tr>
+            ' : '
+            <tr>
+                <td><font color="#FF0000" style="font-family: Arial, Helvetica; font-size: 11px;"><b>' . $file_path . '</b></font></td><td>: <b>' . $lang['file_missing'] . ' !</b></td>
+            </tr>';
+            $wrong_content = true;
+        }
+        else if ($mod_file)
+        {
+            $result .= ($content) ? '
+            <tr>
+                <td><b><font color="#0033CC" style="font-family: Arial, Helvetica; font-size: 11px;">' . $file_path . '</font></b></td>
+                <td nowrap="nowrap">: <b><font style="font-family: Arial; font-size: 11px;" color="#009900">' . $lang['modified'] . ' </font></b><font style="font-family: Arial; font-size: 11px;"> [ ' . $content . ' ] &gt; [ ' . $expected_md5 . ' ]</font> </td>
+                <td align="right" nowrap="nowrap"><font style="font-family: Arial; font-size: 11px;"> ' . $filesize . ' - ' . $display_size . ' (' . $display_delta . ')</font></td>
+            </tr>
+            ' : '
+            <tr>
+                <td><font color="#FF0000" style="font-family: Arial, Helvetica; font-size: 11px;"><b>' . $file_path . '</b></font></td><td>: <b>' . $lang['file_missing'] . ' !</b></td>
+            </tr>';
+        }
+    }
 }
 $echo = ( $result ) ? '
 <table border="0">
@@ -1264,7 +1311,10 @@ $echo = ( $result ) ? '
 </table>';
 echo $echo . '</td></tr></table></body></html>';
 
-@$db->sql_close();
+if (isset($db) && is_object($db) && method_exists($db, 'sql_close'))
+{
+	@$db->sql_close();
+}
 exit;
 
 ?>

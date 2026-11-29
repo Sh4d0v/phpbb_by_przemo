@@ -40,6 +40,26 @@ require($phpbb_root_path . 'extension.inc');
 require('./pagestart.' . $phpEx);
 include($phpbb_root_path . 'language/lang_' . $board_config['default_lang'] . '/lang_mass_email.' . $phpEx);
 
+$mass_email_language_defaults = array(
+	'Last_login_filter' => 'Last login',
+	'Last_login_any' => 'Any time',
+	'Last_login_7' => 'Within 7 days',
+	'Last_login_30' => 'Within 30 days',
+	'Last_login_90' => 'Within 90 days',
+	'Last_login_180' => 'Within 180 days',
+	'Last_login_older180' => 'More than 180 days ago',
+	'Last_login_never' => 'Never',
+	'Bulk_email_individual_count' => '%d recipients (individual delivery)'
+);
+foreach ($mass_email_language_defaults as $key => $value)
+{
+	if (!isset($lang[$key]))
+	{
+		$lang[$key] = $value;
+	}
+}
+
+
 //
 // Increase maximum execution time in case of a lot of users, but don't complain about it if it isn't
 // allowed.
@@ -60,8 +80,8 @@ if ( !function_exists('mass_email') )
 				message_die(GENERAL_ERROR, 'Unable to delete from mass email table', '', __LINE__, __FILE__, $sql);
 			}
 
-			$sql = "INSERT  INTO " . MASS_EMAIL . " (mass_email_user_id, mass_email_text, mass_email_subject, mass_email_bcc, mass_email_html, mass_email_to)
-				VALUES (" . $userdata['user_id'] . ", '" . str_replace("\'", "''", $message) . "', '" . str_replace("\'", "''", $subject) . "', '" . serialize($bcc_list) . "', $use_html, '" . str_replace("\'", "''", $to) . "')";
+			$sql = "INSERT INTO " . MASS_EMAIL . " (mass_email_user_id, mass_email_text, mass_email_subject, mass_email_bcc, mass_email_html, mass_email_to)
+				VALUES (" . intval($userdata['user_id']) . ", '" . $db->sql_escape($message) . "', '" . $db->sql_escape($subject) . "', '" . $db->sql_escape(serialize($bcc_list)) . "', " . intval($use_html) . ", '" . $db->sql_escape($to) . "')";
 			if (!$db->sql_query($sql))
 			{
 				message_die(GENERAL_ERROR, 'Unable to insert into mass email table', '', __LINE__, __FILE__, $sql);
@@ -78,6 +98,10 @@ if ( !function_exists('mass_email') )
 				message_die(CRITICAL_ERROR, 'Could not query data from mass email table');
 			}
 			$row = $db->sql_fetchrow($result);
+			if (!$row)
+			{
+				message_die(GENERAL_ERROR, 'Mass email progress data was not found.');
+			}
 
 			$message = $row['mass_email_text'];
 			$subject = $row['mass_email_subject'];
@@ -106,51 +130,76 @@ if ( !function_exists('mass_email') )
 			$board_config['smtp_host'] = @$ini_val('SMTP');
 		}
 
-		$emailer = new emailer($board_config['smtp_delivery']);
-
-		$emailer->from($board_config['email_from']);
-		$emailer->replyto($board_config['email_return_path']);
-
 		if ( isset($bcc_list[$start]) && is_array($bcc_list[$start]) )
 		{
-			$users_ids = implode(', ', $bcc_list[$start]);
-
-			$sql = "SELECT user_email FROM " . USERS_TABLE . "
-			WHERE user_id IN($users_ids)";
-			if ( !($result = $db->sql_query($sql)) )
+			$users_ids = implode(', ', array_map('intval', $bcc_list[$start]));
+			$sql = "SELECT u.user_id, u.user_email FROM " . USERS_TABLE . " u
+				LEFT JOIN " . MASS_EMAIL_OPTOUTS . " o ON o.user_id = u.user_id AND o.opted_out_at > 0
+				WHERE u.user_id IN($users_ids) AND o.user_id IS NULL";
+			if (!($result = $db->sql_query($sql)))
 			{
 				message_die(GENERAL_ERROR, 'Could not select users email', '', __LINE__, __FILE__, $sql);
 			}
-			if ( $row = $db->sql_fetchrow($result) )
+			if ($row = $db->sql_fetchrow($result))
 			{
 				do
 				{
-					$emailer->bcc($row['user_email']);
+					if (empty($row['user_email'])) { continue; }
+					$recipient_id = intval($row['user_id']);
+					$sql = "SELECT user_id FROM " . MASS_EMAIL_OPTOUTS . " WHERE user_id = $recipient_id AND opted_out_at > 0 LIMIT 1";
+					$preference_result = $db->sql_query($sql);
+					if (!$preference_result) { message_die(GENERAL_ERROR, 'Could not check email preference.', '', __LINE__, __FILE__, $sql); }
+					$preference = $db->sql_fetchrow($preference_result);
+					$db->sql_freeresult($preference_result);
+					if ($preference) { continue; }
+					try { $unsubscribe_token = bin2hex(random_bytes(32)); }
+					catch (Exception $exception) { message_die(GENERAL_ERROR, 'Could not create a secure unsubscribe token.'); }
+					$token_hash = hash('sha256', $unsubscribe_token);
+					$sql = "INSERT INTO " . MASS_EMAIL_OPTOUTS . " (user_id, token_hash, opted_out_at) VALUES ($recipient_id, '$token_hash', 0)";
+					if (!$db->sql_query($sql)) { message_die(GENERAL_ERROR, 'Could not save unsubscribe token.', '', __LINE__, __FILE__, $sql); }
+					$sql = "SELECT user_id FROM " . MASS_EMAIL_OPTOUTS . " WHERE user_id = $recipient_id AND opted_out_at > 0 LIMIT 1";
+					$preference_result = $db->sql_query($sql);
+					if (!$preference_result) { message_die(GENERAL_ERROR, 'Could not recheck email preference.', '', __LINE__, __FILE__, $sql); }
+					$preference = $db->sql_fetchrow($preference_result);
+					$db->sql_freeresult($preference_result);
+					if ($preference) { continue; }
+					$protocol = !empty($board_config['force_ssl']) ? 'https://' : phpbb_get_server_protocol();
+					$host_source = trim((string) $board_config['server_name']);
+					$host_source = preg_replace('#^https?://#i', '', $host_source);
+					$host_source = trim(explode('/', $host_source, 2)[0]);
+					$host_parts = @parse_url('http://' . $host_source);
+					$host = (is_array($host_parts) && !empty($host_parts['host'])) ? $host_parts['host'] : '';
+					if ($host === '') { message_die(GENERAL_ERROR, 'Forum host is not configured.'); }
+					$configured_port = (is_array($host_parts) && isset($host_parts['port'])) ? intval($host_parts['port']) : 0;
+					$port_suffix = ($configured_port > 0 && !(($protocol == 'https://' && $configured_port == 443) || ($protocol == 'http://' && $configured_port == 80))) ? ':' . $configured_port : (($configured_port > 0) ? '' : phpbb_get_server_port());
+					$base_path = '/' . trim($board_config['script_path'], '/');
+					$base_path = ($base_path == '/') ? '' : $base_path;
+					$unsubscribe_url = $protocol . $host . $port_suffix . $base_path . '/mass_email_unsubscribe.' . $phpEx . '?u=' . $recipient_id . '&t=' . $unsubscribe_token;
+					$emailer = new emailer($board_config['smtp_delivery']);
+					$emailer->from($board_config['email_from']);
+					$emailer->replyto($board_config['email_return_path']);
+					$emailer->use_template('admin_send_email');
+					$emailer->email_address($row['user_email']);
+					$emailer->set_subject($subject);
+					$emailer->use_html($use_html);
+					$email_headers = 'X-AntiAbuse: Board servername - ' . $board_config['server_name'] . "\n";
+					$email_headers .= 'X-AntiAbuse: User_id - ' . $userdata['user_id'] . "\n";
+					$email_headers .= 'X-AntiAbuse: Username - ' . preg_replace('/[\r\n]+/', ' ', $userdata['username']) . "\n";
+					$email_headers .= 'X-AntiAbuse: User IP - ' . decode_ip($user_ip) . "\n";
+					$email_headers .= 'List-Unsubscribe: <' . $unsubscribe_url . ">\r\n";
+					$email_headers .= "List-Unsubscribe-Post: List-Unsubscribe=One-Click\r\n";
+					$emailer->extra_headers($email_headers);
+					$emailer->assign_vars(array(
+						'SITENAME' => $board_config['sitename'],
+						'BOARD_EMAIL' => $board_config['board_email'],
+						'MESSAGE' => $message,
+						'UNSUBSCRIBE_URL' => $unsubscribe_url));
+					$emailer->send();
+					$emailer->reset();
 				}
-				while ( $row = $db->sql_fetchrow($result) );
+				while ($row = $db->sql_fetchrow($result));
 			}
-
-			$email_headers = 'X-AntiAbuse: Board servername - ' . $board_config['server_name'] . "\n";
-			$email_headers .= 'X-AntiAbuse: User_id - ' . $userdata['user_id'] . "\n";
-			$email_headers .= 'X-AntiAbuse: Username - ' . $userdata['username'] . "\n";
-			$email_headers .= 'X-AntiAbuse: User IP - ' . decode_ip($user_ip) . "\n";
-
-			$emailer->use_template('admin_send_email');
-			$emailer->email_address($to);
-			$emailer->set_subject(stripslashes($subject));
-			$emailer->use_html($use_html);
-			$emailer->extra_headers($email_headers);
-
-			$email_message = ($use_html) ? str_replace(array('&plusmn;', '&para;', '¥', '·', '&brvbar;', '&not;'), array('±', '¶', '¼', '¡', '¦', '¬'), stripslashes($message)) : stripslashes($message);
-
-			$emailer->assign_vars(array(
-				'SITENAME' => $board_config['sitename'],
-				'BOARD_EMAIL' => $board_config['board_email'], 
-				'MESSAGE' => $email_message)
-			);
-
-			$emailer->send();
-			$emailer->reset();
+			$db->sql_freeresult($result);
 
 			$addr = append_sid("admin_mass_email.$phpEx?start=" . ($start + 1));
 			$message = '<meta http-equiv="refresh" content="3;url=' . $addr . '">' . sprintf($lang['Mass_next_step'], ($start + 1), count($bcc_list)) . '<br /><br /><a href="' . $addr . '">' . $lang['Next'] . '</a>';
@@ -172,25 +221,45 @@ if ( !function_exists('mass_email') )
 	}
 }
 
-if ( $HTTP_GET_VARS['start'] )
-{
-	mass_email('', '', '', '', '', intval($HTTP_GET_VARS['start']));
-}
-
 $message = '';
 $subject = '';
+$start = (isset($HTTP_GET_VARS['start']) && is_scalar($HTTP_GET_VARS['start'])) ? max(0, intval($HTTP_GET_VARS['start'])) : 0;
+$error = false;
+$error_msg = '';
+$group_id = -1;
+$preview_groups = $lang['All_users'];
+$use_html = 0;
+$email_language = '';
+$notice = '';
+$page_title = $lang['Email'];
+$last_login_filter = '';
+
+if ($start > 0)
+{
+	$resume_sid = (isset($HTTP_GET_VARS['sid']) && is_scalar($HTTP_GET_VARS['sid'])) ? $HTTP_GET_VARS['sid'] : '';
+	if (!check_sid($resume_sid))
+	{
+		message_die(GENERAL_MESSAGE, 'Invalid session. Reload the page and try again.');
+	}
+	mass_email('', '', '', '', '', $start);
+}
 
 //
 // Do the job ...
 //
 if ( isset($HTTP_POST_VARS['message']) || isset($HTTP_POST_VARS['subject']) )
 {
-	$subject = trim($HTTP_POST_VARS['subject']);
-	$message = trim($HTTP_POST_VARS['message']);
-	$use_html = ($HTTP_POST_VARS['html'] == 1) ? 1 : 0;
-	if ( isset($HTTP_POST_VARS['language']) )
+	$post_sid = (isset($HTTP_POST_VARS['sid']) && is_scalar($HTTP_POST_VARS['sid'])) ? $HTTP_POST_VARS['sid'] : '';
+	if (!check_sid($post_sid))
 	{
-		$email_language = $HTTP_POST_VARS['language'];
+		message_die(GENERAL_MESSAGE, 'Invalid session. Reload the page and try again.');
+	}
+	$subject = trim((isset($HTTP_POST_VARS['subject']) && is_scalar($HTTP_POST_VARS['subject'])) ? preg_replace('/[\r\n]+/', ' ', $HTTP_POST_VARS['subject']) : '');
+	$message = trim((isset($HTTP_POST_VARS['message']) && is_scalar($HTTP_POST_VARS['message'])) ? $HTTP_POST_VARS['message'] : '');
+	$use_html = (isset($HTTP_POST_VARS['html']) && $HTTP_POST_VARS['html'] == 1) ? 1 : 0;
+	if (isset($HTTP_POST_VARS['language']) && is_scalar($HTTP_POST_VARS['language']))
+	{
+		$email_language = preg_replace('/[^a-z0-9_-]/i', '', $HTTP_POST_VARS['language']);
 	}
 
 	$error = FALSE;
@@ -208,10 +277,37 @@ if ( isset($HTTP_POST_VARS['message']) || isset($HTTP_POST_VARS['subject']) )
 		$error_msg .= ( !empty($error_msg) ) ? '<br />' . $lang['Empty_message'] : $lang['Empty_message'];
 	}
 
-	$group_id = intval($HTTP_POST_VARS[POST_GROUPS_URL]);
-	$sql_language = ($email_language) ? "AND u.user_lang = '" . str_replace("\'", "''", $email_language) . "'": '';
-
-	$sql = ( $group_id != -1 ) ? "SELECT u.user_id FROM (" . USERS_TABLE . " u, " . USER_GROUP_TABLE . " ug) WHERE ug.group_id = $group_id AND ug.user_pending <> " . TRUE . " AND u.user_id = ug.user_id $sql_language" : "SELECT u.user_id FROM " . USERS_TABLE . " u WHERE u.user_id <> " . ANONYMOUS . " $sql_language";
+	$group_id = (isset($HTTP_POST_VARS[POST_GROUPS_URL]) && is_scalar($HTTP_POST_VARS[POST_GROUPS_URL])) ? intval($HTTP_POST_VARS[POST_GROUPS_URL]) : -1;
+	$last_login_filter = (isset($HTTP_POST_VARS['last_login']) && is_scalar($HTTP_POST_VARS['last_login'])) ? $HTTP_POST_VARS['last_login'] : '';
+	$allowed_login_filters = array('', '7', '30', '90', '180', 'older180', 'never');
+	if (!in_array($last_login_filter, $allowed_login_filters, true))
+	{
+		$last_login_filter = '';
+	}
+	$sql_language = ($email_language) ? "AND u.user_lang = '" . str_replace("'", "''", $email_language) . "'" : '';
+	$sql = "SELECT DISTINCT u.user_id FROM " . USERS_TABLE . " u
+		LEFT JOIN " . MASS_EMAIL_OPTOUTS . " o ON o.user_id = u.user_id AND o.opted_out_at > 0";
+	if ($group_id != -1)
+	{
+		$sql .= " INNER JOIN " . USER_GROUP_TABLE . " ug ON ug.user_id = u.user_id AND ug.group_id = $group_id AND ug.user_pending <> " . TRUE;
+	}
+	$sql .= " WHERE u.user_id <> " . ANONYMOUS . " AND o.user_id IS NULL $sql_language";
+	switch ($last_login_filter)
+	{
+		case '7':
+		case '30':
+		case '90':
+		case '180':
+			$sql .= " AND u.user_lastvisit >= " . (CR_TIME - intval($last_login_filter) * 86400);
+			break;
+		case 'older180':
+			$sql .= " AND u.user_lastvisit > 0 AND u.user_lastvisit < " . (CR_TIME - 180 * 86400);
+			break;
+		case 'never':
+			$sql .= " AND u.user_lastvisit = 0";
+			break;
+	}
+	$sql .= " ORDER BY u.user_id ASC";
 
 	if ( !isset($HTTP_POST_VARS['send']) )
 	{
@@ -220,27 +316,30 @@ if ( isset($HTTP_POST_VARS['message']) || isset($HTTP_POST_VARS['subject']) )
 			message_die(GENERAL_ERROR, 'Could not select group members', '', __LINE__, __FILE__, $sql);
 		}
 
-		if ( !($row = $db->sql_fetchrow($result)) )
+		$row = $db->sql_fetchrow($result);
+		$count_users = 0;
+		if (!$row)
 		{
 			$err_message = ( $group_id != -1 ) ? $lang['Group_not_exist'] : $lang['No_user_id_specified'];
-
 			$error = true;
 			$error_msg .= ( !empty($error_msg) ) ? '<br />' . $err_message : $err_message;
 		}
-		$count_users = 0;
-		do
+		else
 		{
-			$count_users++;
+			do
+			{
+				$count_users++;
+			}
+			while ( $row = $db->sql_fetchrow($result) );
 		}
-		while ( $row = $db->sql_fetchrow($result) );
 
-		$count_emails = (ceil($count_users / 85)) + 1;
+		$count_emails = (int) ceil($count_users / 20);
 
 		$template->assign_block_vars('preview', array());
 		if ( $count_emails > 1 )
 		{
 			$template->assign_block_vars('preview.emails', array(
-				'EMAILS' => sprintf($lang['Emails_admin'], $count_users, $count_emails))
+				'EMAILS' => sprintf($lang['Bulk_email_individual_count'], $count_users))
 			);
 		}
 
@@ -255,7 +354,7 @@ if ( isset($HTTP_POST_VARS['message']) || isset($HTTP_POST_VARS['subject']) )
 				@unlink($phpbb_root_path . 'files/tmp/preview.html');
 				if ( $fp = @fopen($phpbb_root_path . 'files/tmp/preview.html', 'w') )
 				{
-					$write_message = str_replace(array('&plusmn;', '&para;', '¥', '·', '&brvbar;', '&not;'), array('±', '¶', '¼', '¡', '¦', '¬'), stripslashes($message));
+					$write_message = str_replace(array('&plusmn;', '&para;', '¥', '·', '&brvbar;', '&not;'), array('±', '¶', '¼', '¡', '¦', '¬'), $message);
 					fwrite($fp, $write_message);
 				}
 				else
@@ -269,7 +368,7 @@ if ( isset($HTTP_POST_VARS['message']) || isset($HTTP_POST_VARS['subject']) )
 			}
 		}
 		$template->assign_vars(array(
-			'S_PREVIEW_FIELDS' => '<input type="hidden" name="message" value="' . xhtmlspecialchars(stripslashes($message)) . '" /><input type="hidden" name="subject" value="' . xhtmlspecialchars(stripslashes($subject)) . '" /><input type="hidden" name="html" value="' . $use_html . '" /><input type="hidden" name="language" value="' . $email_language . '" /><input type="hidden" name="' . POST_GROUPS_URL . '" value="' . $group_id . '" />')
+			'S_PREVIEW_FIELDS' => '<input type="hidden" name="message" value="' . xhtmlspecialchars($message) . '" /><input type="hidden" name="subject" value="' . xhtmlspecialchars($subject) . '" /><input type="hidden" name="html" value="' . $use_html . '" /><input type="hidden" name="language" value="' . $email_language . '" /><input type="hidden" name="last_login" value="' . $last_login_filter . '" /><input type="hidden" name="' . POST_GROUPS_URL . '" value="' . $group_id . '" />')
 		);
 	}
 	else if ( !isset($HTTP_POST_VARS['improve']) )
@@ -283,21 +382,19 @@ if ( isset($HTTP_POST_VARS['message']) || isset($HTTP_POST_VARS['subject']) )
 		{
 			$bcc_list = array();
 			$j = 0;
-			$bcc_list[0] = array($row['user_id']);
-
-			for ($i=1;;$i++)
+			do
 			{
-				if ( !( $row = $db->sql_fetchrow($result)) )
+				if (!isset($bcc_list[$j]))
 				{
-					break;
+					$bcc_list[$j] = array();
 				}
-				$bcc_list[$j][] = $row['user_id'];
-
-				if (($i % 85) == 0 )
+				$bcc_list[$j][] = intval($row['user_id']);
+				if (count($bcc_list[$j]) >= 20)
 				{
 					$j++;
 				}
 			}
+			while ($row = $db->sql_fetchrow($result));
 			$db->sql_freeresult($result);
 		}
 		else
@@ -309,7 +406,7 @@ if ( isset($HTTP_POST_VARS['message']) || isset($HTTP_POST_VARS['subject']) )
 
 		if ( !$error )
 		{
-			mass_email($bcc_list, $HTTP_POST_VARS['to'], $use_html, $message, $subject, 0);
+			mass_email($bcc_list, '', $use_html, $message, $subject, 0);
 		}
 	}
 }
@@ -368,6 +465,22 @@ if ( $row = $db->sql_fetchrow($result) )
 }
 $select_list .= '</select>';
 
+$last_login_labels = array(
+	'' => $lang['Last_login_any'],
+	'7' => $lang['Last_login_7'],
+	'30' => $lang['Last_login_30'],
+	'90' => $lang['Last_login_90'],
+	'180' => $lang['Last_login_180'],
+	'older180' => $lang['Last_login_older180'],
+	'never' => $lang['Last_login_never']
+);
+$last_login_select = '<select name="last_login" class="form-select">';
+foreach ($last_login_labels as $filter_value => $filter_label)
+{
+	$selected = ($last_login_filter === $filter_value) ? ' selected="selected"' : '';
+	$last_login_select .= '<option value="' . $filter_value . '"' . $selected . '>' . $filter_label . '</option>';
+}
+$last_login_select .= '</select>';
 
 $template->set_filenames(array(
 	'body' => 'admin/user_email_body.tpl')
@@ -378,16 +491,18 @@ $selected_language = (isset($email_language)) ? $email_language : '';
 $message = ($use_html) ? str_replace(array('&plusmn;', '&para;', '¥', '·', '&brvbar;', '&not;'), array('±', '¶', '¼', '¡', '¦', '¬'), $message) : $message;
 
 $template->assign_vars(array(
-	'MESSAGE' => xhtmlspecialchars(stripslashes($message)),
-	'MESSAGE_PREVIEW' => str_replace("\n", "<br />", xhtmlspecialchars(stripslashes($message))),
-	'SUBJECT' => xhtmlspecialchars(stripslashes($subject)),
+	'MESSAGE' => xhtmlspecialchars($message),
+	'MESSAGE_PREVIEW' => str_replace("\n", "<br />", xhtmlspecialchars($message)),
+	'SUBJECT' => xhtmlspecialchars($subject),
 	'LANGUAGE_SELECT' => language_select($selected_language, 'language', 'language', array('', $lang['All_users'])),
 	'HTML_YES' => ($use_html) ? ' checked="checked"' : '',
 	'HTML_NO' => (!$use_html) ? ' checked="checked"' : '',
 	'PREVIEW_GROUPS' => $preview_groups,
 	'PREVIEW_LANGUAGE' => ($selected_language) ? $selected_language : $lang['All_users'],
+	'LAST_LOGIN_SELECT' => $last_login_select,
+	'PREVIEW_LAST_LOGIN' => isset($last_login_labels[$last_login_filter]) ? $last_login_labels[$last_login_filter] : $last_login_labels[''],
+	'L_LAST_LOGIN' => $lang['Last_login_filter'],
 	'PREVIEW_HTML' => ($use_html) ? 'html <a href="../files/tmp/preview.html" target="_blank">' . $lang['Preview'] . '</a>' : 'text',
-	'USER_EMAIL' => $userdata['user_email'],
 
 	'L_IMPROVE' => $lang['Improve'],
 	'L_USERS_LANGUAGE' => $lang['Users_language'],
@@ -402,9 +517,9 @@ $template->assign_vars(array(
 	'L_EMAIL' => $lang['Preview'],
 	'L_SEND' => $lang['Submit'],
 	'L_NOTICE' => $notice,
-	'L_EMAIL_TO' => $lang['Mass_email_to'],
 
 	'S_USER_ACTION' => append_sid('admin_mass_email.'.$phpEx),
+	'SID' => htmlspecialchars($userdata['session_id'], ENT_QUOTES, 'ISO-8859-2'),
 	'S_GROUP_SELECT' => $select_list)
 );
 

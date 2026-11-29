@@ -1,4 +1,4 @@
-<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 	<tr>
 		<th class="thHead" align="center">{L_BAN_REASONS}</th>
 	</tr>

@@ -141,6 +141,7 @@ $lang['Search_unanswered'] = 'Zobacz posty bez odpowiedzi';
 
 $lang['Register'] = 'Rejestracja';
 $lang['Profile'] = 'Profil';
+$lang['Profile_edit_short'] = 'Zmieñ';
 $lang['Edit_profile'] = 'Zmieñ swój profil';
 $lang['Search'] = 'Szukaj';
 $lang['Memberlist'] = 'U¿ytkownicy';
@@ -304,7 +305,7 @@ $lang['Flood_Error'] = 'Nie mo¿esz wys³aæ nowego postu tak szybko po poprzednim,
 $lang['Empty_subject'] = 'Musisz wpisaæ temat je¶li wysy³asz nowy w±tek';
 $lang['Empty_message'] = 'Musisz wpisaæ wiadomo¶æ przed wys³aniem';
 $lang['Forum_locked'] = 'To forum jest zablokowane, nie mo¿esz pisaæ dodawaæ ani zmieniaæ na nim czegokolwiek';
-$lang['Topic_locked'] = 'Ten temat jest zablokowany bez mo¿liwo¶ci zmiany postów lub pisania odpowiedzi';
+$lang['Topic_locked'] = 'Zamkni&#281;ty';
 $lang['No_topic_id'] = 'Musisz wybraæ temat do wys³ania odpowiedzi';
 $lang['No_valid_mode'] = 'Mo¿esz jedynie pisaæ nowe, odpowiadaæ, zmieniaæ lub cytowaæ wiadomo¶ci, wróæ i spróbuj ponownie';
 $lang['No_such_post'] = 'Taki post lub temat nie istnieje, byæ mo¿e zosta³ przed chwil± usuniêty, wróæ i spróbuj ponownie';
@@ -773,6 +774,19 @@ $lang['Welcome'] = 'Witamy';
 $lang['Poll'] = 'Ankieta';
 $lang['Vote'] = 'G³osuj';
 $lang['bbcode_y_help'] = 'Wy¶rodkowanie: [center]tekst[/center] Rada: zaznacz tekst i kliknij';
+$lang['bbcode_left_help'] = 'Wyrównaj do lewej: [left]tekst[/left]';
+$lang['bbcode_right_help'] = 'Wyrównaj do prawej: [right]tekst[/right]';
+$lang['bbcode_justify_help'] = 'Wyjustuj tekst: [justify]tekst[/justify]';
+$lang['bbcode_strike_help'] = 'Przekre¶lenie tekstu: [s]tekst[/s]';
+$lang['bbcode_spoiler_help'] = 'Ukryty spoiler: [spoiler]tekst[/spoiler]';
+$lang['bbcode_youtube_help'] = 'Film YouTube: [youtube]https://www.youtube.com/watch?v=ID_FILMU[/youtube]';
+$lang['bbcode_spoiler_title'] = 'Spoiler';
+$lang['bbcode_left_label'] = 'Lewo';
+$lang['bbcode_right_label'] = 'Prawo';
+$lang['bbcode_justify_label'] = 'Wyjustuj';
+$lang['bbcode_strike_label'] = 'S';
+$lang['bbcode_spoiler_label'] = 'Spoiler';
+$lang['bbcode_youtube_label'] = 'YouTube';
 $lang['bbcode_e_help'] = 'Zanikaj±cy tekst: [fade]text[/fade] Rada: zaznacz tekst i kliknij';
 $lang['bbcode_k_help'] = 'Przewijany tekst: [scroll]tekst[/scroll] Rada: zaznacz tekst i kliknij';
 $lang['bbcode_s2_help'] = 'Cieñ: [shadow=red]text[/shadow] Rada: zaznacz tekst i wybierz kolor';
@@ -838,7 +852,6 @@ $lang['Staff'] = 'Osoby odpowiedzialne za Forum';
 $lang['Admin'] = 'Administrator';
 $lang['Junior'] = 'Junior Admin';
 $lang['Period'] = 'Na forum od <b>%d</b> dni';
-$lang['Topic_bookmark'] = 'Dodaj temat do Ulubionych';
 $lang['Day_users'] = 'Przez ostatnie %s godziny byli na forum:';
 $lang['last_visitors_more'] = 'Pe³na lista';
 $lang['search_keywords_error'] = 'U¿y³e¶ za du¿o s³ów przy próbie szukania. <br>Mo¿esz ich wykorzystaæ (maksymalnie): <b>%s</b>.';
@@ -868,7 +881,7 @@ $lang['login_to_shoutcast'] = 'Musisz siê zalogowaæ ¿eby wys³aæ wiadomo¶æ lub wy
 $lang['sb_banned_send'] = 'Nie mo¿esz wysy³aæ wiadomo¶ci';
 $lang['l_alert_sb'] = 'Czy na pewno chcesz usun±æ wiadomo¶æ?';
 $lang['l_refresh_sb'] = 'Shoutbox otrzyma³ 100 pustych odpowiedzi od serwera, aby kontynuowaæ naci¶nij ten przycisk.';
-$lang['sb_restriction'] = 'Shoutbox zosta³ wy³±czony lub otrzyma¶eœ bana.';
+$lang['sb_restriction'] = 'Shoutbox zosta³ wy³±czony lub otrzyma¶e¶ bana.';
 $lang['l_cancel_sb'] = 'Anuluj';
 $lang['l_edit_sb'] = 'Zapisz';
 $lang['emotki'] = 'Bu¼ki';
@@ -887,7 +900,7 @@ $lang['quote_image'] = 'Obrazek';
 $lang['Gender'] = 'P³eæ';
 $lang['Male'] = 'Mê¿czyzna';
 $lang['Female'] = 'Kobieta';
-$lang['No_gender_specify'] = 'Nie wiadomo :)';
+$lang['No_gender_specify'] = 'Nie podam/inna';
 $lang['topic_expire_mod'] = 'Wyga¶nie za: ';
 $lang['Forum_link_visited'] = 'Odwiedzono %d razy';
 $lang['Redirect'] = 'Przeniesienie';
@@ -1015,7 +1028,9 @@ $lang['your_post'] = ' Twój post:';
 $lang['Reason'] = 'Powód';
 $lang['subject_notify_delete'] = 'Twój %s zosta³ usuniêty';
 $lang['topic_link'] = "\n\rLink do tematu: %s";
-$lang['forum_service'] = 'Obs³uga forum';
+$lang['forum_service'] = 'System';
+$lang['Mention_PM_Subject'] = 'Wzmianka w temacie';
+		$lang['Mention_PM_Body'] = "U¿ytkownik %s oznaczy³ Ciê w temacie %s.\n\nZobacz post: %s";
 $lang['confirm_report_post'] = 'Czy na pewno chcesz zg³osiæ ten post do Moderatora i Administratora?';
 $lang['Accept'] = 'Zaakceptuj';
 $lang['Reject'] = 'Odrzuæ';
@@ -1063,5 +1078,62 @@ $lang['Tell_friend_message_missing'] = 'Wpisz tre¶æ wiadomo¶ci.';
 //
 // That's all Folks!
 // -------------------------------------------------
+
+
+$lang['Contact_title'] = 'Kontakt z administracj±';
+$lang['Contact_intro'] = 'Wiadomo¶æ zostanie wys³ana do administratorów forum jako prywatna wiadomo¶æ.';
+$lang['Contact_name'] = 'Twoja nazwa';
+$lang['Contact_email'] = 'Adres e-mail';
+$lang['Contact_subject'] = 'Temat';
+$lang['Contact_message'] = 'Wiadomo¶æ';
+$lang['Contact_send'] = 'Wy¶lij';
+$lang['Contact_captcha_answer'] = 'Wynik dzia&#322;ania';
+$lang['Contact_success'] = 'Wiadomo¶æ zosta³a wys³ana do administratorów forum.';
+$lang['Contact_error_expired'] = 'Formularz wygas³ albo zosta³ wys³any zbyt szybko. Od¶wie¿ stronê i spróbuj ponownie.';
+$lang['Contact_error_required'] = 'Wpisz poprawn± nazwê, adres e-mail, temat i tre¶æ wiadomo¶ci.';
+$lang['Contact_error_limit_check'] = 'Nie uda³o siê sprawdziæ limitu wysy³ania. Spróbuj ponownie pó¼niej.';
+$lang['Contact_error_rate_limit'] = 'Z tej sieci niedawno wys³ano wiadomo¶æ. Spróbuj ponownie za minutê.';
+$lang['Contact_error_admin_query'] = 'Nie uda³o siê odnale¼æ administratora forum.';
+$lang['Contact_error_no_admin'] = 'Nie znaleziono aktywnego administratora forum.';
+$lang['Contact_error_limit_save'] = 'Nie uda³o siê zapisaæ limitu wysy³ania. Spróbuj ponownie pó¼niej.';
+$lang['Contact_error_pm_send'] = 'Nie uda³o siê przekazaæ wiadomo¶ci administratorowi.';
+$lang['SiteMap_saved'] = 'Ustawienia mapy strony zosta³y zapisane.';
+$lang['Mass_email_unsubscribe_title'] = 'Rezygnacja z masowej korespondencji';
+$lang['Mass_email_unsubscribe_confirm'] = 'Czy chcesz zrezygnowaæ z przysz³ych masowych wiadomo¶ci e-mail z tego forum?';
+$lang['Mass_email_unsubscribe_button'] = 'Wypisz mnie';
+$lang['Mass_email_unsubscribe_success'] = 'Ten adres zosta³ wypisany z masowej korespondencji.';
+$lang['Mass_email_unsubscribe_already'] = 'Ten adres jest ju¿ wypisany z masowej korespondencji.';
+$lang['Mass_email_unsubscribe_error'] = 'Link jest nieprawid³owy albo wygas³.';
+
+// Labels introduced by the responsive subSilver interface and related features.
+$lang['Username_too_long'] = 'Nazwa u&#380;ytkownika mo&#380;e mie&#263; maksymalnie 25 znak&#243;w.';
+$lang['Cookie_notice_title'] = 'Informacja o cookies';
+$lang['Cookie_notice_close'] = 'Zamknij';
+$lang['Cookie_notice_reopen'] = 'Otw&#243;rz informacj&#281; o cookies';
+$lang['Cookie_notice_default_text'] = 'Forum u&#380;ywa plik&#243;w cookies niezb&#281;dnych do utrzymania sesji, logowania i zapami&#281;tania ustawie&#324;. Je&#347;li wybierzesz automatyczne logowanie, token mo&#380;e by&#263; przechowywany do 12 miesi&#281;cy. Zablokowanie cookies mo&#380;e uniemo&#380;liwi&#263; logowanie lub ograniczy&#263; dzia&#322;anie forum. Materia&#322;y zewn&#281;trzne osadzone w postach mog&#261; korzysta&#263; z w&#322;asnych plik&#243;w cookies dostawcy.';
+$lang['Add_warning'] = 'Dodaj ostrze&#380;enie';
+$lang['Copy_link'] = 'Link';
+$lang['Copy_post_link_title'] = 'Skopiuj adres posta';
+$lang['Copy_post_link_copied'] = 'Skopiowano';
+$lang['Copy_post_link_success_aria'] = 'Adres posta skopiowano';
+$lang['Copy_post_link_aria'] = 'Skopiuj adres posta';
+$lang['Copy_post_link_prompt'] = 'Skopiuj adres posta:';
+$lang['Theme_toggle'] = 'Zmie&#324; motyw';
+$lang['Theme_switch_to_light'] = 'Prze&#322;&#261;cz na tryb jasny';
+$lang['Theme_switch_to_dark'] = 'Prze&#322;&#261;cz na tryb ciemny';
+$lang['Theme_light'] = 'Jasny';
+$lang['Theme_dark'] = 'Ciemny';
+$lang['External_link_warning'] = 'Opuszczasz forum i przechodzisz do zewn&#281;trznej witryny. Czy chcesz kontynuowa&#263;?';
+$lang['Mention_users_to_tag'] = 'U&#380;ytkownicy do oznaczenia';
+$lang['Registration_calculation_alt'] = 'Rozwi&#261;&#380; wy&#347;wietlone dzia&#322;anie';
+$lang['Registration_calculation_label'] = 'Wynik dzia&#322;ania';
+$lang['Registration_email_local_part'] = 'Cz&#281;&#347;&#263; adresu przed znakiem @';
+$lang['Registration_email_domain_part'] = 'Cz&#281;&#347;&#263; adresu po znaku @';
+$lang['Hidden_message_requires_reply'] = 'Je&#347;li jeste&#347; zarejestrowanym u&#380;ytkownikiem, musisz odpowiedzie&#263; w tym temacie, aby zobaczy&#263; t&#281; ukryt&#261; wiadomo&#347;&#263;.';
+$lang['Html_lang_code'] = 'pl';
+
+
+$lang['Registration_calculation_aria'] = 'Oblicz: %s';
+$lang['Youtube_player_title'] = 'Odtwarzacz YouTube';
 
 ?>

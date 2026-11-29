@@ -4,7 +4,7 @@
 <p>{L_EXPLAIN}</p>
 
 <form action="{S_ACTION}" method="post">
-  <table cellpadding="4" cellspacing="1" border="0" class="forumline" align="center">
+  <table cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle" align="center">
 	<tr> 
 	  <th class="thHead" colspan="2">{L_TITLE}</th>
 	</tr>
@@ -13,7 +13,7 @@
 	  <td class="row2">{LANGUAGE_SELECT}</td>
 	</tr>
 	<tr> 
-	  <td class="catBottom" colspan="2" align="center"><input type="submit" name="submit" value="{L_SUBMIT}" class="mainoption"></td>
+	  <td class="catBottom" colspan="2" align="center"><input type="submit" name="submit" value="{L_SUBMIT}" class="mainoption btn btn-primary btn-sm"></td>
 	</tr>
   </table>
 </form>

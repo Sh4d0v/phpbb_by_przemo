@@ -120,9 +120,9 @@ if (!$statistics->result_cache_used)
 		$bar_percent = @round($user_data[$i]['used_counter'] * $cst);
 		switch ($user_data[$i]['user_gender']){
 			case NO_GENDER: $gender = $lang['No_gender_specify']; $gender_image =''; break;
-			case MALE: $gender = '<img src="' . $current_template_path . 'images/icon_minigender_male.gif" border="0" alt="' . $lang['Male'] . '" />';
+			case MALE: $gender = '<img src="' . $current_template_path . 'images/icon_minigender_male.svg" width="16" height="16" alt="' . $lang['Male'] . '" />';
 		break;
-			case FEMALE: $gender = '<img src="' . $current_template_path . 'images/icon_minigender_female.gif" border="0" alt="' . $lang['Female'] . '" />';
+			case FEMALE: $gender = '<img src="' . $current_template_path . 'images/icon_minigender_female.svg" width="16" height="16" alt="' . $lang['Female'] . '" />';
 		break;
 		}
 
@@ -142,7 +142,16 @@ else
 	for ($i = 0; $i < $result_cache->block_num_vars('gender'); $i++)
 	{
 		// Method 1: We are assigning the block variables from the result cache to the template. ;)
-		$template->assign_block_vars('gender', $result_cache->get_block_array('gender', $i));
+		$cached_gender = $result_cache->get_block_array('gender', $i);
+		if (isset($cached_gender['GENDER']))
+		{
+			$cached_gender['GENDER'] = str_replace(
+				array('icon_minigender_male.gif', 'icon_minigender_female.gif'),
+				array('icon_minigender_male.svg', 'icon_minigender_female.svg'),
+				$cached_gender['GENDER']
+			);
+		}
+		$template->assign_block_vars('gender', $cached_gender);
 
 	}
 

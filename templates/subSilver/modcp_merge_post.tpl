@@ -5,7 +5,7 @@
 	  <td align="left"><span class="nav"><a href="{U_INDEX}" class="nav">{L_INDEX}</a>{NAV_CAT_DESC}</span></td>
 	</tr>
   </table>
-  <table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline">
+  <table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 	<tr> 
 	  <th height="25" class="thHead" colspan="3" nowrap="nowrap">{L_MERGE_POST_TOPIC}</th>
 	</tr>
@@ -21,10 +21,10 @@
 		<table width="60%" cellspacing="0" cellpadding="0" border="0" align="center">
 		  <tr> 
 			<td width="50%" align="center"> 
-			  <input class="liteoption" type="submit" name="merge_type_all" value="{L_MERGE_POSTS}">
+			  <input class="liteoption btn btn-primary btn-sm" type="submit" name="merge_type_all" value="{L_MERGE_POSTS}">
 			</td>
 			<td width="50%" align="center"> 
-			  <input class="liteoption" type="submit" name="merge_type_beyond" value="{L_MERGE_AFTER}">
+			  <input class="liteoption btn btn-primary btn-sm" type="submit" name="merge_type_beyond" value="{L_MERGE_AFTER}">
 			</td>
 		  </tr>
 		</table>
@@ -62,10 +62,10 @@
 		<table width="60%" cellspacing="0" cellpadding="0" border="0" align="center">
 		  <tr> 
 			<td width="50%" align="center"> 
-			  <input class="liteoption" type="submit" name="merge_type_all" value="{L_MERGE_POSTS}">
+			  <input class="liteoption btn btn-primary btn-sm" type="submit" name="merge_type_all" value="{L_MERGE_POSTS}">
 			</td>
 			<td width="50%" align="center"> 
-			  <input class="liteoption" type="submit" name="merge_type_beyond" value="{L_MERGE_AFTER}">
+			  <input class="liteoption btn btn-primary btn-sm" type="submit" name="merge_type_beyond" value="{L_MERGE_AFTER}">
 			  {S_HIDDEN_FIELDS} </td>
 		  </tr>
 		</table>

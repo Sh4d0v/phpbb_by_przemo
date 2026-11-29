@@ -59,7 +59,7 @@ if( !@function_exists('phpbb_realpath') )
 
 if( !function_exists('xhtmlspecialchars') ){
 	function xhtmlspecialchars($s) {
-		return htmlspecialchars($s, ENT_COMPAT | ENT_HTML401, "ISO-8859-1");
+		return htmlspecialchars($s, ENT_COMPAT | ENT_HTML401, "ISO-8859-2");
 	}
 }
 

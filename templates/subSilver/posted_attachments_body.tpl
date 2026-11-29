@@ -5,24 +5,24 @@
 	<!-- BEGIN attach_row -->
 		<tr> 
 			<td class="row1"><span class="gen"><b>{L_FILE_NAME}</b></span></td>
-			<td class="row2"><span class="gen"> <a class="gen" href="{attach_row.U_VIEW_ATTACHMENT}" target="_blank">{attach_row.FILE_NAME}</a></span>
+			<td class="row2"><span class="gen"> <a class="gen" href="{attach_row.U_VIEW_ATTACHMENT}" target="_blank" rel="noopener noreferrer">{attach_row.FILE_NAME}</a></span>
 			</td> 
 		</tr>
     	<tr> 
 			<td class="row1"><span class="gen"><b>{L_FILE_COMMENT}</b></span></td> 
-			<td class="row2"><span class="genmed"><textarea name="comment_list[]" rows="3" cols="35" size=40 class="post">{attach_row.FILE_COMMENT}</textarea></span>	
+			<td class="row2"><span class="genmed"><textarea name="comment_list[]" rows="3" cols="35" size=40 class="post form-control">{attach_row.FILE_COMMENT}</textarea></span>
 		    </td> 
 		</tr>
     	<tr> 
 			<td class="row1"><span class="gen"><b>{L_OPTIONS}</b></span></td> 
 			<td class="row2"><span class="genmed">
-			<input type="submit" name="edit_comment[{attach_row.ATTACH_FILENAME}]" value="{L_UPDATE_COMMENT}" class="liteoption"> 
+			<input type="submit" name="edit_comment[{attach_row.ATTACH_FILENAME}]" value="{L_UPDATE_COMMENT}" class="liteoption btn btn-primary btn-sm">
 	<!-- BEGIN switch_update_attachment -->
-			&nbsp; <input type="submit" name="update_attachment[{attach_row.ATTACH_ID}]" value="{L_UPLOAD_NEW_VERSION}" class="liteoption"> 
+			&nbsp; <input type="submit" name="update_attachment[{attach_row.ATTACH_ID}]" value="{L_UPLOAD_NEW_VERSION}" class="liteoption btn btn-primary btn-sm">
 	<!-- END switch_update_attachment -->
-			&nbsp; <input type="submit" name="del_attachment[{attach_row.ATTACH_FILENAME}]" value="{L_DELETE_ATTACHMENT}" class="liteoption"> 
+			&nbsp; <input type="submit" name="del_attachment[{attach_row.ATTACH_FILENAME}]" value="{L_DELETE_ATTACHMENT}" class="liteoption btn btn-primary btn-sm">
 	<!-- BEGIN switch_thumbnail -->
-			&nbsp; <input type="submit" name="del_thumbnail[{attach_row.ATTACH_FILENAME}]" value="{L_DELETE_THUMBNAIL}" class="liteoption"> 
+			&nbsp; <input type="submit" name="del_thumbnail[{attach_row.ATTACH_FILENAME}]" value="{L_DELETE_THUMBNAIL}" class="liteoption btn btn-primary btn-sm">
 	<!-- END switch_thumbnail -->
 		    </td> 
 		</tr>

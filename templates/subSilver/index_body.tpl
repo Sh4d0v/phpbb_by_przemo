@@ -1,6 +1,6 @@
 <!-- BEGIN switch_enable_board_msg_index --> 
 <div id="hm" style="display: ''; position: relative;">
-<table width="100%" class="forumline" cellspacing="1" cellpadding="3" border="0" align="center">
+<table width="100%" class="forumline table table-sm align-middle" cellspacing="1" cellpadding="3" border="0" align="center">
   <tr> 
    <th class="thCornerL" height="25" nowrap="nowrap" onclick="javascript:ShowHide('hm','hm2','hm3');" style="cursor: pointer" title="{L_VHIDE}">&nbsp;{L_BOARD_MSG}&nbsp;</th>
   </tr>
@@ -10,7 +10,7 @@
 </table>
 </div>
 <div id="hm2" style="display: none; position: relative;">
-<table width="100%" class="forumline" cellspacing="1" cellpadding="3" border="0" align="center">
+<table width="100%" class="forumline table table-sm align-middle" cellspacing="1" cellpadding="3" border="0" align="center">
   <tr> 
    <th class="thCornerL" height="25" nowrap="nowrap" onclick="javascript:ShowHide('hm','hm2','hm3');" style="cursor: pointer">&nbsp;{L_BOARD_MSG}&nbsp;</th>
   </tr>
@@ -24,55 +24,32 @@ if(GetCookie('hm3') == '2') ShowHide('hm', 'hm2', 'hm3');
 <!-- END switch_enable_board_msg_index --> 
 
 <!-- BEGIN custom_registration -->
-<form method="post" action="{S_PROFILE_ACTION}">
-<table width="100%" cellpadding="1" cellspacing="0" border="0" class="forumline">
-	<tr>
-		<td>
-			<table width="100%" cellpadding="3" cellspacing="0" border="0" class="forumline">
-				<tr>
-					<td class="catHead" colspan="9" height="28"><span class="cattitle">&nbsp;{L_REGIST_TITLE}</span></td>
-				</tr>
-				<tr>
-					<td class="row1" align="left" valign="middle" nowrap="nowrap"><span class="gensmall">{L_USERNAME}:</span></td>
-					<td class="row1" align="left" valign="middle"><input type="text" class="post" onFocus="Active(this)" onBlur="NotActive(this)" style="width:120px" name="username" size="25" maxlength="20" value=""></td>
-					<td class="row1">&nbsp;</td>
-					<td class="row1" align="left" valign="middle" nowrap="nowrap"><span class="gensmall">{L_PASSWORD}:</span></td>
-					<td class="row1" align="left" valign="middle"><input type="password" class="post" onFocus="Active(this)" onBlur="NotActive(this)" style="width:120px" name="new_password" size="25" maxlength="100" value=""></td>
-					<td nowrap class="row1" align="left" valign="middle" colspan="3">
-						<!-- BEGIN gender_box -->
-						<span class="gensmall">&nbsp;{L_GENDER}: {L_FEMALE}<input type="radio" name="gender" value="2"> {L_MALE}<input type="radio" name="gender" value="1"></span>
-						<!-- END gender_box -->
-						<!-- BEGIN validation -->
-						<img src="{VALIDATION_IMAGE}" width="95" height="20" border="0" alt="">&nbsp;
-						<input type="text" class="post" onFocus="Active(this); this.value=''" onBlur="NotActive(this)" name="reg_key" maxlength="4" size="4" value="{L_CODE}">&nbsp;&nbsp;&nbsp&nbsp;
-						<!-- END validation -->
-					</td>
-					<td class="row1" width="100%"></td>
-				</tr>
-				<tr>
-					<td class="row1" align="left" valign="middle"><span class="gensmall">{L_CONFIRM_PASSWORD}:</span></td>
-					<td class="row1" align="left" valign="middle"><input type="password" class="post" onFocus="Active(this)" onBlur="NotActive(this)" style="width:120px" name="password_confirm" size="25" maxlength="100" value=""></td>
-					<td class="row1">&nbsp;</td>
-					<td class="row1" align="left" valign="middle" nowrap="nowrap"><span class="gensmall">{L_EMAIL}:</span></td>
-					<td class="row1"><input type="text" class="post" style="width:120px" name="email1" size="25" maxlength="200" value="" /></td>
-					<td class="row1"><span class="genmed">@</span></td>
-					<td class="row1"><input type="text" class="post" style="width:120px" name="email2" size="25" maxlength="200" value="" /></td>
-					<td class="row1" align="left" valign="middle" nowrap="nowrap"><span class="gensmall">{CUSTOM_FIELDS}{S_HIDDEN_FIELDS}
-					<input type="submit" name="submit" value="{L_RSSUBMIT}" class="liteoption"></span></td>
-					<td class="row1" width="100%"></td>
-				</tr>
-			</table>
-		</td>
-	</tr>
-</table>
+<form method="post" action="{S_PROFILE_ACTION}" class="home-quick-registration">
+	<section class="forum-home-register-card">
+		<h2 class="forum-home-register-title">{L_REGIST_TITLE}</h2>
+		<div class="forum-home-register-grid">
+			<label>{L_USERNAME}<input type="text" class="post form-control" name="username" maxlength="25" autocomplete="username"></label>
+			<label>{L_PASSWORD}<input type="password" class="post form-control" name="new_password" maxlength="100" autocomplete="new-password"></label>
+			<label>{L_CONFIRM_PASSWORD}<input type="password" class="post form-control" name="password_confirm" maxlength="100" autocomplete="new-password"></label>
+			<div class="forum-home-register-email"><span>{L_EMAIL}</span><div class="input-group forum-email-parts"><input type="text" class="post form-control" name="email1" maxlength="200" aria-label="{L_REGISTRATION_EMAIL_LOCAL_PART}" autocomplete="email"><span class="input-group-text forum-email-at">@</span><input type="text" class="post form-control" name="email2" maxlength="200" aria-label="{L_REGISTRATION_EMAIL_DOMAIN_PART}" autocomplete="email"></div></div>
+			<!-- BEGIN gender_box -->
+			<fieldset class="forum-home-register-gender"><legend>{L_GENDER}</legend><label><input type="radio" name="gender" value="2" class="form-check-input"> {L_FEMALE}</label><label><input type="radio" name="gender" value="1" class="form-check-input"> {L_MALE}</label></fieldset>
+			<!-- END gender_box -->
+			<!-- BEGIN validation -->
+			<div class="forum-home-register-captcha"><img src="{VALIDATION_IMAGE}" width="148" height="42" alt="{L_REGISTRATION_CALCULATION_ALT}"><label for="home-register-answer">{L_REGISTRATION_CALCULATION_LABEL}<input id="home-register-answer" type="text" class="post form-control" name="reg_key" maxlength="3" inputmode="numeric" autocomplete="off"></label></div>
+			<!-- END validation -->
+			<div class="forum-registration-trap" aria-hidden="true"><input type="text" name="fax_number" value="" autocomplete="off" tabindex="-1" aria-hidden="true"></div>
+			<div class="forum-home-register-submit">{CUSTOM_FIELDS}{S_HIDDEN_FIELDS}<button type="submit" name="submit" value="{L_RSSUBMIT}" class="btn btn-primary">{L_RSSUBMIT}</button></div>
+		</div>
+	</section>
 </form>
 <!-- END custom_registration -->
 
 <!-- BEGIN switch_user_logged_out -->
-<form method="post" action="{S_LOGIN_ACTION}">
+<form method="post" action="{S_LOGIN_ACTION}" class="forum-home-login">
 <!-- END switch_user_logged_out -->
 
-<table width="100%" cellspacing="1" cellpadding="3" border="0" align="center">
+<table width="100%" cellspacing="1" cellpadding="3" border="0" align="center" class="forum-index-quickbar">
    <tr>
       <td align="left" valign="bottom"><span class="gensmall">
          <!-- BEGIN switch_user_logged_in -->
@@ -92,11 +69,11 @@ if(GetCookie('hm3') == '2') ShowHide('hm', 'hm2', 'hm3');
 		<a href="{U_SEARCH_LASTVISIT}" class="gensmall">{L_SEARCH_LASTVISIT}</a>
 		<!-- END switch_user_logged_in -->
 		<!-- BEGIN switch_user_logged_out -->
-		<span class="gensmall"><input class="post" onFocus="Active(this); this.value=''" onBlur="NotActive(this)" type="text" name="username" size="8" value="nick"/>&nbsp;<input class="post" onFocus="Active(this); this.value=''" onBlur="NotActive(this)" type="password" name="password" value="1111111" size="8">
+		<div class="gensmall forum-inline-login"><input class="post form-control" type="text" name="username" size="16" placeholder="{L_USERNAME}" autocomplete="username" aria-label="{L_USERNAME}"/><input class="post form-control" type="password" name="password" size="16" placeholder="{L_PASSWORD}" autocomplete="current-password" aria-label="{L_PASSWORD}">
 		<!-- BEGIN switch_allow_autologin -->
-		<input class="text" type="checkbox" name="autologin">
+		<label class="forum-inline-autologin"><input class="text form-check-input" type="checkbox" name="autologin" aria-label="{L_AUTO_LOGIN}"> {L_AUTO_LOGIN}</label>
 		<!-- END switch_allow_autologin -->
-		<input type="submit" class="liteoption" name="login" value="{L_LOGIN}"></span>
+		<input type="submit" class="liteoption btn btn-primary btn-sm" name="login" value="{L_LOGIN}"></div>
 		<!-- END switch_user_logged_out -->
       </td>
    </tr>
@@ -127,59 +104,36 @@ if(GetCookie('hm3') == '2') ShowHide('hm', 'hm2', 'hm3');
 </form>
 
 <!-- BEGIN custom_registration_bottom -->
-<form method="post" action="{S_PROFILE_ACTION}">
-<table width="100%" cellpadding="1" cellspacing="0" border="0" class="forumline">
-	<tr>
-		<td>
-			<table width="100%" cellpadding="3" cellspacing="0" border="0" class="forumline">
-				<tr>
-					<td class="catHead" colspan="9" height="28"><span class="cattitle">&nbsp;{L_REGIST_TITLE}</span></td>
-				</tr>
-				<tr>
-					<td class="row1" align="left" valign="middle" nowrap="nowrap"><span class="gensmall">{L_USERNAME}:</span></td>
-					<td class="row1" align="left" valign="middle"><input type="text" class="post" onFocus="Active(this)" onBlur="NotActive(this)" style="width:120px" name="username" size="25" maxlength="20" value=""></td>
-					<td class="row1">&nbsp;</td>
-					<td class="row1" align="left" valign="middle" nowrap="nowrap"><span class="gensmall">{L_PASSWORD}:</span></td>
-					<td class="row1" align="left" valign="middle"><input type="password" class="post" onFocus="Active(this)" onBlur="NotActive(this)" style="width:120px" name="new_password" size="25" maxlength="100" value=""></td>
-					<td nowrap class="row1" align="left" valign="middle" colspan="3">
-						<!-- BEGIN gender_box -->
-						<span class="gensmall">&nbsp;{L_GENDER}: {L_FEMALE}<input type="radio" name="gender" value="2"> {L_MALE}<input type="radio" name="gender" value="1"></span>
-						<!-- END gender_box -->
-						<!-- BEGIN validation -->
-						<img src="{VALIDATION_IMAGE}" width="95" height="20" border="0">&nbsp;
-						<input type="text" class="post" onFocus="Active(this); this.value=''" onBlur="NotActive(this)" name="reg_key" maxlength="4" size="4" value="{L_CODE}">&nbsp;&nbsp;&nbsp&nbsp;
-						<!-- END validation -->
-					</td>
-					<td class="row1" width="100%"></td>
-				</tr>
-				<tr>
-					<td class="row1" align="left" valign="middle"><span class="gensmall">{L_CONFIRM_PASSWORD}:</span></td>
-					<td class="row1" align="left" valign="middle"><input type="password" class="post" onFocus="Active(this)" onBlur="NotActive(this)" style="width:120px" name="password_confirm" size="25" maxlength="100" value=""></td>
-					<td class="row1">&nbsp;</td>
-					<td class="row1" align="left" valign="middle" nowrap="nowrap"><span class="gensmall">{L_EMAIL}:</span></td>
-					<td class="row1"><input type="text" class="post" style="width:120px" name="email1" size="25" maxlength="200" value="" /></td>
-					<td class="row1"><span class="genmed">@</span></td>
-					<td class="row1"><input type="text" class="post" style="width:120px" name="email2" size="25" maxlength="200" value="" /></td>
-					<td class="row1" align="left" valign="middle" nowrap="nowrap"><span class="gensmall">{CUSTOM_FIELDS}{S_HIDDEN_FIELDS}
-					<input type="submit" name="submit" value="{L_RSSUBMIT}" class="liteoption"></span></td>
-					<td class="row1" width="100%"></td>
-				</tr>
-			</table>
-		</td>
-	</tr>
-</table>
+<form method="post" action="{S_PROFILE_ACTION}" class="home-quick-registration">
+	<section class="forum-home-register-card">
+		<h2 class="forum-home-register-title">{L_REGIST_TITLE}</h2>
+		<div class="forum-home-register-grid">
+			<label>{L_USERNAME}<input type="text" class="post form-control" name="username" maxlength="25" autocomplete="username"></label>
+			<label>{L_PASSWORD}<input type="password" class="post form-control" name="new_password" maxlength="100" autocomplete="new-password"></label>
+			<label>{L_CONFIRM_PASSWORD}<input type="password" class="post form-control" name="password_confirm" maxlength="100" autocomplete="new-password"></label>
+			<div class="forum-home-register-email"><span>{L_EMAIL}</span><div class="input-group forum-email-parts"><input type="text" class="post form-control" name="email1" maxlength="200" aria-label="{L_REGISTRATION_EMAIL_LOCAL_PART}" autocomplete="email"><span class="input-group-text forum-email-at">@</span><input type="text" class="post form-control" name="email2" maxlength="200" aria-label="{L_REGISTRATION_EMAIL_DOMAIN_PART}" autocomplete="email"></div></div>
+			<!-- BEGIN gender_box -->
+			<fieldset class="forum-home-register-gender"><legend>{L_GENDER}</legend><label><input type="radio" name="gender" value="2" class="form-check-input"> {L_FEMALE}</label><label><input type="radio" name="gender" value="1" class="form-check-input"> {L_MALE}</label></fieldset>
+			<!-- END gender_box -->
+			<!-- BEGIN validation -->
+			<div class="forum-home-register-captcha"><img src="{VALIDATION_IMAGE}" width="148" height="42" alt="{L_REGISTRATION_CALCULATION_ALT}"><label for="home-register-answer-bottom">{L_REGISTRATION_CALCULATION_LABEL}<input id="home-register-answer-bottom" type="text" class="post form-control" name="reg_key" maxlength="3" inputmode="numeric" autocomplete="off"></label></div>
+			<!-- END validation -->
+			<div class="forum-registration-trap" aria-hidden="true"><input type="text" name="fax_number" value="" autocomplete="off" tabindex="-1" aria-hidden="true"></div>
+			<div class="forum-home-register-submit">{CUSTOM_FIELDS}{S_HIDDEN_FIELDS}<button type="submit" name="submit" value="{L_RSSUBMIT}" class="btn btn-primary">{L_RSSUBMIT}</button></div>
+		</div>
+	</section>
 </form>
 <br>
 <!-- END custom_registration_bottom -->
 
    <!-- BEGIN disable_viewonline -->
-   <table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline">
+   <table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline forum-online-table table table-sm align-middle">
       <tr>
          <td class="catHead" colspan="2" height="28"><span class="cattitle"><a href="{U_VIEWONLINE}" class="cattitle" title="{L_VIEW_DETAILED}">{L_WHO_IS_ONLINE}</a></span></td>
       </tr>
       <tr>
-         <td class="row1" {ONMOUSE_COLORS}align="center" valign="middle" rowspan="2">
-            <img src="templates/subSilver/images/whosonline.gif" width="46" height="25" alt=""></td>
+         <td class="row1 forum-online-icon-cell" {ONMOUSE_COLORS}align="center" valign="middle" rowspan="2">
+            <img class="forum-online-icon" src="templates/subSilver/images/whosonline.gif" width="46" height="25" alt=""></td>
          <td class="row1" {ONMOUSE_COLORS}align="left" width="100%">
             <span class="gensmall">{TOTAL_POSTS}<br>{TOTAL_USERS}<br>{NEWEST_USER}{COUNTER}</span></td>
       </tr>

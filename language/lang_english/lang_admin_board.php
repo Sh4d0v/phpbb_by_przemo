@@ -65,10 +65,6 @@ $lang['Max_sig_length'] = 'Maximum signature length';
 $lang['Max_sig_length_explain'] = 'Maximum number of characters in user signatures';
 $lang['Allow_name_change'] = 'Allow Username changes';
 
-$lang['COPPA_settings'] = 'COPPA Settings';
-$lang['COPPA_fax'] = 'COPPA Fax Number';
-$lang['COPPA_mail'] = 'COPPA Mailing Address';
-$lang['COPPA_mail_explain'] = 'This is the mailing address to which parents will send COPPA registration forms';
 
 $lang['Email_settings'] = 'Email Settings';
 $lang['Email_sig'] = 'Email Signature';
@@ -76,6 +72,7 @@ $lang['Email_sig_explain'] = 'This text will be attached to all emails the board
 $lang['Use_SMTP'] = 'Use SMTP Server for email';
 $lang['Use_SMTP_explain'] = 'Say yes if you want or have to send email via a named server instead of the local mail function';
 $lang['SMTP_server'] = 'SMTP Server Address';
+$lang['SMTP_port'] = 'SMTP Port';
 $lang['SMTP_username'] = 'SMTP Username';
 $lang['SMTP_username_explain'] = 'Only enter a username if your SMTP server requires it';
 $lang['SMTP_password'] = 'SMTP Password';
@@ -290,6 +287,9 @@ $lang['conf_main_page'] = 'Main page';
 $lang['conf_viewtopic'] = 'View topics';
 $lang['conf_profile'] = 'Profile';
 $lang['conf_posting'] = 'Posting';
+$lang['conf_ssl'] = 'SSL';
+$lang['force_ssl'] = 'Force HTTPS across the forum';
+$lang['force_ssl_explain'] = 'Redirect all forum pages to HTTPS and mark session cookies as secure. Make sure HTTPS is enabled for this domain before turning this on.';
 $lang['allow_img_bbcode'] = 'Disallow [IMG] bbcode in signatures';
 $lang['allow_img_bbcode_e'] = 'Disallowing using [IMG] in the signatures, users can upload own signature images with restriction to the size, settings below';
 $lang['csearch'] = 'Look for in this forum';
@@ -376,4 +376,15 @@ $lang['Registering'] = 'Registering';
 $lang['AA_no_limit'] = 'No restriction';
 $lang['AA_with_IP'] = 'With last IP checking';
 $lang['AA_with_staff_IP'] = 'With last IP checking for Admin and Mod';
+
+$lang['Favicon_url'] = 'Forum icon address (favicon)';
+$lang['Favicon_url_explain'] = 'Leave empty to use the default subSilver icon. Enter an HTTP(S) URL or a path to an ICO, PNG, or SVG file.';
+$lang['Cookie_notice_title'] = 'Cookie information';
+$lang['Cookie_notice_enable'] = 'Show the cookie information notice';
+$lang['Cookie_notice_explain'] = 'Disabling this hides the notice but does not disable cookies. Analytics or advertising require separate consent mechanisms.';
+$lang['Cookie_notice_reopen'] = 'Show a button to reopen the cookie information';
+$lang['Cookie_notice_reopen_explain'] = 'The cookie icon button lets visitors reopen the notice after closing it.';
+$lang['Cookie_notice_custom'] = 'Custom text (optional)';
+$lang['Cookie_notice_custom_explain'] = 'Leave empty to use the default text. Enter plain text; HTML tags will not be displayed.';
+
 ?>

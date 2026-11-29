@@ -5,7 +5,7 @@
 	</tr>
 </table>
 
-<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 	<tr>
 		<td class="catHead" colspan="5" align="center" height="28"><span class="cattitle">{L_MOD_CP}</span></td>
 	</tr>
@@ -25,25 +25,25 @@
 		<td class="row1">&nbsp;<span class="topictitle">{topicrow.TOPIC_TYPE}{topicrow.TOPIC_ATTACHMENT_IMG}<a href="{topicrow.U_VIEW_TOPIC}" title="{topicrow.L_TOPIC_STARTED}: {topicrow.FIRST_POST_TIME}" class="topictitle">{topicrow.TOPIC_TITLE}</a></span></td>
 		<td class="row2" align="center" valign="middle"><span class="postdetails">{topicrow.REPLIES}</span></td>
 		<td class="row1" align="center" valign="middle"><span class="postdetails">{topicrow.LAST_POST_TIME}</span></td>
-		<td class="row2" align="center" valign="middle"><input type="checkbox" name="topic_id_list[]" value="{topicrow.TOPIC_ID}"></td>
+		<td class="row2" align="center" valign="middle"><input type="checkbox" name="topic_id_list[]" value="{topicrow.TOPIC_ID}" class="form-check-input"></td>
 	</tr>
 	<!-- END topicrow -->
 	<tr align="right">
 		<td class="catBottom" colspan="5" height="29">{S_HIDDEN_FIELDS} 
 		<!-- BEGIN switch_auth_delete -->
-		<input type="submit" name="delete" class="liteoption" value="{L_DELETE}">&nbsp;
+		<input type="submit" name="delete" class="liteoption btn btn-primary btn-sm" value="{L_DELETE}">&nbsp;
 		<!-- END switch_auth_delete -->
-		<input type="submit" name="move" class="liteoption" value="{L_MOVE}">&nbsp;
-		<input type="submit" name="mergetopic" class="liteoption" value="{L_MERGE}">&nbsp;
-		<input type="submit" name="lock" class="liteoption" value="{L_LOCK}">&nbsp;
-		<input type="submit" name="unlock" class="liteoption" value="{L_UNLOCK}">
+		<input type="submit" name="move" class="liteoption btn btn-primary btn-sm" value="{L_MOVE}">&nbsp;
+		<input type="submit" name="mergetopic" class="liteoption btn btn-primary btn-sm" value="{L_MERGE}">&nbsp;
+		<input type="submit" name="lock" class="liteoption btn btn-primary btn-sm" value="{L_LOCK}">&nbsp;
+		<input type="submit" name="unlock" class="liteoption btn btn-primary btn-sm" value="{L_UNLOCK}">
 		<!-- BEGIN switch_auth_sticky -->
-		&nbsp;&nbsp;<input type="submit" name="sticky" class="liteoption" value="{L_STICKY}">&nbsp;
+		&nbsp;&nbsp;<input type="submit" name="sticky" class="liteoption btn btn-primary btn-sm" value="{L_STICKY}">&nbsp;
 		<!-- END switch_auth_sticky -->
 		<!-- BEGIN switch_auth_announce -->
-		<input type="submit" name="announce" class="liteoption" value="{L_ANNOUNCE}">&nbsp;
+		<input type="submit" name="announce" class="liteoption btn btn-primary btn-sm" value="{L_ANNOUNCE}">&nbsp;
 		<!-- END switch_auth_announce -->
-		<input type="submit" name="normalise" class="liteoption" value="{L_NORMALISE}">&nbsp;&nbsp;
+		<input type="submit" name="normalise" class="liteoption btn btn-primary btn-sm" value="{L_NORMALISE}">&nbsp;&nbsp;
 		<span class="gensmall"><a href="#" onclick="setCheckboxes('modcpForm', 'topic_id_list[]', true); return false;">{L_CHECK_ALL}</a>&nbsp;<a href="#" onclick="setCheckboxes('modcpForm', 'topic_id_list[]', false); return false;">{L_UNCHECK_ALL}</a></span></td>
 	</tr>
 </table>

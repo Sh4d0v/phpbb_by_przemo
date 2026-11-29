@@ -24,13 +24,23 @@ include($phpbb_root_path . 'common.'.$phpEx);
 // Start session management
 $userdata = session_pagestart($user_ip, PAGE_VIEWMEMBERS);
 init_userprefs($userdata);
+
+// Sending or continuing a group mailing is a state-changing action.
+if (!empty($HTTP_POST_VARS))
+{
+	$post_sid = (isset($HTTP_POST_VARS['sid']) && is_scalar($HTTP_POST_VARS['sid'])) ? $HTTP_POST_VARS['sid'] : '';
+	if (!check_sid($post_sid))
+	{
+		message_die(GENERAL_MESSAGE, $lang['Session_invalid']);
+	}
+}
 // End session management
 
 include($phpbb_root_path . 'language/lang_' . $board_config['default_lang'] . '/lang_mass_email.' . $phpEx);
 
 @set_time_limit(300);
 
-function mass_email($bcc_list, $to, $use_html, $message, $subject, $start)
+function mass_email($bcc_list, $to, $use_html, $message, $subject, $start, $group_id = 0)
 {
 	global $phpbb_root_path, $phpEx, $board_config, $db, $lang, $user_ip, $userdata;
 
@@ -42,8 +52,13 @@ function mass_email($bcc_list, $to, $use_html, $message, $subject, $start)
 			message_die(GENERAL_ERROR, 'Unable to delete from mass email table', '', __LINE__, __FILE__, $sql);
 		}
 
+		$bcc_list['_group_id'] = intval($group_id);
+		$mass_email_text = $db->sql_escape($message);
+		$mass_email_subject = $db->sql_escape($subject);
+		$mass_email_bcc = $db->sql_escape(serialize($bcc_list));
+		$mass_email_to = $db->sql_escape($to);
 		$sql = "INSERT  INTO " . MASS_EMAIL . " (mass_email_user_id, mass_email_text, mass_email_subject, mass_email_bcc, mass_email_html, mass_email_to)
-			VALUES (" . $userdata['user_id'] . ", '" . str_replace("\'", "''", $message) . "', '" . str_replace("\'", "''", $subject) . "', '" . serialize($bcc_list) . "', $use_html, '" . str_replace("\'", "''", $to) . "')";
+			VALUES (" . intval($userdata['user_id']) . ", '" . $mass_email_text . "', '" . $mass_email_subject . "', '" . $mass_email_bcc . "', " . intval($use_html) . ", '" . $mass_email_to . "')";
 		if (!$db->sql_query($sql))
 		{
 			message_die(GENERAL_ERROR, 'Unable to insert into mass email table', '', __LINE__, __FILE__, $sql);
@@ -70,6 +85,11 @@ function mass_email($bcc_list, $to, $use_html, $message, $subject, $start)
 		}
 		$use_html = $row['mass_email_html'];
 		$to = $row['mass_email_to'];
+		$stored_group_id = isset($bcc_list['_group_id']) ? intval($bcc_list['_group_id']) : 0;
+		if ($stored_group_id < 1 || intval($group_id) !== $stored_group_id)
+		{
+			message_die(GENERAL_MESSAGE, $lang['Session_invalid']);
+		}
 	}
 
 	include($phpbb_root_path . 'includes/emailer.'.$phpEx);
@@ -134,8 +154,8 @@ function mass_email($bcc_list, $to, $use_html, $message, $subject, $start)
 		$emailer->send();
 		$emailer->reset();
 
-		$addr = append_sid("groupcp_mail.$phpEx?start=" . ($start + 1));
-		$message = '<meta http-equiv="refresh" content="3;url=' . $addr . '">' . sprintf($lang['Mass_next_step'], ($start + 1), count($bcc_list)) . '<br /><br /><a href="' . $addr . '">' . $lang['Next'] . '</a>';
+		$addr = append_sid("groupcp_mail.$phpEx?start=" . ($start + 1) . '&' . POST_GROUPS_URL . '=' . intval($group_id));
+		$message = '<meta http-equiv="refresh" content="3;url=' . $addr . '">' . sprintf($lang['Mass_next_step'], ($start + 1), max(0, count($bcc_list) - 1)) . '<br /><br /><a href="' . $addr . '">' . $lang['Next'] . '</a>';
 
 		message_die(GENERAL_MESSAGE, $message);
 	}
@@ -153,21 +173,27 @@ function mass_email($bcc_list, $to, $use_html, $message, $subject, $start)
 	}
 }
 
-if ( $HTTP_GET_VARS['start'] )
+$start = (isset($HTTP_GET_VARS['start']) && is_scalar($HTTP_GET_VARS['start'])) ? max(0, intval($HTTP_GET_VARS['start'])) : 0;
+if ($start > 0)
 {
-	mass_email('', $userdata['user_email'], '', '', '', intval($HTTP_GET_VARS['start']));
+	$continue_sid = (isset($HTTP_GET_VARS['sid']) && is_scalar($HTTP_GET_VARS['sid'])) ? $HTTP_GET_VARS['sid'] : '';
+	if (!check_sid($continue_sid))
+	{
+		message_die(GENERAL_MESSAGE, $lang['Session_invalid']);
+	}
 }
 
 $message = '';
 $subject = '';
 
-if ( isset($HTTP_GET_VARS[POST_GROUPS_URL]) || isset($HTTP_POST_VARS[POST_GROUPS_URL]) )
+$group_id = '';
+if (isset($HTTP_POST_VARS[POST_GROUPS_URL]) && is_scalar($HTTP_POST_VARS[POST_GROUPS_URL]))
 {
-	$group_id = ( isset($HTTP_POST_VARS[POST_GROUPS_URL]) ) ? intval($HTTP_POST_VARS[POST_GROUPS_URL]) : intval($HTTP_GET_VARS[POST_GROUPS_URL]);
+	$group_id = max(0, intval($HTTP_POST_VARS[POST_GROUPS_URL]));
 }
-else
+else if (isset($HTTP_GET_VARS[POST_GROUPS_URL]) && is_scalar($HTTP_GET_VARS[POST_GROUPS_URL]))
 {
-	$group_id = '';
+	$group_id = max(0, intval($HTTP_GET_VARS[POST_GROUPS_URL]));
 }
 
 if ($group_id)
@@ -191,14 +217,19 @@ if ( ($row['group_mail_enable'] != 1 || $row['group_moderator'] != $userdata['us
 	message_die(GENERAL_MESSAGE, $lang['Mail_not_authorised']);
 }
 
+if ($start > 0)
+{
+	mass_email('', $userdata['user_email'], '', '', '', $start, $group_id);
+}
+
 if ( isset($HTTP_POST_VARS['message']) || isset($HTTP_POST_VARS['subject']) )
 {
-	$subject = trim($HTTP_POST_VARS['subject']);
-	$message = trim($HTTP_POST_VARS['message']);
-	$use_html = ($HTTP_POST_VARS['html'] == 1) ? 1 : 0;
-	if ( isset($HTTP_POST_VARS['language']) )
+	$subject = (isset($HTTP_POST_VARS['subject']) && is_scalar($HTTP_POST_VARS['subject'])) ? trim(preg_replace('/[\r\n]+/', ' ', $HTTP_POST_VARS['subject'])) : '';
+	$message = (isset($HTTP_POST_VARS['message']) && is_scalar($HTTP_POST_VARS['message'])) ? trim($HTTP_POST_VARS['message']) : '';
+	$use_html = (isset($HTTP_POST_VARS['html']) && $HTTP_POST_VARS['html'] == 1) ? 1 : 0;
+	if (isset($HTTP_POST_VARS['language']) && is_scalar($HTTP_POST_VARS['language']))
 	{
-		$email_language = $HTTP_POST_VARS['language'];
+		$email_language = preg_replace('/[^a-z0-9_-]/i', '', $HTTP_POST_VARS['language']);
 	}
 
 	$error = FALSE;
@@ -277,7 +308,7 @@ if ( isset($HTTP_POST_VARS['message']) || isset($HTTP_POST_VARS['subject']) )
 			}
 		}
 		$template->assign_vars(array(
-			'S_PREVIEW_FIELDS' => '<input type="hidden" name="message" value="' . xhtmlspecialchars(stripslashes($message)) . '" /><input type="hidden" name="subject" value="' . xhtmlspecialchars(stripslashes($subject)) . '" /><input type="hidden" name="html" value="' . $use_html . '" /><input type="hidden" name="language" value="' . $email_language . '" /><input type="hidden" name="' . POST_GROUPS_URL . '" value="' . $group_id . '" />')
+			'S_PREVIEW_FIELDS' => '<input type="hidden" name="message" value="' . xhtmlspecialchars(stripslashes($message)) . '" /><input type="hidden" name="subject" value="' . xhtmlspecialchars(stripslashes($subject)) . '" /><input type="hidden" name="html" value="' . $use_html . '" /><input type="hidden" name="language" value="' . xhtmlspecialchars($email_language) . '" /><input type="hidden" name="' . POST_GROUPS_URL . '" value="' . intval($group_id) . '" /><input type="hidden" name="sid" value="' . htmlspecialchars($userdata['session_id'], ENT_QUOTES, 'ISO-8859-2') . '" />')
 		);
 	}
 	else if ( !isset($HTTP_POST_VARS['improve']) )
@@ -317,7 +348,7 @@ if ( isset($HTTP_POST_VARS['message']) || isset($HTTP_POST_VARS['subject']) )
 
 		if ( !$error )
 		{
-			mass_email($bcc_list, $userdata['user_email'], $use_html, $message, $subject, 0);
+			mass_email($bcc_list, $userdata['user_email'], $use_html, $message, $subject, 0, $group_id);
 		}
 	}
 }
@@ -383,6 +414,7 @@ $template->assign_vars(array(
 	'L_NOTICE' => $notice,
 
 	'S_GROUPCP_ACTION' => append_sid("groupcp_mail.$phpEx?" . POST_GROUPS_URL . "=$group_id"),
+	'SID' => htmlspecialchars($userdata['session_id'], ENT_QUOTES, 'ISO-8859-2'),
 	'S_GROUP_SELECT' => $select_list)
 );
 

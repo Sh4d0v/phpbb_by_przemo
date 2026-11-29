@@ -251,6 +251,8 @@ $template->assign_vars(array(
 	'L_YES' => $lang['Yes'],
 	'L_NO' => $lang['No'],
 	'L_SETUP_SHOUTBOX' => $lang['setup_shoutbox'],
+	'L_CONFIGURATION_TITLE' => $lang['setup_shoutbox'],
+	'L_CONFIGURATION_EXPLAIN' => $lang['shoutbox_configuration_explain'],
 
 	'L_GROUP_SELECT' => $lang['Select_group'],
 	'S_GROUP_SELECT' => $select_list2 . $select_list,

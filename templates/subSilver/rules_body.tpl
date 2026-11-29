@@ -1,5 +1,5 @@
 
-<table width="90%" cellpadding="4" cellspacing="1" border="0" class="forumline" align="center">
+<table width="90%" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle" align="center">
 <!-- BEGIN rules_row -->
 	<tr>
 		<th class="thHead" align="center">{rules_row.L_RULES_TITLE}</th>
@@ -19,4 +19,4 @@
 
 <br clear="all">
 
-<center><span class="genmed"><a href="javascript:window.close();" class="genmed">{L_CLOSE_WINDOW}</a></span></center>
+<div class="text-center"><span class="genmed"><a href="javascript:window.close();" class="genmed">{L_CLOSE_WINDOW}</a></span></div>

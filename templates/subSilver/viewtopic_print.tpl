@@ -102,14 +102,14 @@ a.copyright:hover	{ text-decoration: underline; color : ##000000; }
 							</tr>
 							<tr>
 								<td align="right" width="40"> </td>
-								<td align="left"><center><b><font size="3">{SITENAME}</font></b><br>{SITE_DESCRIPTION}</center></td>
+								<td align="left"><div class="text-center"><b><span class="fs-3">{SITENAME}</span></b><br>{SITE_DESCRIPTION}</div></td>
 								<td align="right" width="40"><img src="images/print.gif" border="0" onClick="window.print();" style="cursor: pointer;"></td>
 							</tr>
 						</table>
 						<hr>
-						<center>
+						<div class="text-center">
 						<b>{FORUM_NAME} - {TOPIC_TITLE}</b><br>
-						</center>
+						</div>
 
 						<!-- BEGIN postrow -->
 						<hr><b>{postrow.POSTER_NAME}</b> - {postrow.POST_DATE}<br>{postrow.POST_SUBJECT}<hr><span class="postbody">{postrow.MESSAGE}</span>
@@ -125,7 +125,7 @@ a.copyright:hover	{ text-decoration: underline; color : ##000000; }
 <br>
 <table width="100%">
 	<tr>
-		<td align="center"><span class="gensmall">Powered by <a href="http://www.phpbb.com" target="_blank" class="copyright">phpBB</a> modified by <a href="http://www.przemo.org/phpBB2/" class="copyright" target="_blank">Przemo</a> &copy; 2003 phpBB Group</span></td>
+		<td align="center"><span class="gensmall">Powered by <a href="http://www.phpbb.com" target="_blank" rel="noopener noreferrer" class="copyright">phpBB</a> modified by <a href="http://www.przemo.org/phpBB2/" class="copyright" target="_blank" rel="noopener noreferrer">Przemo</a> &copy; 2003 phpBB Group</span></td>
 	</tr>
 </table>
 </body>

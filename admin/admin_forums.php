@@ -59,6 +59,7 @@ if ( defined('ATTACHMENTS_ON') ) $forum_auth_ary['auth_download'] = AUTH_ALL;
 //
 // Mode setting
 //
+$forumname = '';
 if( isset($HTTP_POST_VARS['mode']) || isset($HTTP_GET_VARS['mode']) )
 {
 	$mode = ( isset($HTTP_POST_VARS['mode']) ) ? $HTTP_POST_VARS['mode'] : $HTTP_GET_VARS['mode'];
@@ -481,27 +482,29 @@ if( isset($HTTP_POST_VARS['addforum']) || isset($HTTP_POST_VARS['addcategory']) 
 
 	if( $mode == "addforum" )
 	{
-		$cat_id = (isset($HTTP_POST_VARS['addforum']) && is_array($HTTP_POST_VARS['addforum'])) ? array_key_first($HTTP_POST_VARS['addforum']) : null;
-		if ($cat_id === null || !isset($HTTP_POST_VARS['name'][$cat_id]))
+		$cat_key = (isset($HTTP_POST_VARS['addforum']) && is_array($HTTP_POST_VARS['addforum'])) ? array_key_first($HTTP_POST_VARS['addforum']) : null;
+		if ($cat_key === null || !isset($HTTP_POST_VARS['name']) || !is_array($HTTP_POST_VARS['name']) || !isset($HTTP_POST_VARS['name'][$cat_key]) || !is_scalar($HTTP_POST_VARS['name'][$cat_key]))
 		{
 			message_die(GENERAL_MESSAGE, 'Invalid category selection');
 		}
-		$cat_id = intval($cat_id);
+		// Read the submitted name before normalizing the category key to an integer.
+		// Keys such as "01" would otherwise be converted to 1 and lose their matching value.
+		$forumname = stripslashes((string) $HTTP_POST_VARS['name'][$cat_key]);
+		$cat_id = intval($cat_key);
 		// 
 		// stripslashes needs to be run on this because slashes are added when the forum name is posted
 		//
-		$forumname = stripslashes($HTTP_POST_VARS['name'][$cat_id]);
 	}
 	
 	if( $mode == "addcat" )
 	{
-		$cat_id = (isset($HTTP_POST_VARS['addcategory']) && is_array($HTTP_POST_VARS['addcategory'])) ? array_key_first($HTTP_POST_VARS['addcategory']) : null;
-		if ($cat_id === null || !isset($HTTP_POST_VARS['name'][$cat_id]))
+		$cat_key = (isset($HTTP_POST_VARS['addcategory']) && is_array($HTTP_POST_VARS['addcategory'])) ? array_key_first($HTTP_POST_VARS['addcategory']) : null;
+		if ($cat_key === null || !isset($HTTP_POST_VARS['name']) || !is_array($HTTP_POST_VARS['name']) || !isset($HTTP_POST_VARS['name'][$cat_key]) || !is_scalar($HTTP_POST_VARS['name'][$cat_key]))
 		{
 			message_die(GENERAL_MESSAGE, 'Invalid category selection');
 		}
-		$cat_title = stripslashes($HTTP_POST_VARS['name'][$cat_id]);
-		$cat_main = $cat_id;
+		$cat_title = stripslashes((string) $HTTP_POST_VARS['name'][$cat_key]);
+		$cat_main = intval($cat_key);
 		$cat_id = -1;
 	}
 }
@@ -657,6 +660,16 @@ if( !empty($mode) )
 			$statuslist = "<option value=\"" . FORUM_UNLOCKED . "\" $forumunlocked>" . $lang['Status_unlocked'] . "</option>\n";
 			$statuslist .= "<option value=\"" . FORUM_LOCKED . "\" $forumlocked>" . $lang['Status_locked'] . "</option>\n";
 
+			$forum_name_value = (string) ($forumname ?? '');
+			if (function_exists('iconv') && preg_match('//u', $forum_name_value))
+			{
+				$latin2_forum_name = @iconv('UTF-8', 'ISO-8859-2//TRANSLIT', $forum_name_value);
+				if ($latin2_forum_name !== false)
+				{
+					$forum_name_value = $latin2_forum_name;
+				}
+			}
+
 			$template->set_filenames(array(
 				"body" => "admin/forum_edit_body.tpl")
 			);
@@ -720,7 +733,7 @@ if( !empty($mode) )
 				'FORUM_LINK_INTERNAL_NO' => (!$forum_link_internal) ? ' checked="checked"' : '',
 				'FORUM_LINK_HIT_COUNT_YES' => ( $forum_link_hit_count) ? ' checked="checked"' : '',
 				'FORUM_LINK_HIT_COUNT_NO' => (!$forum_link_hit_count) ? ' checked="checked"' : '',
-				'FORUM_NAME' => xhtmlspecialchars($forumname),
+				'FORUM_NAME' => xhtmlspecialchars($forum_name_value),
 				'MODERATE_CHECKED' => ($row['forum_moderate']) ? ' checked="checked"' : '',
 				'LOCKED_CHECKED' => ($locked_bottom_ch) ? ' checked="checked"' : '',
 				'NO_COUNT_CHECKED' => ($row['no_count']) ? ' checked="checked"' : '',

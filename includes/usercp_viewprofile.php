@@ -48,6 +48,9 @@ $user_avatar_width = $profiledata['user_avatar_width'];
 $user_avatar = $profiledata['user_avatar'];
 $user_rank = $profiledata['user_rank'];
 $username = $profiledata['username'];
+$profile_timezone_offset = round((float) $profiledata['user_timezone'], 1);
+$profile_timezone_key = (string) $profile_timezone_offset;
+$profile_timezone = isset($lang['tz'][$profile_timezone_key]) ? $lang['tz'][$profile_timezone_key] : sprintf('GMT %+.1f', $profile_timezone_offset);
 
 $viewing_user_id = $userdata['user_id'];
 $viewing_user_level = $userdata['user_level'];
@@ -596,7 +599,7 @@ if ( $profiledata['user_allowsig'] && $profiledata['user_sig'] != '' && $board_c
 	{
 		if ( count($orig_word) )
 		{
-			$user_sig = str_replace('\"', '"', substr(@preg_replace('#(\>(((?>([^><]+|(?R)))*)\<))#se', "@preg_replace(\$orig_word, \$replacement_word_html, '\\0')", '>' . $user_sig . '<'), 1, -1));
+			$user_sig = preg_replace_html_text($orig_word, $replacement_word_html, $user_sig);
 		}
 	}
 	else
@@ -671,6 +674,7 @@ $template->assign_vars(array(
 	'OCCUPATION' => ($profiledata['user_occ']) ? $profiledata['user_occ'] : '&nbsp;',
 	'INTERESTS' => ($profiledata['user_interests']) ? $profiledata['user_interests'] : '&nbsp;',
 	'GENDER' => $gender,
+	'PROFILE_TIMEZONE' => $profile_timezone,
 	'CUSTOM_RANK' => $poster_custom_rank,
 	'AVATAR_IMG' => $avatar_img,
 
@@ -699,6 +703,7 @@ $template->assign_vars(array(
 	'L_OCCUPATION' => $lang['Occupation'],
 	'L_INTERESTS' => $lang['Interests'],
 	'L_GENDER' => $lang['Gender'],
+	'L_TIMEZONE' => $lang['Timezone'],
 	'L_CUSTOM_RANK' => $lang['Custom_Rank'],
 	'L_LEVEL' => $lang['l_level'],
 	

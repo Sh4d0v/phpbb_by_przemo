@@ -2,19 +2,40 @@
 <h1>{L_WELCOME}</h1>
 <p>{L_ADMIN_INTRO}</p>
 
+<div class="admin-kpi-grid" role="group" aria-label="{L_ADMIN_KPI_OVERVIEW}">
+  <div class="admin-kpi-card"><span>{L_ADMIN_KPI_USERS}</span><strong>{NUMBER_OF_USERS}</strong><small>+{ADMIN_RECENT_USERS} {L_ADMIN_KPI_PERIOD}</small></div>
+  <div class="admin-kpi-card"><span>{L_ADMIN_KPI_TOPICS}</span><strong>{NUMBER_OF_TOPICS}</strong><small>+{ADMIN_RECENT_TOPICS} {L_ADMIN_KPI_PERIOD}</small></div>
+  <div class="admin-kpi-card"><span>{L_ADMIN_KPI_POSTS}</span><strong>{NUMBER_OF_POSTS}</strong><small>+{ADMIN_RECENT_POSTS} {L_ADMIN_KPI_PERIOD}</small></div>
+  <div class="admin-kpi-card"><span>{L_ADMIN_KPI_ACTIVE}</span><strong>{ADMIN_ACTIVE_USERS}</strong><small>{L_ADMIN_KPI_ACTIVE_PERIOD}</small></div>
+</div>
+
 <form action="{S_ACTION}" method="post" class="mainoption">
-<table cellpadding="4" cellspacing="1" align="center" border="0" class="forumline"> 
+<table cellpadding="4" cellspacing="1" align="center" border="0" class="forumline table table-sm align-middle">
    <tr> 
       <th nowrap="nowrap" class="thCornerL" align="center">{L_ADMIN_NOTES}</th>
    </tr>
    <tr>
-      <td class="row2" align="center">&nbsp;<textarea name="admin_notes" cols="90" rows="6" class="post">{ADMIN_NOTES}</textarea><input type="hidden" name="save" value="1">
-      &nbsp;<center><br><input class="mainoption" type="submit" name="submit" value="{L_SAVE}"></center></td>
+      <td class="row2" align="center">&nbsp;<textarea name="admin_notes" cols="90" rows="6" class="post form-control">{ADMIN_NOTES}</textarea><input type="hidden" name="save" value="1">
+      &nbsp;<div class="text-center"><br><input class="mainoption btn btn-primary btn-sm" type="submit" name="submit" value="{L_SAVE}"></div></td>
    </tr>
 </table>
 </form>
 <br>
-<table width="99%" align="center" cellpadding="4" cellspacing="1" border="0" class="forumline">
+<table width="99%" align="center" cellpadding="8" cellspacing="1" border="0" class="forumline table table-sm align-middle">
+  <tr>
+      <th class="thHead" height="25" align="left">{L_ADMIN_PROJECT_TITLE}</th>
+  </tr>
+  <tr>
+      <td class="row1" align="center">
+          {L_ADMIN_PROJECT_INTRO}<br><br>
+          <a href="https://github.com/Sh4d0v/phpbb_by_przemo" target="_blank" rel="noopener noreferrer">{L_ADMIN_PROJECT_REPOSITORY}</a>
+          &nbsp;&nbsp;|&nbsp;&nbsp;
+          <a href="https://github.com/Sh4d0v/phpbb_by_przemo/releases" target="_blank" rel="noopener noreferrer">{L_ADMIN_PROJECT_RELEASES}</a>
+      </td>
+  </tr>
+</table>
+<br>
+<table width="99%" align="center" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle">
    <tr>
       <th width="15%" class="thCornerL" height="25" colspan="4">&nbsp;{L_FORUM_STATS}&nbsp;</th>
   </tr>
@@ -78,7 +99,7 @@
 		<td align="right">{LINK_SHOW_HOSTS}</td>
 	</tr>
 </table>
-<table width="99%" align="center" cellpadding="4" cellspacing="1" border="0" class="forumline">
+<table width="99%" align="center" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle">
   <tr>
       <th width="15%" class="thCornerL" height="25" colspan="6">&nbsp;{L_WHO_IS_ONLINE}&nbsp;</th>
   </tr>
@@ -92,7 +113,7 @@
   </tr>
   <!-- BEGIN reg_user_row -->
   <tr>
-      <td width="15%" class="{reg_user_row.ROW_CLASS}">&nbsp;<span class="gen"><a href="{reg_user_row.U_USER_PROFILE}" class="gen" target="_blank"{reg_user_row.USERNAME_COLOR}>{reg_user_row.USERNAME}</a></span>&nbsp;</td>
+      <td width="15%" class="{reg_user_row.ROW_CLASS}">&nbsp;<span class="gen"><a href="{reg_user_row.U_USER_PROFILE}" class="gen" target="_blank" rel="noopener noreferrer"{reg_user_row.USERNAME_COLOR}>{reg_user_row.USERNAME}</a></span>&nbsp;</td>
       <td width="15%" align="center" class="{reg_user_row.ROW_CLASS}" nowrap="nowrap">&nbsp;<span class="gen">{reg_user_row.STARTED}</span>&nbsp;</td>
       <td width="10%" align="center" nowrap="nowrap" class="{reg_user_row.ROW_CLASS}">&nbsp;<span class="gen">{reg_user_row.LASTUPDATE}</span>&nbsp;</td>
       <td width="10%" align="center" nowrap="nowrap" class="{reg_user_row.ROW_CLASS}">&nbsp;<span class="gensmall">{reg_user_row.TIME}</span>&nbsp;</td>

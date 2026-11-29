@@ -4,7 +4,7 @@
       <td align="right"><span class="nav">{U_INDEX_WARNING}</span></td>
    </tr>
 </table>
-<table width="100%" cellpadding="6" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="6" cellspacing="1" border="0" class="forumline table table-sm align-middle">
    <tr>
       <th width="70%" class="thCornerL" height="25" nowrap="nowrap">{L_PAGE}</th>
    </tr>
@@ -19,14 +19,14 @@
 </table>
 <br>
 <form method="post" action="{S_ACTION}">
-<table width="100%" cellpadding="1" cellspacing="1" border="0">
+<table width="100%" cellpadding="1" cellspacing="1" border="0" class="warnings-sort-bar">
 <tr>
    <td align="left" class="nav">{SUBTITLE}</td>
-   <td align="right" nowrap="nowrap"><span class="genmed">{L_SELECT_SORT_METHOD}:&nbsp;{S_MODE_SELECT}&nbsp;{S_ORDER_SELECT}&nbsp;&nbsp;<input type="submit" name="submit" value="{L_SUBMIT}" class="liteoption"></span></td>
+   <td align="right" nowrap="nowrap"><span class="genmed">{L_SELECT_SORT_METHOD}:&nbsp;{S_MODE_SELECT}&nbsp;{S_ORDER_SELECT}&nbsp;&nbsp;<input type="submit" name="submit" value="{L_SUBMIT}" class="liteoption btn btn-primary btn-sm"></span></td>
 </tr>
 </table>
 </form>
-<table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 <!-- BEGIN default -->
    <tr>
       <th height="25" class="thCornerL">{L_USERNAME}</th>
@@ -78,35 +78,40 @@
    </tr>
    <form action="{S_ACTION}" method="post">
    <tr>
-      <td class="row1" width="20%"></td><td class="row1" align="left"><span class="gen">{L_VALUE}</span></td><td class="row1" align="left"><input type="text" class="post" maxlength="3" size="2" name="value" value="{edit.VALUE}" onFocus="Active(this)" onBlur="NotActive(this)"></td>
+      <td class="row1" width="20%"></td><td class="row1" align="left"><span class="gen">{L_VALUE}</span></td><td class="row1" align="left"><input type="text" class="post form-control" maxlength="3" size="2" name="value" value="{edit.VALUE}" onFocus="Active(this)" onBlur="NotActive(this)"></td>
    </tr>
    <tr>
-      <td class="row1" width="20%"></td><td class="row1" align="left"><span class="gen">{L_REASON}</span></td><td class="row1" align="left"><textarea name="reason" class="post" rows="6" cols="70">{edit.REASON}</textarea></td>
+      <td class="row1" width="20%"></td><td class="row1" align="left"><span class="gen">{L_REASON}</span></td><td class="row1" align="left"><textarea name="reason" class="post form-control" rows="6" cols="70">{edit.REASON}</textarea></td>
    </tr>
    <tr>
-      <td class="catbottom" colspan="3" align="center" colspan="2"><input type="submit" name="submit" value="{L_ADD_WARNING}" class="liteoption"><input type="hidden" name="mode" value="update"><input type="hidden" name="id" value="{edit.ID}"><input type="hidden" name="userid" value="{edit.USERID}"></td>
+      <td class="catbottom" colspan="3" align="center" colspan="2"><input type="submit" name="submit" value="{L_ADD_WARNING}" class="liteoption btn btn-primary btn-sm"><input type="hidden" name="mode" value="update"><input type="hidden" name="id" value="{edit.ID}"><input type="hidden" name="userid" value="{edit.USERID}"></td>
    </tr>
    </form>
 <!-- END edit -->
 <!-- BEGIN add -->
    <tr>
-      <th height="25" colspan="3" class="thCornerL" nowrap="nowrap">{add.L_EXPLAIN}</th>
+      <th height="25" colspan="3" class="thCornerL warning-add-heading">{add.L_EXPLAIN}</th>
    </tr>
-   <form action="{S_ACTION_ADD}" method="post">
-   <tr>
-      <td class="row1" align="left" width="20%"><td class="row1" align="left"><span class="gen">{L_USERNAME}:</span><td class="row2" align="left"><input type="text" class="post" size="20" name="username" value="{add.USERNAME}" onFocus="Active(this)" onBlur="NotActive(this)"></td>
+   <tr class="warning-add-row">
+      <td class="row1 warning-add-cell" colspan="3">
+         <form action="{S_ACTION_ADD}" method="post" class="warning-add-form">
+            <label class="warning-add-field">
+               <span class="gen warning-add-label">{L_USERNAME}:</span>
+               <span class="warning-add-control"><input type="text" class="post form-control" size="20" name="username" value="{add.USERNAME}" onFocus="Active(this)" onBlur="NotActive(this)"></span>
+            </label>
+            <label class="warning-add-field">
+               <span class="gen warning-add-label">{L_VALUE}:</span>
+               <span class="warning-add-control"><input type="text" class="post form-control warning-add-value" maxlength="3" size="2" name="value" onFocus="Active(this)" onBlur="NotActive(this)"></span>
+            </label>
+            <label class="warning-add-field warning-add-reason-field">
+               <span class="gen warning-add-label">{L_REASON}</span>
+               <span class="warning-add-control"><textarea name="reason" class="post form-control" rows="6" cols="70">{edit.REASON}</textarea></span>
+            </label>
+            <input type="hidden" name="action" value="warning">
+            <div class="warning-add-actions"><input type="submit" name="submit" value="{L_ADD_WARNING}" class="liteoption btn btn-primary btn-sm"></div>
+         </form>
+      </td>
    </tr>
-   <tr>
-      <td class="row1" align="left" width="20%"><td class="row1" align="left"><span class="gen">{L_VALUE}:</span><td class="row2" align="left"><input type="text" class="post" maxlength="3" size="2" name="value" onFocus="Active(this)" onBlur="NotActive(this)"></td>
-   </tr>
-   <tr>
-      <td class="row1" align="left" width="20%"><td class="row1" align="left"><span class="gen">{L_REASON}</span><td class="row2" align="left"><textarea name="reason" class="post" rows="6" cols="70">{edit.REASON}</textarea></td>
-      <input type="hidden" name="action" value="warning">
-   </tr>
-   <tr>
-      <td class="catbottom" colspan="3" align="center" colspan="2"><input type="submit" name="submit" value="{L_ADD_WARNING}" class="liteoption"></td>
-   </tr>
-   </form>
 <!-- END add -->
 <!-- BEGIN archive -->
    <tr>
@@ -154,12 +159,10 @@
 
 </table>
 
-<table width="100%" cellpadding="1" cellspacing="1" border="0">
-   <tr>
-      <td height="28" align="left"><span class="nav">{U_INDEX_WARNING}</span></td>
-	  <td height="28" align="right"><span class="nav">{REM_ALL}{U_ADD_WARNING}</span></td>
-   </tr>
-</table>
+<div class="warnings-footer-bar d-flex align-items-center justify-content-between flex-wrap gap-2">
+   <span>{U_INDEX_WARNING}</span>
+   <div class="warnings-footer-actions d-flex align-items-center justify-content-end flex-wrap gap-2">{REM_ALL}{U_ADD_WARNING}</div>
+</div>
 <table width="100%" cellpadding="1" cellspacing="1" border="0">
    <tr>
       <td height="28" align="left"><span class="nav">{PAGE_NUMBER}</span></td>

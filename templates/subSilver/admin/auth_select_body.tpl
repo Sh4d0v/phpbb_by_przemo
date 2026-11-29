@@ -3,12 +3,12 @@
 
 <p>{L_AUTH_EXPLAIN}</p>
 
-<form method="post" action="{S_AUTH_ACTION}"><table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline">
+<form method="post" action="{S_AUTH_ACTION}"><table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline table table-sm align-middle">
 	<tr>
 		<th class="thHead" align="center">{L_AUTH_SELECT}</th>
 	</tr>
 	<tr>
-		<td class="row1" align="center">{S_HIDDEN_FIELDS}{S_AUTH_SELECT}&nbsp;&nbsp;<input type="submit" value="{L_LOOK_UP}" class="mainoption">&nbsp;</td>
+		<td class="row1" align="center">{S_HIDDEN_FIELDS}{S_AUTH_SELECT}&nbsp;&nbsp;<input type="submit" value="{L_LOOK_UP}" class="mainoption btn btn-primary btn-sm">&nbsp;</td>
 	</tr>
 </table></form>
 <br>

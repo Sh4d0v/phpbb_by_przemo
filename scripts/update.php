@@ -5,11 +5,11 @@
  *   begin          : 11, 12, 2005
  *   copyright      : (C) 2005 Przemo www.przemo.org/phpBB2/
  *   email          : przemo@przemo.org
- *   version        : ver. 1.13.0 2026/10/27
+ *   version        : ver. 1.13.1 2026/10/27
  *
  ***************************************************************************/
 
-define('FILE_CHECKSUM', '54dc2475b863b73b6047b7e349667517');
+define('FILE_CHECKSUM', 'ad064af97096296c9f71bede8e2ca4bf');
 
 define('IN_PHPBB', true);
 $phpbb_root_path = '../';
@@ -25,7 +25,7 @@ include($phpbb_root_path . 'scripts/lang_' . $board_config['default_lang'] . '/l
 
 if( !function_exists('xhtmlspecialchars') ){
 	function xhtmlspecialchars($s) {
-		return htmlspecialchars($s, ENT_COMPAT | ENT_HTML401, "ISO-8859-1");
+		return htmlspecialchars($s, ENT_COMPAT | ENT_HTML401, "ISO-8859-2");
 	}
 }
 

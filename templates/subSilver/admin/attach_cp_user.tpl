@@ -8,12 +8,12 @@
 	<tr> 
 <!--	  <td align="left" nowrap="nowrap"><span class="gen"><a class="gen" href="{U_BACK}">Back</a></span></td> -->
 	  <td align="right" nowrap="nowrap"><span class="genmed">{L_VIEW}:&nbsp;{S_VIEW_SELECT}&nbsp;&nbsp;{L_SELECT_SORT_METHOD}:&nbsp;{S_MODE_SELECT}&nbsp;&nbsp;{L_ORDER}&nbsp;{S_ORDER_SELECT}&nbsp;&nbsp; 
-		<input type="submit" name="submit" value="{L_SUBMIT}" class="liteoption">
+		<input type="submit" name="submit" value="{L_SUBMIT}" class="liteoption btn btn-primary btn-sm">
 		</span>
 	  </td>
 	</tr>
   </table>
-  <table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline">
+  <table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 	<tr> 
 	  <th height="25" class="thCornerL">#</th>
 	  <th class="thTop">{L_USERNAME}</th>

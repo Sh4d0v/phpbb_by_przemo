@@ -9,14 +9,19 @@ var img_addr = '{IMG_ADDR}';
 //-->
 </script>
 <br>
-<table width="100%" cellspacing="2" cellpadding="2" border="0">
-   <tr> 
-      <td align="left" valign="bottom" class="nav"><span class="nav" style="color: #FF6600;"><a href="{U_INDEX}" class="nav">{L_INDEX}</a>{NAV_CAT_DESC}</span></td>
-      <td align="right" valign="middle" nowrap="nowrap">{PAGINATION}<span class="gensmall" style="color: #FF6600;"><a href="{U_VIEW_OLDER_TOPIC}" class="nav">{L_VIEW_PREVIOUS_TOPIC}</a> &laquo;&raquo <a href="{U_VIEW_NEWER_TOPIC}" class="nav">{L_VIEW_NEXT_TOPIC}</a></span></td>
-   </tr>
-</table>
+<nav class="forum-topic-navigation" aria-label="{L_VIEW_TOPIC}">
+	<div class="forum-topic-crumb nav"><a href="{U_INDEX}" class="nav">{L_INDEX}</a>{NAV_CAT_DESC}</div>
+	<div class="forum-topic-navigation-actions">
+		{PAGINATION}
+		<a href="{U_VIEW_OLDER_TOPIC}" class="btn btn-outline-primary btn-sm">{L_VIEW_PREVIOUS_TOPIC}</a>
+		<a href="{U_VIEW_NEWER_TOPIC}" class="btn btn-outline-primary btn-sm">{L_VIEW_NEXT_TOPIC}</a>
+	</div>
+</nav>
+<!-- BEGIN moderate -->
+<form id="forum-topic-moderation-form" action="{moderate.S_MODERATE_ACTION}" method="post"></form>
+<!-- END moderate -->
 
-<table class="forumline" width="100%" cellspacing="1" cellpadding="3" border="0">
+<table class="forumline forum-topic-table forum-view-post-table table table-sm" width="100%" cellspacing="1" cellpadding="3" border="0">
 	<tr align="right">
 	<!-- BEGIN topic_action -->
 	<td class="catHead" align="left" nowrap="nowrap"><span class="gensmall">{topic_action.TOPIC_ACTION} {topic_action.L_WHO}: <a href="{topic_action.PROFILE_URL}"><b>{topic_action.USERNAME}</b></a><br>{topic_action.DATE}
@@ -24,44 +29,33 @@ var img_addr = '{IMG_ADDR}';
 	<b><a href="{topic_action.topic_action_delete.U_DELETE_ACTION}" title="{topic_action.topic_action_delete.DELETE_TITLE}">X</a></b>
 	<!-- END topic_action_delete -->
 	</span></td>
-	<td class="catHead" align="right" height="28">
+	<td class="catHead forum-topic-title-cell" align="left" height="28">
 	<!-- END topic_action -->
 	<!-- BEGIN switch_no_topic_action -->
-	<td colspan="2" class="catHead" align="right" height="28">
+	<td colspan="2" class="catHead forum-topic-title-cell" align="left" height="28">
 	<!-- END switch_no_topic_action -->
-	<a class="nav" href="{U_VIEW_TOPIC}"{TOPIC_COLOR}>{TOPIC_TITLE}</a>{IGNORE_STATUS}</td>
+	<div class="forum-topic-titlebar"><a class="nav forum-topic-title" href="{U_VIEW_TOPIC}"{TOPIC_COLOR}>{TOPIC_TITLE}</a><span class="forum-topic-title-actions">{IGNORE_STATUS}</span></div></td>
    </tr>
    {POLL_DISPLAY} 
-   <tr>
-      <th class="thLeft" width="150" height="26" nowrap="nowrap">{L_AUTHOR}</th>
+   <tr class="forum-topic-column-head">
+	  <th class="thLeft forum-topic-author-heading" width="230" height="26" nowrap="nowrap">{L_AUTHOR}</th>
       <th class="thRight" nowrap="nowrap">{L_MESSAGE}</th>
-   </tr>
-   <!-- BEGIN moderate -->
-   <tr>
-      <td colspan="2"><form action="{moderate.S_MODERATE_ACTION}" method="post"></td>
-   </tr>
-   <!-- END moderate -->
-   <!-- BEGIN postrow -->
-   <!-- BEGIN post_tree -->
-	<tr>
-		<td class="{postrow.ROW_CLASS}" valign="top" colspan="2">
-			<table cellspacing="0" cellpadding="0" width="100%">
-				<tr>
-					<td class="{postrow.ROW_CLASS}" width="{postrow.post_tree.TREE_WIDTH}"></td>
-					<td>
-						<table cellspacing="1" cellpadding="3" border="0" class="forumline">
-   <!-- END post_tree -->
-   <tr>
-      <td align="left" valign="top" class="{postrow.ROW_CLASS}" nowrap="nowrap" width="150">
-         <span class="name"><a name="{postrow.U_POST_ID}">
-		 </a><b>{postrow.POSTER_NAME}</b><!-- BEGIN gender -->&nbsp;<img src="{postrow.gender.GENDER}" alt="" border="0"><!-- END gender -->
-		 <br>
-		 </span>
-         <span class="postdetails">{postrow.POSTER_RANK}{postrow.CUSTOM_RANK}{postrow.RANK_IMAGE}{postrow.POSTER_AVATAR}<br>
-         <!-- BEGIN custom_fields_avatar -->
-         {postrow.custom_fields_avatar.DESC}{postrow.custom_fields_avatar.FIELD}<br>
-         <!-- END custom_fields_avatar -->
-         {postrow.SPECIAL_RANK}{postrow.POSTER_AGE}{postrow.POSTER_JOINED}{postrow.POSTER_POSTS}{postrow.POSTER_FROM}{postrow.POSTER_ONLINE}</span>
+   </tr><!-- BEGIN postrow -->
+   <tr class="forum-post-row">
+	      <td align="left" valign="top" class="{postrow.ROW_CLASS} forum-post-author-cell" width="230">
+         <div class="forum-post-author-card">
+            <div class="forum-post-author-avatar">{postrow.POSTER_AVATAR}</div>
+            <div class="forum-post-author-heading">
+               <span class="name"><a name="{postrow.U_POST_ID}"></a><b>{postrow.POSTER_NAME}</b><!-- BEGIN gender -->&nbsp;<img class="forum-post-author-gender" src="{postrow.gender.GENDER}" alt="" border="0"><!-- END gender --></span>
+               <span class="postdetails forum-post-author-rank">{postrow.POSTER_RANK}{postrow.CUSTOM_RANK}{postrow.RANK_IMAGE}</span>
+            </div>
+            <div class="postdetails forum-post-author-details">
+               <!-- BEGIN custom_fields_avatar -->
+               <span class="forum-post-author-custom-field">{postrow.custom_fields_avatar.DESC}{postrow.custom_fields_avatar.FIELD}</span>
+               <!-- END custom_fields_avatar -->
+               {postrow.SPECIAL_RANK}{postrow.POSTER_AGE}{postrow.POSTER_JOINED}{postrow.POSTER_POSTS}{postrow.POSTER_FROM}{postrow.POSTER_ONLINE}
+            </div>
+            <div class="forum-post-author-levels">
          <!-- BEGIN levelmodl -->
          <span class="postdetails">
          {L_LEVEL}: <b>{postrow.levelmodl.POSTER_LEVEL}</b>
@@ -144,9 +138,12 @@ var img_addr = '{IMG_ADDR}';
             </tr>
          </table>
          <!-- END warnings -->
+            </div>
+         </div>
       </td>
-      <td class="{postrow.ROW_CLASS}" width="100%" height="100%" valign="top">
-         <table width="100%" style="height: 100%;" border="0" cellspacing="0" cellpadding="0">
+      <td class="{postrow.ROW_CLASS}" width="100%" valign="top">
+         {postrow.POST_EXPIRE_NOTICE}
+         <table class="forum-post-content-table" width="100%" border="0" cellspacing="0" cellpadding="0">
             <tr>
                <td valign="top" align="left">{postrow.ICON}
                <!-- BEGIN icon_comment -->
@@ -158,13 +155,13 @@ var img_addr = '{IMG_ADDR}';
                {postrow.custom_fields_post.DESC}{postrow.custom_fields_post.FIELD}
                <!-- END custom_fields_post -->
                </span></td>
-               <td valign="top" align="right" nowrap="nowrap">{postrow.IGNORE}{postrow.QUOTE_IMG} {postrow.EDIT_IMG} {postrow.DELETE_IMG} {postrow.IP_IMG} {postrow.REPORT_IMG}<span class="postdetails"><br>{postrow.POST_EXPIRE}</span></td>
+               <td valign="top" align="right"><div class="forum-post-top-actions">{postrow.IGNORE}{postrow.QUOTE_BUTTON} {postrow.EDIT_BUTTON} {postrow.DELETE_BUTTON} {postrow.IP_BUTTON} {postrow.REPORT_BUTTON} {postrow.COPY_LINK_BUTTON}</div></td>
             </tr>
             <tr>
                <td colspan="2"><span class="gensmall"><hr></span></td>
             </tr>
             <tr>
-               <td height="100%" valign="top" colspan="2" {postrow.QUOTE_USERNAME}><span class="postbody">{postrow.MESSAGE}{postrow.ATTACHMENTS}</span></td>
+               <td valign="top" colspan="2" {postrow.QUOTE_USERNAME}><span class="postbody">{postrow.MESSAGE}{postrow.ATTACHMENTS}</span></td>
             </tr>
 			<!-- BEGIN signature -->
 			<tr>
@@ -179,35 +176,34 @@ var img_addr = '{IMG_ADDR}';
          </table>
       </td>
    </tr>
-	<tr>
-		<td class="{postrow.ROW_CLASS}" align="left" valign="middle">
+	<tr class="forum-post-footer-row">
+		<td class="{postrow.ROW_CLASS} forum-post-controls" align="center" valign="middle">
 			<!-- BEGIN top -->
 			{postrow.top.TOP_IMG}
 			<!-- END top -->
 		</td>
-		<td class="{postrow.ROW_CLASS}" width="100%" valign="top" nowrap="nowrap">
-			<table cellspacing="0" cellpadding="0" border="0" width="100%">
-				<tr>
-					<td valign="top" nowrap="nowrap">{postrow.HELPED_ME}{postrow.PROFILE_IMG} {postrow.PM_IMG} {postrow.EMAIL_IMG} {postrow.WWW_IMG}</td>
-					<td valign="top" align="left" width="177">
-						<table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse">
-							<tr>								<td>&nbsp;</td>
-								<td nowrap="nowrap">
-									<!-- BEGIN custom_fields_upost -->
-									{postrow.custom_fields_upost.DESC}{postrow.custom_fields_upost.FIELD}
-									<!-- END custom_fields_upost -->								
-								</td>
-							</tr>
-						</table>
-					</td>
-					<td width="100%" align="right"><span class="nav">
-						<!-- BEGIN post_moderate -->
-						{L_ACCEPT}<input type="checkbox" name="accept_post[]" value="{postrow.U_POST_ID}">&nbsp;{L_REJECT}<input type="checkbox" name="reject_post[]" value="{postrow.U_POST_ID}">&nbsp;&nbsp;
-						<!-- END post_moderate -->
-						{postrow.NEW_POST}&nbsp; {postrow.POST_REPLY_IMG}{postrow.VIEW_USER_AGENT}</span>
-					</td>
-				</tr>
-			</table>
+		<td class="{postrow.ROW_CLASS} forum-post-footer-cell" width="100%" valign="top">
+			<div class="forum-post-footer-layout">
+				<div class="forum-post-actions">
+					{postrow.HELPED_ME}
+					{postrow.PROFILE_BUTTON} {postrow.PM_BUTTON} {postrow.EMAIL_BUTTON} {postrow.WWW_BUTTON}
+					{postrow.ADD_WARNING_BUTTON}
+				</div>
+				<div class="forum-post-user-fields">
+					<!-- BEGIN custom_fields_upost -->
+					<span class="forum-post-custom-field">{postrow.custom_fields_upost.DESC}{postrow.custom_fields_upost.FIELD}</span>
+					<!-- END custom_fields_upost -->
+				</div>
+				<div class="forum-post-meta">
+					<span class="forum-post-meta-actions nav">
+					<!-- BEGIN post_moderate -->
+					{L_ACCEPT}<input type="checkbox" name="accept_post[]" value="{postrow.U_POST_ID}" form="forum-topic-moderation-form" class="form-check-input">&nbsp;{L_REJECT}<input type="checkbox" name="reject_post[]" value="{postrow.U_POST_ID}" form="forum-topic-moderation-form" class="form-check-input">&nbsp;&nbsp;
+					<!-- END post_moderate -->
+					{postrow.NEW_POST}&nbsp; {postrow.POST_REPLY_IMG}
+					</span>
+					<span class="forum-user-agent">{postrow.VIEW_USER_AGENT}</span>
+				</div>
+			</div>
             <!-- BEGIN levelmodd -->
             <table cellspacing="0" cellpadding="0" border="0">
                <tr>
@@ -255,37 +251,18 @@ var img_addr = '{IMG_ADDR}';
             <!-- END levelmodd -->
       </td>
    </tr>
-
-	  <!-- BEGIN post_tree -->
-
-						</table>
-					</td>
-				</tr>
-			</table>
-		</td>
-	</tr>
-
-	  <!-- END post_tree -->
-
-   <!-- BEGIN footer -->
-   <tr>
-		<td class="spaceRow" colspan="2" height="1"><img src="{SPACER}" alt="" width="1" height="1"></td>
-   </tr>
-   <!-- END footer -->
-
-
    <!-- END postrow -->
    <!-- BEGIN moderate -->
    <tr>
-      <td class="catBottom" align="right" nowrap="nowrap" colspan="2"><input type="submit" class="liteoption" value="{moderate.L_ACCEPT-REJECT_POST}"></form></td>
+      <td class="catBottom" align="right" nowrap="nowrap" colspan="2"><input type="submit" form="forum-topic-moderation-form" class="liteoption btn btn-primary btn-sm" value="{moderate.L_ACCEPT-REJECT_POST}"></td>
    </tr>
    <!-- END moderate -->
    <tr align="center">
-      <td class="catBottom" align="center" nowrap="nowrap" colspan="2">
-         <form method="post" action="{S_POST_DAYS_ACTION}">
+      <td class="catBottom forum-post-filter-cell" align="center" nowrap="nowrap" colspan="2">
+         <form method="post" action="{S_POST_DAYS_ACTION}" class="forum-post-filter-form">
          <table cellspacing="0" cellpadding="0" align="center" border="0">
             <tr>
-               <td align="center"><span class="gensmall">{L_DISPLAY_POSTS}: {S_SELECT_POST_DAYS}&nbsp;{S_SELECT_POST_ORDER}&nbsp;<input type="submit" value="{L_GO}" class="liteoption" name="submit"></span></td>
+               <td align="center"><span class="gensmall forum-post-filter-controls">{L_DISPLAY_POSTS}: {S_SELECT_POST_DAYS}&nbsp;{S_SELECT_POST_ORDER}&nbsp;<input type="submit" value="{L_GO}" class="liteoption btn btn-primary btn-sm" name="submit"></span></td>
             </tr>
          </table>
 	 </form>
@@ -302,29 +279,20 @@ var img_addr = '{IMG_ADDR}';
 	  <!-- END next_unread_posts -->
 	  </span></td>
    </tr>
-   <tr> 
-      <td align="left" valign="middle" nowrap><span class="nav"><a href="{U_POST_REPLY_TOPIC}"><img src="{REPLY_IMG}" border="0" alt="{L_POST_REPLY_TOPIC}" title="{L_POST_REPLY_TOPIC}" align="middle"></a></span></td>
-      <td align="right" valign="top" nowrap><span class="nav">{S_TOPIC_ADMIN}</span></td>
+   <tr>
+      <td colspan="2" class="forum-topic-bottom-actions-cell" valign="top">
+         <div class="forum-topic-bottom-actions">
+            <a href="{U_POST_REPLY_TOPIC}" class="btn btn-primary btn-sm forum-reply-topic-button">{L_POST_REPLY_TOPIC}</a>
+            <div class="forum-topic-admin-actions"><span class="nav">{S_TOPIC_ADMIN}</span></div>
+         </div>
+      </td>
    </tr>
 </table>
 
-<script type="text/javascript">
-function bookmarkthis() {
-
-	if(window.external && window.external.AddFavorite) {
-		window.external.AddFavorite(location.href, document.title); 
-	}
-	else if(window.opera && window.print) {
-        this.title = document.title;
-		return true;
-	}
-};
-</script>
-
-<table width="100%" cellspacing="2" cellpadding="2" border="0" align="center">
+<table class="forum-topic-utility-nav" width="100%" cellspacing="2" cellpadding="2" border="0" align="center">
    <tr> 
       <td align="left" valign="top" nowrap="nowrap"><span class="gensmall">{S_AUTH_LIST}</span></td>
-      <td align="right" valign="top" nowrap="nowrap"><span class="gensmall">{TELLFRIEND_BOX}<a href="{U_TOPIC_BOOKMARK}" rel="sidebar" onclick="bookmarkthis();">{L_TOPIC_BOOKMARK}</a><br><a href="{U_PRINT}">{L_PRINT}</a>{TOPIC_VIEW_IMG}{S_WATCH_TOPIC}{U_MARK_TOPIC_UNREAD}{U_MARK_TOPIC_READ}<br><br></span>{JUMPBOX}</td>
+      <td align="right" valign="top" nowrap="nowrap"><span class="gensmall">{TELLFRIEND_BOX}<a href="{U_PRINT}">{L_PRINT}</a>{TOPIC_VIEW_IMG}{S_WATCH_TOPIC}{U_MARK_TOPIC_UNREAD}{U_MARK_TOPIC_READ}<br><br></span>{JUMPBOX}</td>
    </tr>
 </table>
 <div style="display:none" id="resizemod"></div>

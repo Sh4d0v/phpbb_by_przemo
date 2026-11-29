@@ -1,7 +1,7 @@
 
 <br clear="all">
 
-<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 	<tr> 
 	  <th class="thCornerL" height="25">{L_PM}</th>
 	  <th class="thTop">{L_USERNAME}</th>
@@ -23,14 +23,14 @@
 	  <td class="{pending_members_row.ROW_CLASS}" align="center"><span class="gen">{pending_members_row.FROM}</span></td>
 	  <td class="{pending_members_row.ROW_CLASS}" align="center"><span class="gen">{pending_members_row.EMAIL_IMG}</span></td>
 	  <td class="{pending_members_row.ROW_CLASS}" align="center"><span class="gen">{pending_members_row.WWW_IMG}</span></td>
-	  <td class="{pending_members_row.ROW_CLASS}" align="center"><span class="gensmall"> <input type="checkbox" name="pending_members[]" value="{pending_members_row.USER_ID}"></span></td>
+	  <td class="{pending_members_row.ROW_CLASS}" align="center"><span class="gensmall"> <input type="checkbox" name="pending_members[]" value="{pending_members_row.USER_ID}" class="form-check-input"></span></td>
 	</tr>
 	<!-- END pending_members_row -->
 	<tr> 
 	  <td class="cat" colspan="8" align="right"><span class="cattitle"> 
-		<input type="submit" name="approve" value="{L_APPROVE_SELECTED}" class="mainoption">
+		<input type="submit" name="approve" value="{L_APPROVE_SELECTED}" class="mainoption btn btn-primary btn-sm">
 		&nbsp; 
-		<input type="submit" name="deny" value="{L_DENY_SELECTED}" class="liteoption">
+		<input type="submit" name="deny" value="{L_DENY_SELECTED}" class="liteoption btn btn-primary btn-sm">
 		</span></td>
 	</tr>
 </table>

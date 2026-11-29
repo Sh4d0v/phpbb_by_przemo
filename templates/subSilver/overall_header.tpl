@@ -1,12 +1,61 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html dir="{S_CONTENT_DIRECTION}">
+<!doctype html>
+<html dir="{S_CONTENT_DIRECTION}" data-forum-ui-text="{FORUM_UI_TEXT_JSON}">
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset={S_CONTENT_ENCODING}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Style-Type" content="text/css">
   {META_DESC}
   {META}
+  <link rel="icon" href="{FAVICON_URL}">
+  <link rel="shortcut icon" href="{FAVICON_URL}">
   <title>{SITENAME} :: {PAGE_TITLE}</title>
-  <link rel="stylesheet" href="templates/subSilver/{T_HEAD_STYLESHEET}" type="text/css">
+  <script type="text/javascript">
+  (function () {
+    var theme = '';
+    function readTheme(storageName, key) {
+      try {
+        var storage = window[storageName];
+        if (!storage) return '';
+        var value = storage.getItem(key);
+        return value === 'light' || value === 'dark' ? value : '';
+      } catch (ignore) {
+        return '';
+      }
+    }
+    function readThemeCookie(key) {
+      var cookies = document.cookie ? document.cookie.split(';') : [];
+      for (var i = 0; i < cookies.length; i++) {
+        var cookie = cookies[i].replace(/^\s+/, '');
+        if (cookie.indexOf(key + '=') === 0) {
+          var value = cookie.substring(key.length + 1);
+          if (value === 'light' || value === 'dark') return value;
+        }
+      }
+      return '';
+    }
+    theme = readTheme('localStorage', 'forumTheme') || readTheme('sessionStorage', 'forumTheme') || readThemeCookie('forumTheme');
+    if (!theme) theme = readTheme('localStorage', 'subSilverThemeV3') || readTheme('sessionStorage', 'subSilverThemeV3') || readThemeCookie('subSilverThemeV3');
+    if (!theme) theme = readTheme('localStorage', 'subSilverThemeV2') || readTheme('localStorage', 'subSilverTheme') || readThemeCookie('subSilverThemeV2') || readThemeCookie('subSilverTheme');
+    if (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+    if (!theme) theme = 'light';
+    document.documentElement.setAttribute('data-bs-theme', theme);
+    try {
+      if (window.sessionStorage.getItem('forumCookieNoticeClosed') === '1') {
+        var root = document.documentElement;
+        if (root.classList) root.classList.add('forum-cookie-notice-dismissed');
+        else root.className = (root.className ? root.className + ' ' : '') + 'forum-cookie-notice-dismissed';
+      }
+    } catch (cookieNoticeStorageUnavailable) { void 0; }
+  }());
+  </script>
+  <style>
+  html { min-height: 100%; background: #e8eef4; }
+  html[data-bs-theme="dark"] { color-scheme: dark; background: #111820; }
+  html[data-bs-theme="dark"] body { background-color: #111820; color: #e6edf4; }
+  </style>
+  <link rel="stylesheet" href="templates/subSilver/bootstrap/bootstrap.min.css" type="text/css">
+  <link rel="stylesheet" href="templates/subSilver/{T_HEAD_STYLESHEET}?v=20261129c" type="text/css">
+  <!-- BEGIN switch_chartist_assets --><link rel="stylesheet" href="templates/subSilver/vendor/chartist/chartist.min.css" type="text/css"><script defer src="templates/subSilver/vendor/chartist/chartist.min.js?v=20261128"></script><script charset="UTF-8" defer src="templates/subSilver/statistics-dashboard.js?v=20261128e"></script><!-- END switch_chartist_assets -->
 	<script language="Javascript" type="text/javascript">
 	<!--
 	var factive_color = '{T_ACTIVE_COLOR}';
@@ -41,8 +90,11 @@
 	<script language="JavaScript" type="text/javascript" src="templates/{STYLE_NAME}/overlib.js"><!-- overLIB (c) Erik Bosrup --></script>
 	<!-- END overlib -->
 	<script language="JavaScript" type="text/javascript" src="images/rmw_jslib.js"></script>
+  <script defer src="templates/subSilver/bootstrap/bootstrap.bundle.min.js"></script>
+  <script defer src="templates/subSilver/cookie-notice.js?v=20261129a"></script>
+  <script defer src="templates/subSilver/subSilver-theme.js?v=20261129j"></script>
 </head>
-<body bgcolor="{T_BODY_BGCOLOR}" text="{T_BODY_TEXT}" link="{T_BODY_LINK}" vlink="{T_BODY_VLINK}" onload="focus_field('focus');">
+<body class="forum-page" bgcolor="{T_BODY_BGCOLOR}" text="{T_BODY_TEXT}" link="{T_BODY_LINK}" vlink="{T_BODY_VLINK}" onload="focus_field('focus');">
 <!-- BEGIN body_with_loading -->
 <script language="Javascript" type="text/javascript">
 <!--
@@ -70,66 +122,60 @@
 <td align="center">
 <!-- END forum_thin -->
 <a name="top"></a>{ROTATE_BANNER_1}
-<table width="100%" cellspacing="0" cellpadding="7" border="0" align="center">
-   <tr>
-      <td class="bodyline">
+<div class="container-fluid forum-layout-shell">
+   <div class="bodyline forum-frame">
 	  {FORUM_WARNINGS}
          {ROTATE_BANNER_2}{BANNER_TOP}
          <!-- BEGIN header -->
-         <table width="100%" cellspacing="0" cellpadding="8" border="0" align="center">
-            <tr>
-               <td><a href="{U_INDEX}"><img src="templates/subSilver/images/logo_phpBB.gif" border="0" alt="{L_INDEX}" vspace="1"></a></td>
-               <td align="center" width="100%" valign="middle">
-                  <span class="maintitle">{SITENAME_COLOR}</span>
-                  <br>
-                  <span class="gen">{SITE_DESCRIPTION}<br><br></span>
-                  <table cellspacing="0" cellpadding="2" border="0">
-                     <tr>
-                        <td align="center" valign="top" nowrap="nowrap"><span class="mainmenu">
-                           <a href="{U_FAQ}" class="mainmenu"><img src="templates/subSilver/images/icon_mini_faq.gif" width="12" height="13" border="0" alt="{L_FAQ}" hspace="3">{L_FAQ}</a>
-                           &nbsp;<a href="{U_SEARCH}" class="mainmenu"><img src="templates/subSilver/images/icon_mini_search.gif" width="12" height="13" border="0" alt="{L_SEARCH}" hspace="3">{L_SEARCH}</a>
-                           &nbsp;<a href="{U_MEMBERLIST}" class="mainmenu"><img src="templates/subSilver/images/icon_mini_members.gif" width="12" height="13" border="0" alt="{L_MEMBERLIST}" hspace="3">{L_MEMBERLIST}</a>
-                           &nbsp;<a href="{U_GROUP_CP}" class="mainmenu"><img src="templates/subSilver/images/icon_mini_groups.gif" width="12" height="13" border="0" alt="{L_USERGROUPS}" hspace="3">{L_USERGROUPS}</a>
-
-                           <!-- BEGIN switch_user_logged_in -->
-						   <!-- BEGIN statistics -->
-                           &nbsp;<a href="{U_STAT}" class="mainmenu"><img src="templates/subSilver/images/icon_mini_statistics.gif" width="12" height="13" border="0" alt="{L_STATISTICS}" hspace="3">{L_STATISTICS}</a>
-                           <!-- END statistics -->
-                           </span></td>
-                     </tr>
-                     <tr>
-                        <td height="25" align="center" valign="top" nowrap="nowrap"><span class="mainmenu">
-                           <a href="{U_PROFILE}" class="mainmenu"><img src="templates/subSilver/images/icon_mini_profile.gif" width="12" height="13" border="0" alt="{L_PROFILE}" hspace="3">{L_PROFILE}</a>
-                           &nbsp;<a href="{U_PRIVATEMSGS}" class="mainmenu"><img src="templates/subSilver/images/icon_mini_message.gif" width="12" height="13" border="0" alt="{PRIVATE_MESSAGE_INFO}" hspace="3">{PRIVATE_MESSAGE_INFO}</a>
-                           &nbsp;<a href="{U_LOGIN_LOGOUT}" class="mainmenu"><img src="templates/subSilver/images/icon_mini_login.gif" width="12" height="13" border="0" alt="{L_LOGIN_LOGOUT}" hspace="3">{L_LOGIN_LOGOUT}</a>
-                           <!-- END switch_user_logged_in -->
-
-                           <!-- BEGIN switch_user_logged_out -->
-                           <!-- BEGIN statistics -->
-                           &nbsp;<a href="{U_STAT}" class="mainmenu"><img src="templates/subSilver/images/icon_mini_statistics.gif" width="12" height="13" border="0" alt="{L_STATISTICS}" hspace="3">{L_STATISTICS}</a>
-                           <!-- END statistics -->
-                           </span></td>
-                     </tr>
-                     <tr>
-                        <td height="25" align="center" valign="top" nowrap="nowrap"><span class="mainmenu">
-                           <a href="{U_REGISTER}" class="mainmenu"><img src="templates/subSilver/images/icon_mini_register.gif" width="12" height="13" border="0" alt="{L_REGISTER}" hspace="3">{L_REGISTER}</a>
-                           &nbsp;<a href="{U_LOGIN_LOGOUT}" class="mainmenu"><img src="templates/subSilver/images/icon_mini_login.gif" width="12" height="13" border="0" alt="{L_LOGIN_LOGOUT}" hspace="3">{L_LOGIN_LOGOUT}</a>
-                           <!-- END switch_user_logged_out -->
-                           <!-- BEGIN switch_report_list -->
-                           &nbsp;<a href="{switch_report_list.U_REPORT_LIST}" class="mainmenu"><img src="templates/subSilver/images/icon_mini_report_list.gif" width="12" height="13" border="0" alt="{switch_report_list.L_REPORT_LIST}" hspace="3">{switch_report_list.L_REPORT_LIST}</a></span>&nbsp;
-                           <!-- END switch_report_list -->
-                        </span></td>
-                     </tr>
-                  </table>
-               </td>
-               <!-- BEGIN switch_page_avatar -->
-               <td align="center" nowrap="nowrap">{MY_AVATAR_IMG}</td>
-               <!-- END switch_page_avatar -->
-            </tr>
-         </table>
+         <header class="forum-header">
+           <div class="forum-brandbar">
+             <a class="forum-brand-logo" href="{U_INDEX}"><img src="templates/subSilver/images/logo.png" alt="{L_INDEX}"></a>
+             <div class="forum-brand-copy">
+               <div class="maintitle">{SITENAME_COLOR}</div>
+               <div class="forum-site-description">{SITE_DESCRIPTION}</div>
+             </div>
+             <!-- BEGIN switch_page_avatar -->
+             <div class="forum-header-avatar">{MY_AVATAR_IMG}</div>
+             <!-- END switch_page_avatar -->
+           </div>
+           <nav class="navbar navbar-expand-lg forum-navbar" aria-label="Nawigacja forum">
+             <div class="container-fluid px-0">
+               <button class="navbar-toggler btn btn-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#forum-navbar" aria-controls="forum-navbar" aria-expanded="false" aria-label="Otworz menu">
+                 <span class="navbar-toggler-icon"></span>
+               </button>
+               <div class="collapse navbar-collapse" id="forum-navbar">
+                 <ul class="navbar-nav me-auto">
+                   <li class="nav-item"><a href="{U_FAQ}" class="nav-link"><img src="templates/subSilver/images/icon_mini_faq.gif" alt="">{L_FAQ}</a></li>
+                   <li class="nav-item"><a href="{U_SEARCH}" class="nav-link"><img src="templates/subSilver/images/icon_mini_search.gif" alt="">{L_SEARCH}</a></li>
+                   <li class="nav-item"><a href="{U_MEMBERLIST}" class="nav-link"><img src="templates/subSilver/images/icon_mini_members.gif" alt="">{L_MEMBERLIST}</a></li>
+                   <li class="nav-item"><a href="{U_GROUP_CP}" class="nav-link"><img src="templates/subSilver/images/icon_mini_groups.gif" alt="">{L_USERGROUPS}</a></li>
+                   <!-- BEGIN switch_user_logged_in -->
+                   <!-- BEGIN statistics -->
+                   <li class="nav-item"><a href="{U_STAT}" class="nav-link"><img src="templates/subSilver/images/icon_mini_statistics.gif" alt="">{L_STATISTICS}</a></li>
+                   <!-- END statistics -->
+                   <li class="nav-item forum-profile-links"><a href="{U_PROFILE_VIEW}" class="nav-link"><img src="templates/subSilver/images/icon_mini_profile.gif" alt="">{L_PROFILE}</a><a href="{U_PROFILE_EDIT}" class="nav-link forum-profile-edit">({L_PROFILE_EDIT})</a></li>
+                   <li class="nav-item"><a href="{U_PRIVATEMSGS}" class="nav-link"><img src="templates/subSilver/images/icon_mini_message.gif" alt="">{PRIVATE_MESSAGE_INFO}</a></li>
+                   <li class="nav-item"><a href="{U_LOGIN_LOGOUT}" class="nav-link"><img src="templates/subSilver/images/icon_mini_login.gif" alt="">{L_LOGIN_LOGOUT}</a></li>
+                   <!-- END switch_user_logged_in -->
+                   <!-- BEGIN switch_user_logged_out -->
+                   <!-- BEGIN statistics -->
+                   <li class="nav-item"><a href="{U_STAT}" class="nav-link"><img src="templates/subSilver/images/icon_mini_statistics.gif" alt="">{L_STATISTICS}</a></li>
+                   <!-- END statistics -->
+                   <li class="nav-item"><a href="{U_REGISTER}" class="nav-link"><img src="templates/subSilver/images/icon_mini_register.gif" alt="">{L_REGISTER}</a></li>
+                   <li class="nav-item"><a href="{U_LOGIN_LOGOUT}" class="nav-link"><img src="templates/subSilver/images/icon_mini_login.gif" alt="">{L_LOGIN_LOGOUT}</a></li>
+                   <!-- END switch_user_logged_out -->
+                   <!-- BEGIN switch_report_list -->
+                   <li class="nav-item"><a href="{switch_report_list.U_REPORT_LIST}" class="nav-link"><img src="templates/subSilver/images/icon_mini_report_list.gif" alt="">{switch_report_list.L_REPORT_LIST}</a></li>
+                   <!-- END switch_report_list -->
+                 </ul>
+                 <button id="forum-theme-toggle" class="btn btn-sm forum-theme-toggle" type="button" aria-label="{L_THEME_TOGGLE}" title="{L_THEME_TOGGLE}" aria-pressed="false"><span class="forum-theme-switch-track" aria-hidden="true"><span class="forum-theme-switch-sun">&#9728;</span><span class="forum-theme-switch-moon">&#9790;</span><span class="forum-theme-switch-knob"></span></span><span id="forum-theme-label">{L_THEME_DARK}</span></button>
+               </div>
+             </div>
+           </nav>
+         </header>
          <!-- END header -->
 		<!-- BEGIN simple_header -->
-		<table width="100%" cellpadding="2" cellspacing="1" border="0" class="forumline">
+		<table width="100%" cellpadding="2" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 			<tr>
 				<th>{SITENAME}</th>
 			</tr>
@@ -140,7 +186,7 @@
 					<!-- BEGIN statistics -->
 					&bull; <a href="{U_STAT}" class="mainmenu">{L_STATISTICS}</a>
 					<!-- END statistics -->
-					&bull; <a href="{U_PROFILE}" class="mainmenu">{L_PROFILE}</a> &bull; <a href="{U_PRIVATEMSGS}" class="mainmenu">{PRIVATE_MESSAGE_INFO}</a> &bull; <a href="{U_LOGIN_LOGOUT}" class="mainmenu">{L_LOGIN_LOGOUT}</a>
+					&bull; <a href="{U_PROFILE_VIEW}" class="mainmenu">{L_PROFILE}</a> (<a href="{U_PROFILE_EDIT}" class="mainmenu">{L_PROFILE_EDIT}</a>) &bull; <a href="{U_PRIVATEMSGS}" class="mainmenu">{PRIVATE_MESSAGE_INFO}</a> &bull; <a href="{U_LOGIN_LOGOUT}" class="mainmenu">{L_LOGIN_LOGOUT}</a>
 					<!-- END switch_user_logged_in -->
 					<!-- BEGIN switch_user_logged_out -->
 					&bull; <a href="{U_FAQ}" class="mainmenu">{L_FAQ}</a>
@@ -158,10 +204,11 @@
             </tr>
          </table>
          <!-- END simple_header -->
+      <main id="forum-main" class="forum-main-content">
       {ROTATE_BANNER_3}
       <!-- BEGIN switch_enable_board_msg --> 
 	  <div id="hm" style="display: ''; position: relative;">
-      <table width="100%" class="forumline" cellspacing="1" cellpadding="3" border="0" align="center">
+      <table width="100%" class="forumline table table-sm align-middle" cellspacing="1" cellpadding="3" border="0" align="center">
         <tr> 
          <th class="thCornerL" height="25" nowrap="nowrap" onclick="javascript:ShowHide('hm','hm2','hm3');" style="cursor: pointer" title="{L_VHIDE}">&nbsp;{L_BOARD_MSG}&nbsp;</th>
         </tr>
@@ -171,7 +218,7 @@
       </table>
 	</div>
 	<div id="hm2" style="display: none; position: relative;">
-	<table width="100%" class="forumline" cellspacing="1" cellpadding="3" border="0" align="center">
+	<table width="100%" class="forumline table table-sm align-middle" cellspacing="1" cellpadding="3" border="0" align="center">
 	  <tr> 
 	   <th class="thCornerL" height="25" nowrap="nowrap" onclick="javascript:ShowHide('hm','hm2','hm3');" style="cursor: pointer">&nbsp;{L_BOARD_MSG}&nbsp;</th>
 	  </tr>

@@ -5,7 +5,7 @@
   </tr>
 </table>
 
-<table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline table table-sm align-middle">
   <tr> 
 	<th height="25" class="thHead">{L_IP_INFO}</th>
   </tr>

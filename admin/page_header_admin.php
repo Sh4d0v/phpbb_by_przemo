@@ -66,6 +66,19 @@ if(empty($lang['tz'])) {
 }
 
 $l_timezone = $lang['tz'][(string) round($board_config['board_timezone'], 1)];
+$admin_favicon_url = isset($board_config['favicon_url']) ? trim($board_config['favicon_url']) : '';
+if ($admin_favicon_url !== '' && (preg_match('/[\x00-\x20]/', $admin_favicon_url) || (preg_match('/^[a-z][a-z0-9+.-]*:/i', $admin_favicon_url) && !preg_match('/^https?:\/\//i', $admin_favicon_url))))
+{
+	$admin_favicon_url = '';
+}
+if ($admin_favicon_url === '')
+{
+	$admin_favicon_url = '../templates/subSilver/images/favicon.svg?v=1.13.1';
+}
+elseif (!preg_match('/^(https?:\/\/|\/|\.\.\/)/i', $admin_favicon_url))
+{
+	$admin_favicon_url = '../' . $admin_favicon_url;
+}
 
 //
 // The following assigns all _common_ variables that may be used at any point
@@ -74,7 +87,9 @@ $l_timezone = $lang['tz'][(string) round($board_config['board_timezone'], 1)];
 //
 $template->assign_vars(array(
 	'SITENAME' => $board_config['sitename'],
-	'PAGE_TITLE' => $page_title,
+	'FAVICON_URL' => xhtmlspecialchars($admin_favicon_url),
+	'FORUM_UI_TEXT_JSON' => forum_ui_text_json(array('External_link_warning')),
+	'PAGE_TITLE' => isset($page_title) ? $page_title : $board_config['sitename'],
 
 	'L_ADMIN' => $lang['Admin'],
 	'L_INDEX' => sprintf($lang['Forum_Index'], $board_config['sitename']),

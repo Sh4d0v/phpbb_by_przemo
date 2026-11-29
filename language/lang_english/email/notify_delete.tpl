@@ -1,4 +1,4 @@
-Charset: iso-8859-1
+Charset: iso-8859-2
 Dear {TO_USERNAME},
 
 {MESSAGE}

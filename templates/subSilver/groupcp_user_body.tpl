@@ -5,7 +5,7 @@
   </tr>
 </table>
 
-<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle">
   <!-- BEGIN switch_groups_remaining -->
   <tr> 
 	<th colspan="2" align="center" class="thHead" height="25">{L_JOIN_A_GROUP}</th>

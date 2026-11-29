@@ -1,19 +1,19 @@
-<table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline">
+<table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline table table-sm align-middle">
 	<tr>
 		<th class="thHead" align="center">{L_USER_SELECT}</th>
 	</tr>
 	<tr>
 		<td class="row1" align="center">
 		<form method="post" name="post" action="{S_USER_ACTION}">
-		<input type="text" class="post" name="username" maxlength="50" size="20"> 
+		<input type="text" class="post form-control" name="username" maxlength="50" size="20">
 		<input type="hidden" name="mode" value="edit"><input type="hidden" name="userlist" value="1">
-		<input type="submit" name="submituser" value="{L_LOOK_UP}" class="mainoption">
-		<input type="submit" name="authuser" value="{L_AUTH}" class="mainoption">
+		<input type="submit" name="submituser" value="{L_LOOK_UP}" class="mainoption btn btn-primary btn-sm">
+		<input type="submit" name="authuser" value="{L_AUTH}" class="mainoption btn btn-primary btn-sm">
 		<!-- BEGIN is_admin -->
-		<input type="submit" name="jr" value="JR" class="mainoption">
+		<input type="submit" name="jr" value="JR" class="mainoption btn btn-primary btn-sm">
 		<!-- END is_admin -->
 		</form>
-		<input type="submit" name="usersubmit" value="{L_FIND_USERNAME}" class="liteoption" onClick="window.open('{U_SEARCH_USER}', '_phpbbsearch', 'HEIGHT=250,resizable=yes,WIDTH=400');return false;"></td>
+		<input type="submit" name="usersubmit" value="{L_FIND_USERNAME}" class="liteoption btn btn-primary btn-sm" onClick="window.open('{U_SEARCH_USER}', '_phpbbsearch', 'HEIGHT=250,resizable=yes,WIDTH=400');return false;"></td>
 	</tr>
 	<tr>
 		<td class="row2" align="center">{U_SEARCH_USERS}</td>
@@ -23,7 +23,7 @@
 	</tr>
 </table>
 
-<table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="3" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 	<tr>
 		<th class="thTop" height="25" valign="middle" nowrap="nowrap">{L_ACTION}</th>
 		<th class="thTop" height="25" valign="middle" nowrap="nowrap">{L_USERNAME}</th>
@@ -38,7 +38,7 @@
 			<form action="{U_LIST_ACTION}" method="post">
 			{S_LETTER_HIDDEN}
 			<p>{L_SELECT_SORT_METHOD}&nbsp;{S_USER_SELECT}
-			&nbsp;{S_ORDER_SELECT}&nbsp;&nbsp;<input type="submit" value="{L_SORT}" class="liteoption">
+			&nbsp;{S_ORDER_SELECT}&nbsp;&nbsp;<input type="submit" value="{L_SORT}" class="liteoption btn btn-primary btn-sm">
 			</form>
 		</td>
 	</tr>
@@ -51,7 +51,7 @@
 					<td class="{userrow.COLOR}" align="center"><span class="gensmall"><a href="{userrow.U_ADMIN_USER}">{L_EDIT}</a><br><a href="{userrow.U_ADMIN_USER_AUTH}">{L_PERMISSION}</a></span></td>
 					<td class="{userrow.COLOR}" align="center" valign="middle"><span class="gensmall">
 					<!-- BEGIN is_admin -->
-					<input type="submit" name="jr" value="JR" class="{userrow.JR_CLASS}">
+					<input type="submit" name="jr" value="JR" class="{userrow.JR_CLASS} btn btn-primary btn-sm">
 					<!-- END is_admin -->
 					</span></td>
 				</tr>

@@ -6,7 +6,7 @@
 {ERROR_BOX}
 
 <form method="post" action="{S_ATTACH_ACTION}">
-  <table width="99%" align="center" cellpadding="4" cellspacing="1" border="0" class="forumline">
+  <table width="99%" align="center" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 	<tr> 
 	  <td class="catHead" colspan="5" align="center" height="28"><span class="cattitle">{L_EXTENSIONS_TITLE}</span> 
 	  </td>
@@ -16,11 +16,11 @@
 	  <th class="thRight">&nbsp;{L_ADD_NEW}&nbsp;</th>
 	</tr>
 	<tr>
-		<td class="row1" align="center" valign="middle"><input type="text" size="8" maxlength="15" name="add_extension" class="post" value=""/></td>
-		<td class="row2" align="center" valign="middle"><input type="checkbox" name="add_extension_check"></td>
+		<td class="row1" align="center" valign="middle"><input type="text" size="8" maxlength="15" name="add_extension" class="post form-control" value=""/></td>
+		<td class="row2" align="center" valign="middle"><input type="checkbox" name="add_extension_check" class="form-check-input"></td>
 	</tr>
 	<tr align="right">
-	  <td class="catBottom" colspan="5" height="29"> {S_HIDDEN_FIELDS} <input type="submit" name="submit" class="liteoption" value="{L_SUBMIT}"></td>
+	  <td class="catBottom" colspan="5" height="29"> {S_HIDDEN_FIELDS} <input type="submit" name="submit" class="liteoption btn btn-primary btn-sm" value="{L_SUBMIT}"></td>
 	</tr>
 	<tr> 
 	  <th class="thLeft">&nbsp;{L_EXTENSION}&nbsp;</th>
@@ -29,11 +29,11 @@
 <!-- BEGIN extensionrow -->
 	<tr> 
 	  <td class="row1" align="center" valign="middle"><span class="postdetails">{extensionrow.EXTENSION_NAME}</span></td>
-	  <td class="row2" align="center" valign="middle"><input type="checkbox" name="extension_id_list[]" value="{extensionrow.EXTENSION_ID}"></td>
+	  <td class="row2" align="center" valign="middle"><input type="checkbox" name="extension_id_list[]" value="{extensionrow.EXTENSION_ID}" class="form-check-input"></td>
 	</tr>
 <!-- END extensionrow -->
 	<tr align="right">
-	  <td class="catBottom" colspan="5" height="29"> <input type="submit" name="submit" class="liteoption" value="{L_SUBMIT}"></td>
+	  <td class="catBottom" colspan="5" height="29"> <input type="submit" name="submit" class="liteoption btn btn-primary btn-sm" value="{L_SUBMIT}"></td>
 	</tr>
 </table>
 

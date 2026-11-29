@@ -6,7 +6,7 @@
 <h2>{L_FORUM}: {FORUM_NAME}</h2>
 
 <form method="post" action="{S_FORUMAUTH_ACTION}">
-  <table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline">
+  <table cellspacing="1" cellpadding="4" border="0" align="center" class="forumline table table-sm align-middle">
 	<tr> 
 	  <!-- BEGIN forum_auth_titles -->
 	  <th class="thTop">{forum_auth_titles.CELL_TITLE}</th>
@@ -22,9 +22,9 @@
 	</tr>
 	<tr>
 	  <td colspan="{S_COLUMN_SPAN}" class="catBottom" align="center">{S_HIDDEN_FIELDS} 
-		<input type="submit" name="submit" value="{L_SUBMIT}" class="mainoption">
+		<input type="submit" name="submit" value="{L_SUBMIT}" class="mainoption btn btn-primary btn-sm">
 		&nbsp;&nbsp; 
-		<input type="reset" value="{L_RESET}" name="reset" class="liteoption">
+		<input type="reset" value="{L_RESET}" name="reset" class="liteoption btn btn-primary btn-sm">
 	  </td>
 	</tr>
   </table>

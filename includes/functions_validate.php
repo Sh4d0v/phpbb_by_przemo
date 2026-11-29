@@ -30,6 +30,10 @@
 function validate_username($username)
 {
 	global $db, $lang, $userdata;
+	if (!is_string($username) || strlen($username) > 25)
+	{
+		return array('error' => true, 'error_msg' => $lang['Username_too_long']);
+	}
 
 	// Remove doubled up spaces
 //	$username = preg_replace('#\s+#', ' ', trim($username)); 

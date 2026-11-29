@@ -4,18 +4,18 @@
 <p>{L_EXPLAIN}</p>
 
 <form action="{S_ACTION}" method="post">
-  <table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline" align="center">
+  <table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle" align="center">
 	<tr> 
 	  <th class="thHead" colspan="2">{L_TITLE}</th>
 	</tr>
 	<tr> 
 	  <td class="row1">{L_BLOCK_NAME}</td>
-	  <td class="row2"><input name="block_title" value="{BLOCK_TITLE}" type="text" style="width:350px; "></td>
+	  <td class="row2"><input name="block_title" value="{BLOCK_TITLE}" type="text" style="width:350px; " class="form-control"></td>
 	</tr>
 	<tr> 
 	  <td class="catBottom" colspan="2" align="center">
 		{S_HIDDEN_FIELDS}
-		<input type="submit" name="submit" value="{L_SUBMIT}" class="mainoption">
+		<input type="submit" name="submit" value="{L_SUBMIT}" class="mainoption btn btn-primary btn-sm">
 	  </td>
 	</tr>
   </table>

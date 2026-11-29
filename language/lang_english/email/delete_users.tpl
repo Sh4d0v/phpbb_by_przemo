@@ -1,5 +1,5 @@
 Subject: Your account on {SITENAME}
-Charset: iso-8859-1
+Charset: iso-8859-2
 
 Dear {USERNAME},
 

@@ -34,4 +34,22 @@ $lang['Emails'] = 'Resipients amount: <b>%s</b> You receive: <b>%s</b> e-mail\'s
 $lang['Mass_email_to'] = 'Field <b>To</b>';
 $lang['Emails_admin'] = 'Resipients amount: <b>%s</b> For address above will be sent: <b>%s</b> e-mail\'s.';
 
+
+$lang['Last_login_filter'] = 'Last login';
+$lang['Last_login_any'] = 'Any time';
+$lang['Last_login_7'] = 'Within 7 days';
+$lang['Last_login_30'] = 'Within 30 days';
+$lang['Last_login_90'] = 'Within 90 days';
+$lang['Last_login_180'] = 'Within 180 days';
+$lang['Last_login_older180'] = 'More than 180 days ago';
+$lang['Last_login_never'] = 'Never';
+$lang['Bulk_email_individual_count'] = '%d recipients (individual delivery)';
+
+
+$lang['Mass_email_optouts_title'] = 'Unsubscribed from bulk email';
+$lang['Mass_email_optouts_explain'] = 'Users on this list are skipped when sending future bulk emails.';
+$lang['Mass_email_optouts_user'] = 'User';
+$lang['Mass_email_optouts_email'] = 'Email';
+$lang['Mass_email_optouts_date'] = 'Unsubscribed on';
+$lang['Mass_email_optouts_empty'] = 'No users have unsubscribed.';
 ?>

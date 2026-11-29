@@ -4,13 +4,13 @@
 	</tr>
 </table>
 
-<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle message-notice-table">
 	<tr>
 		<th height="25" class="thHead"><b>{MESSAGE_TITLE}</b></th>
 	</tr>
 	<tr>
 		<td class="row1">
-			<table width="100%" border="0" cellspacing="0" cellpadding="1">
+			<table width="100%" border="0" cellspacing="0" cellpadding="1" class="message-notice-content">
 				<tr>
 					<td>&nbsp;</td>
 				</tr>

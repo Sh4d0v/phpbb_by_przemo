@@ -3,7 +3,7 @@
 <p>{L_EXPLAIN}</p>
 
 <p> <- <a href="{U_BACK}">{L_BACK}</a></p>
-<table width="99%" cellpadding="4" cellspacing="1" border="0" align="center" class="forumline">
+<table width="99%" cellpadding="4" cellspacing="1" border="0" align="center" class="forumline table table-sm align-middle">
 	<form action="{S_ACTION}" name="post" method="post">
 	<tr>
 	  <th class="thHead" colspan="3">{L_ACTION_1}</th>
@@ -12,7 +12,7 @@
 		<td class="row1">{L_UG}:</td>
 		<td class="row2">
 		<!-- BEGIN switch_user -->
-		<input type="text" maxlength="50" size="20" name="username">&nbsp;<input type="button" value="{L_FIND_USERNAME}" class="liteoption" onClick="window.open('{U_SEARCH_USER}', '_phpbbsearch', 'HEIGHT=250,resizable=yes,WIDTH=400');return false;">
+		<input type="text" maxlength="50" size="20" name="username" class="form-control">&nbsp;<input type="button" value="{L_FIND_USERNAME}" class="liteoption btn btn-primary btn-sm" onClick="window.open('{U_SEARCH_USER}', '_phpbbsearch', 'HEIGHT=250,resizable=yes,WIDTH=400');return false;">
 		<!-- END switch_user -->
 		<!-- BEGIN switch_group -->
 		{GROUP_SELECT}
@@ -23,7 +23,7 @@
 		<td class="catBottom" colspan="2" align="center">
 		{S_HIDDEN_FIELDS}
 		<input type="hidden" name="action" value="1"> 
-		<input type="submit" name="submit" value="{L_ADD}" class="mainoption"></td>
+		<input type="submit" name="submit" value="{L_ADD}" class="mainoption btn btn-primary btn-sm"></td>
 	</tr>
 	</form>
 
@@ -39,7 +39,7 @@
 		<td class="catBottom" colspan="2" align="center">
 		{S_HIDDEN_FIELDS}
 		<input type="hidden" name="action" value="0"> 
-		<input type="submit" name="submit" value="{L_REMOVE}" class="mainoption"></td>
+		<input type="submit" name="submit" value="{L_REMOVE}" class="mainoption btn btn-primary btn-sm"></td>
 	</tr>
 	</form>
 </table>

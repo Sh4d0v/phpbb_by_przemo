@@ -126,7 +126,9 @@ if ( empty($HTTP_POST_VARS['authuser']) && $mode == 'edit' || $mode == 'save' &&
 			message_die(GENERAL_MESSAGE, $lang['No_user_id_specified'] );
 		}
 
-		$username = ( !empty($HTTP_POST_VARS['username']) ) ? phpbb_clean_username($HTTP_POST_VARS['username']) : '';
+		$username_input = (isset($HTTP_POST_VARS['username']) && is_string($HTTP_POST_VARS['username'])) ? trim($HTTP_POST_VARS['username']) : '';
+		$username_too_long = (strlen($username_input) > 25);
+		$username = ( !empty($HTTP_POST_VARS['username']) && is_string($HTTP_POST_VARS['username']) ) ? phpbb_clean_username($HTTP_POST_VARS['username']) : '';
 		$email = ( !empty($HTTP_POST_VARS['email']) ) ? trim(strip_tags(xhtmlspecialchars( $HTTP_POST_VARS['email'] ) )) : '';
 
 		$password = ( !empty($HTTP_POST_VARS['password']) ) ? trim(strip_tags(xhtmlspecialchars( $HTTP_POST_VARS['password'] ) )) : '';
@@ -235,6 +237,11 @@ if ( empty($HTTP_POST_VARS['authuser']) && $mode == 'edit' || $mode == 'save' &&
 		include($phpbb_root_path . 'includes/usercp_signature.'.$phpEx);
 
 		$error = FALSE;
+		if ($username_too_long)
+		{
+			$error = TRUE;
+			$error_msg = $lang['Username_too_long'];
+		}
 
 		if (stripslashes($username) != $this_userdata['username'])
 		{
@@ -1057,7 +1064,6 @@ if ( empty($HTTP_POST_VARS['authuser']) && $mode == 'edit' || $mode == 'save' &&
 		$can_custom_ranks = $this_userdata['can_custom_ranks'];
 		$disallow_forums = $this_userdata['disallow_forums'];
 		$user_allowpm = $this_userdata['user_allow_pm'];
-		$COPPA = false;
 		$html_status = ($this_userdata['user_allowhtml'] ) ? $lang['HTML_is_ON'] : $lang['HTML_is_OFF'];
 		$bbcode_status = ($this_userdata['user_allowbbcode'] ) ? $lang['BBCode_is_ON'] : $lang['BBCode_is_OFF'];
 		$smilies_status = ($this_userdata['user_allowsmile'] ) ? $lang['Smilies_are_ON'] : $lang['Smilies_are_OFF'];
@@ -1165,9 +1171,7 @@ if ( empty($HTTP_POST_VARS['authuser']) && $mode == 'edit' || $mode == 'save' &&
 				}
 			}
 
-			$coppa = ( ( !$HTTP_POST_VARS['coppa'] && !$HTTP_GET_VARS['coppa'] ) || $mode == 'register') ? 0 : TRUE;
-
-			$s_hidden_fields = '<input type="hidden" name="mode" value="edit" /><input type="hidden" name="agreed" value="true" /><input type="hidden" name="coppa" value="' . $coppa . '" /><input type="hidden" name="avatarcatname" value="' . $category . '" />';
+			$s_hidden_fields = '<input type="hidden" name="mode" value="edit" /><input type="hidden" name="agreed" value="true" /><input type="hidden" name="avatarcatname" value="' . $category . '" />';
 			$s_hidden_fields .= '<input type="hidden" name="custom_color" value="' . str_replace("\"", "&quot;", $custom_color) . '" />';
 			$s_hidden_fields .= '<input type="hidden" name="id" value="' . $user_id . '" />';
 			$s_hidden_fields .= '<input type="hidden" name="username" value="' . str_replace("\"", "&quot;", $username) . '" />';
@@ -1236,7 +1240,7 @@ if ( empty($HTTP_POST_VARS['authuser']) && $mode == 'edit' || $mode == 'save' &&
 	}
 	else
 	{
-		$s_hidden_fields = '<input type="hidden" name="mode" value="save" /><input type="hidden" name="agreed" value="true" /><input type="hidden" name="coppa" value="' . $coppa . '" />';
+		$s_hidden_fields = '<input type="hidden" name="mode" value="save" /><input type="hidden" name="agreed" value="true" />';
 		$s_hidden_fields .= '<input type="hidden" name="id" value="' . $this_userdata['user_id'] . '" />';
 
 		if ( !empty($user_avatar_local) )

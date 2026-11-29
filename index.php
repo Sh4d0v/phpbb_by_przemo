@@ -63,7 +63,7 @@ if ( $board_config['check_address'] && $hostname != $board_config['server_name']
 		if ( @preg_match('/Microsoft|WebSTAR|Xitami/', getenv('SERVER_SOFTWARE')) )
 		{
 			header('Refresh: 0; URL=' . $server_protocol . $server_name . $server_port . $script_name. '/index.'.$phpEx . '?redir=1');
-			echo '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"><html><head><meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"><meta http-equiv="refresh" content="0; url=' . $server_protocol . $server_name . $server_port . $script_name. '/index.'.$phpEx . '?redir=1"><title>Redirect</title></head><body><div align="center">If your browser does not support meta redirection please click <a href="' . $server_protocol . $server_name . $server_port . $script_name. '/index.'.$phpEx . '?redir=1">HERE</a> to be redirected</div></body></html>';
+			echo '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"><html><head><meta http-equiv="Content-Type" content="text/html; charset=iso-8859-2"><meta http-equiv="refresh" content="0; url=' . $server_protocol . $server_name . $server_port . $script_name. '/index.'.$phpEx . '?redir=1"><title>Redirect</title></head><body><div align="center">If your browser does not support meta redirection please click <a href="' . $server_protocol . $server_name . $server_port . $script_name. '/index.'.$phpEx . '?redir=1">HERE</a> to be redirected</div></body></html>';
 			exit;
 		}
 
@@ -307,8 +307,10 @@ if ( !$userdata['session_logged_in'] && $board_config['cregist'] )
 		'L_REGIST_TITLE' => $lang['rname'],
 		'L_CONFIRM_PASSWORD' => $lang['Confirm_password'],
 		'L_EMAIL' => $lang['Email'],
+		'L_REGISTRATION_EMAIL_LOCAL_PART' => $lang['Registration_email_local_part'],
+		'L_REGISTRATION_EMAIL_DOMAIN_PART' => $lang['Registration_email_domain_part'],
 
-		'S_HIDDEN_FIELDS' => '<input type="hidden" name="viewemail" value="1" checked="checked" /><input type="hidden" name="hideonline" value="0" checked="checked" /><input type="hidden" name="notifyreply" value="0" checked="checked" /><input type="hidden" name="notifypm" value="1" checked="checked" /><input type="hidden" name="popup_pm" value="1" checked="checked" /><input type="hidden" name="attachsig" value="1" checked="checked" /><input type="hidden" name="allowbbcode" value="1" checked="checked" /><input type="hidden" name="allowhtml" value="1" checked="checked" /><input type="hidden" name="allowsmilies" value="1" checked="checked" /><input type="hidden" name="dateformat" value="' . $board_config['default_dateformat'] . '" /><input type="hidden" name="mode" value="register" /><input type="hidden" name="agreed" value="true" /><input type="hidden" name="sid" value="' . $userdata['session_id'] . '"><input type="hidden" name="coppa" value="0" /><input type="hidden" name="przemo_hash" value="'.przemo_create_hash().'" />',
+		'S_HIDDEN_FIELDS' => '<input type="hidden" name="viewemail" value="1" checked="checked" /><input type="hidden" name="hideonline" value="0" checked="checked" /><input type="hidden" name="notifyreply" value="0" checked="checked" /><input type="hidden" name="notifypm" value="1" checked="checked" /><input type="hidden" name="popup_pm" value="1" checked="checked" /><input type="hidden" name="attachsig" value="1" checked="checked" /><input type="hidden" name="allowbbcode" value="1" checked="checked" /><input type="hidden" name="allowhtml" value="1" checked="checked" /><input type="hidden" name="allowsmilies" value="1" checked="checked" /><input type="hidden" name="dateformat" value="' . $board_config['default_dateformat'] . '" /><input type="hidden" name="mode" value="register" /><input type="hidden" name="agreed" value="true" /><input type="hidden" name="sid" value="' . $userdata['session_id'] . '"><input type="hidden" name="przemo_hash" value="'.przemo_create_hash().'" />',
 		'CUSTOM_FIELDS' => $custom_field_box,
 		'S_PROFILE_ACTION' => append_sid("profile.$phpEx"))
 	);
@@ -330,19 +332,9 @@ if ( !$userdata['session_logged_in'] && $board_config['cregist'] )
 		);
 	}
 
-	if ( $board_config['validate'] && @extension_loaded('zlib') )
+	if ( $board_config['validate'] )
 	{
-		$key = '';
-		$max_length_reg_key = 4;
-		$chars = array('1','2','3','4','5','6','7','8','9');
-
-		$count = count($chars) - 1;
-		srand((double)microtime()*1000000);
-
-		for($i = 0; $i < $max_length_reg_key; $i++)
-		{
-			$key .= $chars[rand(0, $count)];
-		}
+		$key = mt_rand(10, 99) . mt_rand(10, 99);
 
 		$sql = "DELETE FROM " . ANTI_ROBOT_TABLE . "
 			WHERE timestamp < '" . (CR_TIME - 3600) . "'
@@ -370,7 +362,9 @@ if ( !$userdata['session_logged_in'] && $board_config['cregist'] )
 		
 		$template->assign_vars(array(
 			'VALIDATION_IMAGE' => append_sid("includes/confirm_register.$phpEx"),
-			'L_CODE' => $lang['Code'])
+			'L_CODE' => $lang['Registration_calculation_label'],
+			'L_REGISTRATION_CALCULATION_LABEL' => $lang['Registration_calculation_label'],
+			'L_REGISTRATION_CALCULATION_ALT' => $lang['Registration_calculation_alt'])
 		);
 	}
 }

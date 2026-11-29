@@ -11,7 +11,7 @@ var is_win = ((clientPC.indexOf("win")!=-1) || (clientPC.indexOf("16bit") != -1)
 var is_mac = (clientPC.indexOf("mac")!=-1);
 
 bbcode = new Array();
-bbtags = new Array('[b]','[/b]','[i]','[/i]','[u]','[/u]','[quote]','[/quote]','[code]','[/code]','[list]','[/list]','[list=]','[/list]','[img]','[/img]','[url]','[/url]','[stream]','[/stream]','[fade]','[/fade]','[scroll]','[/scroll]','[swf width= height=]','[/swf]','[center]','[/center]','[hide]','[/hide]');
+bbtags = new Array('[b]','[/b]','[i]','[/i]','[u]','[/u]','[quote]','[/quote]','[code]','[/code]','[list]','[/list]','[list=]','[/list]','[img]','[/img]','[url]','[/url]','[stream]','[/stream]','[fade]','[/fade]','[scroll]','[/scroll]','[swf width= height=]','[/swf]','[center]','[/center]','[hide]','[/hide]','','','','','','','','','','','[left]','[/left]','[right]','[/right]','[justify]','[/justify]','[s]','[/s]','[spoiler]','[/spoiler]','[youtube]','[/youtube]');
 imageTag = false;
 
 function helpline(help)
@@ -72,9 +72,18 @@ function bbfontstyle(bbopen, bbclose)
 	document.post.message.scrollTop = prevTop;
 }
 
-function bbstyle(bbnumber)
+function bbstyle(bbnumber, formObj)
 {
-	var txtarea = document.post.message;
+	var postForm = formObj || document.forms['post'];
+	if (!postForm)
+	{
+		return;
+	}
+	var txtarea = postForm.elements['message'];
+	if (!txtarea)
+	{
+		return;
+	}
 
 	txtarea.focus();
 	donotinsert = false;
@@ -87,8 +96,12 @@ function bbstyle(bbnumber)
 		{
 			butnumber = arraypop(bbcode) - 1;
 			txtarea.value += bbtags[butnumber + 1];
-			buttext = eval('document.post.addbbcode' + butnumber + '.value');
-			eval('document.post.addbbcode' + butnumber + '.value ="' + buttext.substr(0,(buttext.length - 1)) + '"');
+			var bbcodeButton = postForm.elements['addbbcode' + butnumber];
+			if (bbcodeButton && typeof bbcodeButton.value === 'string')
+			{
+				buttext = bbcodeButton.value;
+				bbcodeButton.value = buttext.substr(0, buttext.length - 1);
+			}
 		}
 		imageTag = false;
 		txtarea.focus();
@@ -297,10 +310,16 @@ function em(text)
 	return emoticon(text);
 }
 
-function checkForm()
+function checkForm(formObj)
 {
+	var postForm = formObj || document.forms['post'];
+	if (!postForm || !postForm.elements['message'])
+	{
+		return true;
+	}
+	var messageField = postForm.elements['message'];
 	formErrors = false;
-	if (document.post.message.value.length < 2)
+	if (messageField.value.length < 2)
 	{
 		formErrors = l_empty_message;
 	}
@@ -312,7 +331,7 @@ function checkForm()
 	}
 	else
 	{
-		bbstyle(-1);
+		bbstyle(-1, postForm);
 		//formObj.preview.disabled = true;
 		//formObj.submit.disabled = true;
 		return true;

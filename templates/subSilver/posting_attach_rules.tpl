@@ -1,5 +1,5 @@
 
-<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline">
+<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 	<tr>
 		<th class="thHead" align="center">{L_RULES_TITLE}</th>
 	</tr>
@@ -11,7 +11,7 @@
 <!-- BEGIN group_row -->
 	<tr>
 		<td class="row1" width="100%" align="center">
-		<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline">
+		<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 		<tr>
 			<th class="thHead" align="center">{group_row.GROUP_RULE_HEADER}</th>
 		</tr>

@@ -1,10 +1,21 @@
    {ROTATE_BANNER_4}
    
-   <center>{BANNER_BOTTOM}</center>
-   <br clear="all" />
+   </main>
+<!-- BEGIN cookie_notice -->
+<section id="forum-cookie-notice" class="forum-cookie-notice" role="region" aria-label="{L_COOKIE_NOTICE_TITLE}" aria-hidden="false">
+	<div class="forum-cookie-notice-copy">{cookie_notice.TEXT}</div>
+	<button type="button" id="forum-cookie-notice-dismiss" class="btn btn-primary btn-sm" aria-controls="forum-cookie-notice">{L_COOKIE_NOTICE_CLOSE}</button>
+</section>
+<!-- BEGIN reopen -->
+<button type="button" id="forum-cookie-notice-reopen" class="forum-cookie-notice-reopen" aria-label="{L_COOKIE_NOTICE_REOPEN}" title="{L_COOKIE_NOTICE_TITLE}" aria-controls="forum-cookie-notice" aria-expanded="false" hidden><img src="templates/subSilver/images/cookie.svg" alt="" width="32" height="32"></button>
+<!-- END reopen -->
+<!-- END cookie_notice -->
+   <div class="text-center">{BANNER_BOTTOM}</div>
+   <div class="clearfix"></div>
+   <footer class="forum-footer d-flex flex-wrap align-items-center justify-content-between gap-2">
    <span class="copyright">
-      <a href="http://www.phpbb.com" target="_blank"><b>phpBB</b></a> by 
-      <a href="http://www.przemo.org/phpBB2/" target="_blank"><b>przemo</b></a> &nbsp;
+      <a href="http://www.phpbb.com" target="_blank" rel="noopener noreferrer"><b>phpBB</b></a> by
+      <a href="http://www.przemo.org/phpBB2/" target="_blank" rel="noopener noreferrer"><b>przemo</b></a> &nbsp;
 <!-- BEGIN disable_viewonline -->
 <!-- BEGIN staff -->
       <a href="{U_STAFF}">{L_STAFF}</a> &nbsp;
@@ -14,10 +25,12 @@
 <!-- END warnings -->      
 <!-- END disable_viewonline -->
       {CLICK_HERE_TO_VIEW}
+      &nbsp; <a href="{U_CONTACT}">{L_CONTACT}</a>
    </span>
-   <div style="float:right">
       <span class="copyright">{GENERATE_TIME}</span>
-   </div></td></tr></table>{LOADING_FOOTER}
+   </footer>
+   </div>
+</div>{LOADING_FOOTER}
 <!-- BEGIN forum_thin -->
 </td>
 </tr>
@@ -53,11 +66,12 @@
 		</tr>
 		<tr>
 			<td align="center">
-				<form action="{BASE_URL}" method="post"><select name="start" onchange="this.form.submit();">{pagina_pages.OPTIONS}</select></form>
+				<form action="{BASE_URL}" method="post"><select name="start" onchange="this.form.submit();" class="form-select">{pagina_pages.OPTIONS}</select></form>
 			</td>
 		</tr>
 	</table>
 </div>
 <!-- END pagina_pages -->
+<script defer src="templates/subSilver/external-link-warning.js?v=20261129a"></script>
 </body>
 </html>

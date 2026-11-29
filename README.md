@@ -7,6 +7,12 @@ Polska modyfikacja forum **phpBB 2**, znana jako *phpBB by Przemo*. Projekt rozs
 
 Projekt 1.13.1 wspiera **Plague Studio** ([plagues.pl](https://plagues.pl)).
 
+## Pobieranie 1.13.1
+
+- [Pobierz najnowsze wydanie](https://github.com/Sh4d0v/phpbb_by_przemo/releases/latest) — archiwum źródeł i lista zmian.
+- [Pobierz gałąź 1.13.1 jako ZIP](https://github.com/Sh4d0v/phpbb_by_przemo/archive/refs/heads/1.13.1.zip).
+- [Przeglądaj pliki gałęzi 1.13.1](https://github.com/Sh4d0v/phpbb_by_przemo/tree/1.13.1).
+
 > Demo projektu działa na PHP 8.5; właściciel potwierdza, że wszystkie funkcje działają bez błędów. Przed wdrożeniem przeczytaj [audyt bezpieczeństwa](SECURITY_AND_COMPATIBILITY_AUDIT.md) i sprawdź zgodność konkretnej konfiguracji bazy danych.
 
 ## Co zawiera
@@ -20,8 +26,7 @@ Projekt 1.13.1 wspiera **Plague Studio** ([plagues.pl](https://plagues.pl)).
 ## Wymagania 1.13.1
 
 - **PHP 8.5.x** oraz włączone rozszerzenie **`mysqli`** — instalator 1.13.1 sprawdza i używa MySQLi.
-- **Serwer MySQL lub kompatybilny MariaDB** dostępny przez MySQLi. Zalecana jest aktualnie wspierana linia LTS; obecnie jest to MySQL 9.7 LTS ([oficjalne wydania](https://dev.mysql.com/doc/relnotes/mysql/9.7/en/)). Dokładne minimum serwera bazy nie jest egzekwowane przez instalator, a wersja bazy używana przez demo nie jest tu deklarowana.
-- Aktualne wydanie PHP 8.5 to **8.5.12** ([oficjalne wydania PHP](https://www.php.net/downloads.php), stan na 27 października 2026).
+- **Serwer MySQL lub kompatybilny MariaDB** dostępny przez MySQLi. Konto bazy musi mieć uprawnienia do tworzenia i modyfikowania tabel. Instalator nie deklaruje minimalnego numeru wersji serwera bazy.
 
 ## Demo
 
@@ -41,6 +46,18 @@ Ustawienia SSL w Panelu Administracyjnym w ciemnym motywie.
 
 ![Ustawienia SSL w Panelu Administracyjnym phpBB by Przemo](docs/images/admin-demo-dark.png)
 
+### Widoki mobilne
+
+Poniższe zrzuty pokazują forum 1.13.1 na telefonie: listę użytkowników, wyszukiwarkę, stronę główną w jasnym motywie oraz formularz logowania w ciemnym motywie.
+
+| Lista użytkowników | Wyszukiwarka |
+| --- | --- |
+| <img src="docs/images/mobile-members-light.png" alt="Lista użytkowników na telefonie w jasnym motywie" width="260"> | <img src="docs/images/mobile-search-light.png" alt="Wyszukiwarka na telefonie w jasnym motywie" width="260"> |
+
+| Strona główna forum | Formularz logowania |
+| --- | --- |
+| <img src="docs/images/mobile-forum-light.png" alt="Strona główna forum na telefonie w jasnym motywie" width="260"> | <img src="docs/images/mobile-login-dark.png" alt="Formularz logowania na telefonie w ciemnym motywie" width="260"> |
+
 ## Instalacja
 
 1. Przygotuj serwer WWW z PHP 8.5.x i rozszerzeniem `mysqli`, a także dostępną bazą MySQL lub kompatybilną MariaDB.
@@ -52,9 +69,17 @@ Ustawienia SSL w Panelu Administracyjnym w ciemnym motywie.
 
 Szczegółową procedurę opisuje [Wiki: Instalacja](https://github.com/Sh4d0v/phpbb_by_przemo/wiki/Instalacja).
 
-## Najnowsze poprawki 1.13.1
+## Najważniejsze zmiany 1.13.1
 
-W wydaniu 1.13.1 wprowadzono wiele poprawek i naprawiono wiele błędów, m.in. w Panelu Administracyjnym, instalatorze, obsłudze PHP 8.5, imporcie stylów, ochronie formularzy i aktualizacji bazy. Pełna [historia wszystkich commitów](https://github.com/Sh4d0v/phpbb_by_przemo/commits/main/) zawiera szczegółową listę zmian. Zobacz także [Patch 1.13.0 w Wiki](https://github.com/Sh4d0v/phpbb_by_przemo/wiki/Patch-1.13.0) oraz [raport audytu](SECURITY_AND_COMPATIBILITY_AUDIT.md), który opisuje również pozostałe ryzyka.
+- Dodano responsywny styl subSilver oparty na Bootstrapie, jasny i ciemny motyw oraz poprawki mobilnych widoków forum, profili, formularzy, wiadomości prywatnych i list zgłoszeń. Wybór motywu jest zapamiętywany między stronami.
+- Przebudowano logowanie, rejestrację i kontakt z administracją; dodano zadanie rachunkowe CAPTCHA do rejestracji i formularza kontaktowego.
+- Dodano nowe BBCode, wzmianki użytkowników `@`, ostrzeżenia o przejściu na zewnętrzny URL, formularz kontaktowy wysyłający prywatną wiadomość do administracji oraz mapę XML dla wyszukiwarek.
+- Rozszerzono masową korespondencję o filtr ostatniego logowania i rezygnację z subskrypcji. Wypisani użytkownicy są pomijani, a lista rezygnacji jest dostępna w Panelu Administracyjnym.
+- Ulepszono wyszukiwarkę, statystyki, profile, listy użytkowników i grup, widok tematów oraz obsługę emoji; ograniczono długość nazw użytkowników do 25 znaków.
+- Dodano ustawienia cookies, SSL i favicony w Panelu Administracyjnym, pulpit z kafelkami, przyciski z opisami, oraz nowe ikony SVG. CheckFiles sprawdza 1007 plików aplikacji i pomija dokumentację, grafiki demonstracyjne oraz cache.
+- Poprawiono kompatybilność z PHP 8.5, działanie panelu administracyjnego, instalatora i aktualizatora oraz obsługę polskich i angielskich tłumaczeń.
+
+Pełną listę zawiera [Patch 1.13.1 w Wiki](https://github.com/Sh4d0v/phpbb_by_przemo/wiki/Patch-1.13.1). Zobacz także [raport audytu](SECURITY_AND_COMPATIBILITY_AUDIT.md), który opisuje pozostałe ryzyka.
 
 ## Aktualizacja i migracja
 

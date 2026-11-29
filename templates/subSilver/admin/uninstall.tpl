@@ -1,4 +1,4 @@
-<table border="0" cellpadding="3" cellspacing="1" class="forumline" align="center">
+<table border="0" cellpadding="3" cellspacing="1" class="forumline table table-sm align-middle" align="center">
 	<tr>
 		<th class="thHead" align="center">{TITLE}</th>
 	</tr>

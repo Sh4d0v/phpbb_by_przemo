@@ -93,6 +93,8 @@ function prepare_bbcode_template($bbcode_tpl)
 	$bbcode_tpl['quote_username_open'] = str_replace('{USERNAME}', '\\1', $bbcode_tpl['quote_username_open']);
 
 	$bbcode_tpl['code_open'] = str_replace('{L_CODE}', $lang['Code'], $bbcode_tpl['code_open']);
+	$bbcode_tpl['spoiler_open'] = str_replace('{L_BBCODE_SPOILER_TITLE}', $lang['bbcode_spoiler_title'], $bbcode_tpl['spoiler_open']);
+	$bbcode_tpl['hide'] = str_replace('{L_HIDDEN_MESSAGE_REQUIRES_REPLY}', $lang['Hidden_message_requires_reply'], $bbcode_tpl['hide']);
 
 	$bbcode_tpl['img'] = str_replace('{URL}', '\\1', $bbcode_tpl['img']);
 
@@ -244,6 +246,35 @@ function bbencode_second_pass($text, $uid, $username = '')
 	$text = ($board_config['button_i']) ? str_replace("[i:$uid]", $bbcode_tpl['i_open'], $text) : str_replace("[i:$uid]", '', $text);
 	$text = ($board_config['button_i']) ? str_replace("[/i:$uid]", $bbcode_tpl['i_close'], $text) : str_replace("[/i:$uid]", '', $text);
 
+	// New paired formatting tags.
+	$new_bbcode_tags = array(
+		'left' => 'left',
+		'right' => 'right',
+		'justify' => 'justify',
+		's' => 'strike',
+		'spoiler' => 'spoiler'
+	);
+	foreach ($new_bbcode_tags as $tag => $template_tag)
+	{
+		$open = '[' . $tag . ':' . $uid . ']';
+		$close = '[/' . $tag . ':' . $uid . ']';
+		$text = $board_config['allow_bbcode'] ? str_replace($open, $bbcode_tpl[$template_tag . '_open'], $text) : str_replace($open, '', $text);
+		$text = $board_config['allow_bbcode'] ? str_replace($close, $bbcode_tpl[$template_tag . '_close'], $text) : str_replace($close, '', $text);
+	}
+
+	// Only a validated video ID reaches the fixed privacy-enhanced YouTube iframe.
+	if ($board_config['allow_bbcode'])
+	{
+		$text = preg_replace_callback('/\[youtube:' . preg_quote($uid, '/') . '\]([A-Za-z0-9_-]{11})\[\/youtube:' . preg_quote($uid, '/') . '\]/', function ($matches) use ($bbcode_tpl)
+		{
+			return str_replace('{VIDEO_ID}', $matches[1], $bbcode_tpl['youtube']);
+		}, $text);
+	}
+	else
+	{
+		$text = preg_replace('/\[youtube:' . preg_quote($uid, '/') . '\](.*?)\[\/youtube:' . preg_quote($uid, '/') . '\]/', '$1', $text);
+	}
+
 	// Fade
 	$text = ($board_config['button_f']) ? str_replace("[fade:$uid]", $bbcode_tpl['fade_open'], $text) : str_replace("[fade:$uid]", '', $text);
 	$text = ($board_config['button_f']) ? str_replace("[/fade:$uid]", $bbcode_tpl['fade_close'], $text) : str_replace("[/fade:$uid]", '', $text);
@@ -332,6 +363,62 @@ function make_bbcode_uid()
 	return $uid;
 }
 
+/**
+ * Return a YouTube video ID only for supported YouTube URL forms.
+ * The rendered iframe URL is built from this validated ID, never from user input.
+ */
+function bbcode_youtube_video_id($url)
+{
+	$url = trim(str_replace('&amp;', '&', $url));
+	if ($url === '' || strlen($url) > 2048)
+	{
+		return false;
+	}
+
+	if (!preg_match('#^https?://#i', $url))
+	{
+		$url = 'https://' . ltrim($url, '/');
+	}
+
+	$parts = @parse_url($url);
+	if (!is_array($parts) || empty($parts['scheme']) || empty($parts['host']) ||
+		!in_array(strtolower($parts['scheme']), array('http', 'https'), true) ||
+		isset($parts['user']) || isset($parts['pass']) || isset($parts['port']))
+	{
+		return false;
+	}
+
+	$host = strtolower($parts['host']);
+	$youtube_hosts = array('youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com', 'youtu.be', 'youtube-nocookie.com', 'www.youtube-nocookie.com');
+	if (!in_array($host, $youtube_hosts, true))
+	{
+		return false;
+	}
+
+	$path = isset($parts['path']) ? $parts['path'] : '';
+	$video_id = false;
+	if ($host === 'youtu.be')
+	{
+		$path_parts = explode('/', trim($path, '/'));
+		$video_id = (count($path_parts) === 1) ? $path_parts[0] : false;
+	}
+	elseif ($path === '/watch')
+	{
+		$query = array();
+		if (!empty($parts['query']))
+		{
+			parse_str($parts['query'], $query);
+		}
+		$video_id = isset($query['v']) && is_string($query['v']) ? $query['v'] : false;
+	}
+	elseif (preg_match('#^/(?:embed|shorts|live|v)/([A-Za-z0-9_-]{11})/?$#', $path, $matches))
+	{
+		$video_id = $matches[1];
+	}
+
+	return (is_string($video_id) && preg_match('/^[A-Za-z0-9_-]{11}$/', $video_id)) ? $video_id : false;
+}
+
 function bbencode_first_pass($text, $uid)
 {
 	// pad it with a space so we can distinguish between FALSE and matching the 1st char (index 0).
@@ -358,6 +445,19 @@ function bbencode_first_pass($text, $uid)
 
 	// ordered.
 	$text = bbencode_first_pass_pda($text, $uid, $open_tag, "[/list]", "[/list:o]",  false, 'replace_listitems');
+
+	// Simple paired formatting tags. PDA preserves nesting and protects unmatched tags.
+	foreach (array('left', 'right', 'justify', 's', 'spoiler') as $tag)
+	{
+		$text = bbencode_first_pass_pda($text, $uid, '[' . $tag . ']', '[/' . $tag . ']', '', false, '');
+	}
+
+	// YouTube URLs are reduced to a validated video ID before they are stored.
+	$text = preg_replace_callback('#\[youtube\](.*?)\[/youtube\]#is', function ($matches) use ($uid)
+	{
+		$video_id = bbcode_youtube_video_id($matches[1]);
+		return ($video_id !== false) ? '[youtube:' . $uid . ']' . $video_id . '[/youtube:' . $uid . ']' : $matches[1];
+	}, $text);
 
 	// [color] and [/color] for setting text color
 	$text = preg_replace("#\[color=(\#[0-9A-F]{6}|[a-z\-]+)\](.*?)\[/color\]#si", "[color=\\1:$uid]\\2[/color:$uid]", $text);

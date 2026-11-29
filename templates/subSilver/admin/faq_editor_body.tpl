@@ -3,7 +3,7 @@
 
 <p>{L_EXPLAIN}</p>
 
-<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline" align="center">
+<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle" align="center">
 	<tr>
 		<th class="thHead" colspan="5">{L_TITLE}</th>
 	</tr>
@@ -33,10 +33,10 @@
 		<td class="row2" valign="top" colspan="5">
 			<form method="post" action="{S_ACTION}" style="margin:0px;">
 				<span class="gen">
-					<input name="quest_title" type="text" value="" size="40">
+					<input name="quest_title" type="text" value="" size="40" class="form-control">
 					<input name="mode" type="hidden" value="quest_new">
 					<input name="block" type="hidden" value="{blockrow.BLOCK_NUMBER}">
-					<input class="liteoption" type="submit" value="{L_ADD_QUESTION}" name="submit">
+					<input class="liteoption btn btn-primary btn-sm" type="submit" value="{L_ADD_QUESTION}" name="submit">
 				</span>
 			</form>
 		</td>
@@ -54,9 +54,9 @@
 		<td class="catLeft" colspan="5">
 			<form method="post" action="{S_ACTION}" style="margin:0px;">
 				<span class="gen">
-					<input name="block_title" type="text" value="" size="60">
+					<input name="block_title" type="text" value="" size="60" class="form-control">
 					<input name="mode" type="hidden" value="block_new">
-					<input class="liteoption" type="submit" value="{L_ADD_BLOCK}" name="submit">
+					<input class="liteoption btn btn-primary btn-sm" type="submit" value="{L_ADD_BLOCK}" name="submit">
 				</span>
 			</form>
 		</td>

@@ -1,5 +1,5 @@
  
-<table class="forumline" width="100%" cellspacing="1" cellpadding="4" border="0">
+<table class="forumline table table-sm align-middle" width="100%" cellspacing="1" cellpadding="4" border="0">
 	<tr> 
 		<th height="25" class="thHead">{L_PREVIEW}</th>
 	</tr>

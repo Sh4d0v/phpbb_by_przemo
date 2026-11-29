@@ -18,7 +18,7 @@ function icon(text) {
 
 <table width="100%" border="0" cellspacing="0" cellpadding="10">
 	<tr>
-		<td><table width="100%" border="0" cellspacing="1" cellpadding="4" class="forumline">
+		<td><table width="100%" border="0" cellspacing="1" cellpadding="4" class="forumline table table-sm align-middle">
 			<tr>
 				<th class="thHead"  width="100%" height="25">{L_ICONS}</th>
 			</tr>

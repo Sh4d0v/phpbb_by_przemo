@@ -6,7 +6,7 @@
   </tr>
 </table>
 
-  <table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline">
+  <table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle">
 	<tr> 
 	  <td class="catHead" colspan="5" align="center" height="28"><span class="cattitle">{L_MOD_CP}</span></td>
 	</tr>
@@ -27,16 +27,16 @@
 	  <td class="row2" align="center" valign="middle"><span class="postdetails">{topicrow.REPLIES}</span></td>
 	  <td class="row1" align="center" valign="middle"><span class="postdetails">{topicrow.LAST_POST_TIME}</span></td>
 	  <td class="row2" align="center" valign="middle"> 
-		<input type="radio" name="topic_id_to" value="{topicrow.TOPIC_ID}">
+		<input type="radio" name="topic_id_to" value="{topicrow.TOPIC_ID}" class="form-check-input">
 	  </td>
 	</tr>
 	<!-- END topicrow -->
 	<tr align="right"> 
 		<td class="catBottom" colspan="5" height="29">{S_HIDDEN_FIELDS}
 	<!-- BEGIN switch_shadow_topic --> 
-		<span class="genmed"><input type="checkbox" name="merge_leave_shadow" checked="checked">{L_LEAVESHADOW}</span>&nbsp;&nbsp;
+		<span class="genmed"><input type="checkbox" name="merge_leave_shadow" checked="checked" class="form-check-input">{L_LEAVESHADOW}</span>&nbsp;&nbsp;
 	<!-- END switch_shadow_topic -->
-		<input class="mainoption" type="submit" name="confirm" class="liteoption" value="{L_MERGE}"></td>
+		<input type="submit" name="confirm" value="{L_MERGE}" class="liteoption mainoption btn btn-primary btn-sm"></td>
 	</tr>
 </table>
   <table width="100%" cellspacing="2" border="0" align="center" cellpadding="2">

@@ -26,8 +26,8 @@ function open_popup()
   </tr>
 </table>
 <p class="postbody">{TEXT}</p>
-<table width="100%" cellpadding="2" cellspacing="1" border="0" class="forumline">
-  <tr> 
+<table width="100%" cellpadding="2" cellspacing="1" border="0" class="forumline report-list-table table table-sm align-middle">
+  <tr class="report-list-header">
 	<th class="thCornerL" nowrap="nowrap">&nbsp;{L_POST}&nbsp;</th>
 	<th class="thTop" nowrap="nowrap">&nbsp;{L_AUTHOR}&nbsp;</th>
 	<th class="thTop" nowrap="nowrap">&nbsp;{L_TOPIC}&nbsp;</th>
@@ -35,21 +35,21 @@ function open_popup()
 	<th class="thCornerR" nowrap="nowrap">&nbsp;{L_REPORTER}&nbsp;</th>
   </tr>
 <!-- BEGIN postrow -->
-  <tr> 
-	<td class="row1" align="left" valign="middle">
+  <tr class="report-list-row">
+	<td class="row1" data-label="{L_POST}" align="left" valign="middle">
 	<a href="{postrow.U_POST}" class="gen"><img src="{S_POST_IMG}" border="0"></a> <a href="{postrow.U_POST}" class="gen">{postrow.POST}</a></td>
-	<td class="row2" align="center" valign="middle">
+	<td class="row2" data-label="{L_AUTHOR}" align="center" valign="middle">
 	<!-- BEGIN u_author -->
 	<a href="{postrow.U_AUTHOR}" class="gen">{postrow.AUTHOR}</a></td>
 	<!-- END u_author -->
 	<!-- BEGIN no_u_author -->
 	<span class="gen">{postrow.AUTHOR}</span></td>
 	<!-- END no_u_author -->
-	<td class="row3" align="center" valign="middle">
+	<td class="row3" data-label="{L_TOPIC}" align="center" valign="middle">
 	<a href="{postrow.U_TOPIC}" class="gen">{postrow.TOPIC}</a></td>
-	<td class="row2" align="center" valign="middle">
+	<td class="row2" data-label="{L_FORUM}" align="center" valign="middle">
 	<a href="{postrow.U_FORUM}" class="gen">{postrow.FORUM}</a></td>
-	<td class="row3" align="center" valign="middle">
+	<td class="row3" data-label="{L_REPORTER}" align="center" valign="middle">
 	<!-- BEGIN u_reporter -->
 	<a href="{postrow.U_REPORTER}" class="gen">{postrow.REPORTER}</a></td>
 	<!-- END u_reporter -->

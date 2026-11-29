@@ -544,6 +544,10 @@ else if ( $mode == 'read' )
 	
     $colored_username_to   = color_username($privmsg['user_level2'], $privmsg['user_jr2'], $privmsg['user_id_2'], $privmsg['username_2']);
     $colored_username_from = color_username($privmsg['user_level1'], $privmsg['user_jr1'], $privmsg['user_id_1'], $privmsg['username_1']);
+    if ($service)
+    {
+        $colored_username_from = array('<b>' . $lang['forum_service'] . '</b>', '');
+    }
 	
 	$username_from = ($service) ? '<b>' . $lang['forum_service'] . '</b>' : $privmsg['username_1'];
 	$user_id_from = $privmsg['user_id_1'];
@@ -676,7 +680,7 @@ else if ( $mode == 'read' )
         'MESSAGE_TO_URL'     => append_sid("profile.$phpEx?mode=viewprofile&".POST_USERS_URL."=".$privmsg['user_id_2']),
 		'MESSAGE_FROM'       => $colored_username_from[0],
         'MESSAGE_FROM_STYLE' => $colored_username_from[1],
-        'MESSAGE_FROM_URL'   => append_sid("profile.$phpEx?mode=viewprofile&".POST_USERS_URL."=".$privmsg['user_id_1']),
+        'MESSAGE_FROM_URL'   => ($service) ? '#' : append_sid("profile.$phpEx?mode=viewprofile&".POST_USERS_URL."=".$privmsg['user_id_1']),
 		'RANK_IMAGE' => $rank_image,
 		'POSTER_JOINED' => $poster_joined,
 		'POSTER_POSTS' => $poster_posts,
@@ -1852,6 +1856,7 @@ else if ( $submit || $refresh || $mode != '' )
 	$privmsg_subject = str_replace('"', '&quot;', $privmsg_subject);
 
 	$template->assign_vars(array(
+		'POSTING_CONTEXT_CLASS' => 'pm-compose-form',
 		'SUBJECT' => $privmsg_subject, 
 		'USERNAME' => $to_username,
 		'MESSAGE' => $privmsg_message,
@@ -1925,6 +1930,12 @@ else if ( $submit || $refresh || $mode != '' )
 			'L_BBCODE_G_HELP' => $lang['bbcode_g_help'],
 			'L_BBCODE_H_HELP' => $lang['bbcode_h_help'],
 			'L_BBCODE_CT_HELP' => $lang['bbcode_ct_help'],
+			'L_BBCODE_LEFT_HELP' => $lang['bbcode_left_help'],
+			'L_BBCODE_RIGHT_HELP' => $lang['bbcode_right_help'],
+			'L_BBCODE_JUSTIFY_HELP' => $lang['bbcode_justify_help'],
+			'L_BBCODE_STRIKE_HELP' => $lang['bbcode_strike_help'],
+			'L_BBCODE_SPOILER_HELP' => $lang['bbcode_spoiler_help'],
+			'L_BBCODE_YOUTUBE_HELP' => $lang['bbcode_youtube_help'],
 			'L_STYLES_TIP' => $lang['Styles_tip'],
 		
 			'CLOSE_ALL' => '<input type="button" class="button" name="addbbcode-1" value="' . $lang['Close_Tags'] . '" style="width: 84px" onClick="bbstyle(-1)" onMouseOver="helpline(\'a\')" />',
@@ -1939,6 +1950,12 @@ else if ( $submit || $refresh || $mode != '' )
 			'BUTTON_F' => ($board_config['button_f']) ? '<input type="button" class="button" accesskey="e" name="addbbcode20" value="Fade" style="width: 40px" onClick="bbstyle(20)" onMouseOver="helpline(\'e\')" /> ' : '',
 			'BUTTON_S' => ($board_config['button_s']) ? '<input type="button" class="button" accesskey="k" name="addbbcode22" value="Scroll" style="width: 40px" onClick="bbstyle(22)" onMouseOver="helpline(\'k\')" /> ' : '',
 			'BUTTON_HI' => ($board_config['button_hi']) ? '<input type="button" class="button" accesskey="h" name="addbbcode28" value="Hide" style="width: 40px" onClick="bbstyle(28)" onMouseOver="helpline(\'h\')" />' : '',
+			'BUTTON_LEFT' => '<input type="button" class="button" name="addbbcode40" value="' . $lang['bbcode_left_label'] . '" style="width: 48px" onClick="bbstyle(40)" onMouseOver="helpline(\'left\')" /> ',
+			'BUTTON_RIGHT' => '<input type="button" class="button" name="addbbcode42" value="' . $lang['bbcode_right_label'] . '" style="width: 52px" onClick="bbstyle(42)" onMouseOver="helpline(\'right\')" /> ',
+			'BUTTON_JUSTIFY' => '<input type="button" class="button" name="addbbcode44" value="' . $lang['bbcode_justify_label'] . '" style="width: 70px" onClick="bbstyle(44)" onMouseOver="helpline(\'justify\')" /> ',
+			'BUTTON_STRIKE' => '<input type="button" class="button" name="addbbcode46" value="' . $lang['bbcode_strike_label'] . '" style="text-decoration: line-through; width: 30px" onClick="bbstyle(46)" onMouseOver="helpline(\'strike\')" /> ',
+			'BUTTON_SPOILER' => '<input type="button" class="button" name="addbbcode48" value="' . $lang['bbcode_spoiler_label'] . '" style="width: 62px" onClick="bbstyle(48)" onMouseOver="helpline(\'spoiler\')" /> ',
+			'BUTTON_YOUTUBE' => '<input type="button" class="button" name="addbbcode50" value="' . $lang['bbcode_youtube_label'] . '" style="width: 64px" onClick="bbstyle(50)" onMouseOver="helpline(\'youtube\')" /> ',
 			'STREAM_ADDR' => $lang['stream_address'])
 		);
 

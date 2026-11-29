@@ -15,7 +15,7 @@
 </table>
 <br>
 
-<table class="forumline" width="100%" cellspacing="1" cellpadding="3" border="0" align="center">
+<table class="forumline table table-sm align-middle" width="100%" cellspacing="1" cellpadding="3" border="0" align="center">
 	<tr> 
 		<th class="thHead" colspan="2" height="25" nowrap="nowrap">{SEE_SEEKER}</th>
 	</tr>
@@ -26,7 +26,7 @@
 					<tr>
 						<td>
 							<span class="gen"><b>{SEE_SEARCH}</b></span><br>
-							<select name="lookfor" size="1">
+							<select name="lookfor" size="1" class="form-select">
 							<!-- BEGIN see_lookfor_option -->
 								<option value="{see_lookfor_option.VALUE}" {see_lookfor_option.SELECTED}>{see_lookfor_option.TEXT}</option>
 							<!-- END see_lookfor_option -->
@@ -36,7 +36,7 @@
 						</td>
 						<td>
 							<span class="gen"><b>{SEE_METHOD}</b></span><br>
-							<select name="method" size="1">
+							<select name="method" size="1" class="form-select">
 								<option value="LIKE" {SEE_LIKE_CHK}>{SEE_EQUAL}</option>
 								<option value=">" {SEE_GT_CHK}>{SEE_GT}</option>
 								<option value="<" {SEE_ST_CHK}>{SEE_ST}</option>
@@ -46,7 +46,7 @@
 						</td>
 						<td>
 							<span class="gen"><b>{SEE_SORT_METHOD}</b></span><br>
-							<select name="sortby" {SEE_SORT_DISABLE} size="1">
+							<select name="sortby" {SEE_SORT_DISABLE} size="1" class="form-select">
 							<!-- BEGIN see_lookfor2_option -->
 								<option value="{see_lookfor2_option.VALUE}" {see_lookfor2_option.SORT_SELECTED}>{see_lookfor2_option.TEXT}</option>
 							<!-- END see_lookfor2_option -->
@@ -62,7 +62,7 @@
 						</td>
 						<td>
 							<span class="gen"><b>{SEE_SORT_ORDER}</b></span><br>
-							<select name="order" {SEE_ORDER_DISABLE} size="1">
+							<select name="order" {SEE_ORDER_DISABLE} size="1" class="form-select">
 								<option value="ASC" {SEE_ASC_SELECTED}>{SEE_ASC}</option>
 								<option value="DESC" {SEE_DESC_SELECTED}>{SEE_DESC}</option>
 							</select>
@@ -70,14 +70,14 @@
 					</tr>
 				</table>
 				<br>
-				<input type="text" class="post" name="query" value="{SEE_QUERY}" id="focus">
-				<input type="submit" class="mainoption" value="{SEE_SUBMIT}"><br>
+				<input type="text" class="post form-control" name="query" value="{SEE_QUERY}" id="focus">
+				<input type="submit" class="mainoption btn btn-primary btn-sm" value="{SEE_SUBMIT}"><br>
 				<span class="gen"><i>{SEE_TIP}</i></span>
 			</form>
 			<span class="gen">{SEE_R}{SEE_FOUND}{SEE_NOT_FOUND}{SEE_RESTRICTED}{SEE_LIMITED}</span><br><br>
 	    	<!-- BEGIN see_result -->
 			<span class="gen">{PAGINATION}</span><br>
-			<div style="text-align:center; width:100%"><table border="0" cellpadding="4" cellspacing="1" class="forumline" width="96%">
+			<div style="text-align:center; width:100%"><table border="0" cellpadding="4" cellspacing="1" class="forumline table table-sm align-middle" width="96%">
 				<tr>
 					<td class="catHead" align="center" width="5">
 						<span class="gen"><b>#</b></span>

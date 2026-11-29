@@ -5,27 +5,27 @@
 			<tr>
 				<td width="60%" align="left">
 					<span class="genmed">{L_SHOW_BANS_BY}:&nbsp;
-					<select name="show">
+					<select name="show" class="form-select">
 						<option value="all"{ALL_SELECTED}>{L_ALL}</option>
 						<option value="username"{USERNAME_SELECTED}>{L_USERNAME}</option>
 						<option value="ip"{IP_SELECTED}>IP</option>
 						<option value="host"{HOST_SELECTED}>Host</option>
 						<option value="email"{EMAIL_SELECTED}>{L_EMAIL}</option>
 					</select>
-					&nbsp;<input type="submit" class="liteoption" name="show_submit" value="{L_SHOW}">
+					&nbsp;<input type="submit" class="liteoption btn btn-primary btn-sm" name="show_submit" value="{L_SHOW}">
 					&nbsp;{L_ORDER}:
-					&nbsp;<select name="order"> 
+					&nbsp;<select name="order" class="form-select">
 						<option value="ASC"{ASC_SELECTED}>{L_ASCENDING}</option>
 						<option value="DESC"{DESC_SELECTED}>{L_DESCENDING}</option>
 					</select>
-					&nbsp;<input type="submit" class="liteoption" name="sort_submit" value="{L_SORT}">
+					&nbsp;<input type="submit" class="liteoption btn btn-primary btn-sm" name="sort_submit" value="{L_SORT}">
 					</span>
 				</td>
 			</tr>
 		</table>
 	</form>
 	<form action="{S_BANCENTER_ACTION}" method="post">
-	<table width="100%" cellpadding="3" cellspacing="1" border="0" align="center" class="forumline">
+	<table width="100%" cellpadding="3" cellspacing="1" border="0" align="center" class="forumline table table-sm align-middle">
 		<tr>
 			<!-- BEGIN username_header -->
 			<th height="25" class="thCornerL" nowrap="nowrap">{username_header.L_USERNAME}</th>
@@ -72,15 +72,15 @@
 			<td class="{rowlist.ROW_CLASS}" align="center">{rowlist.BAN_BY}</td>
 			<td class="{rowlist.ROW_CLASS}" align="center">{rowlist.BAN_REASON}</td>
 			<td class="{rowlist.ROW_CLASS}" align="center"><a href="{rowlist.U_BAN_EDIT}">{L_EDIT}</a></td>
-			<td class="{rowlist.ROW_CLASS}" align="center"><input type="checkbox" name="ban_delete[]" value="{rowlist.BAN_ID}"></td>
+			<td class="{rowlist.ROW_CLASS}" align="center"><input type="checkbox" name="ban_delete[]" value="{rowlist.BAN_ID}" class="form-check-input"></td>
 		</tr>
 		<!-- END rowlist -->
 		<tr>
 			<td class="catBottom" align="left" colspan="5">
-				<input type="submit" name="add" value="{L_ADD_A_NEW_BAN}" class="liteoption">
+				<input type="submit" name="add" value="{L_ADD_A_NEW_BAN}" class="liteoption btn btn-primary btn-sm">
 			</td>
 			<td class="catBottom" align="right" colspan="5">
-				<input type="submit" name="delete_submit" value="{L_DELETE_SELECTED_BANS}" class="liteoption">
+				<input type="submit" name="delete_submit" value="{L_DELETE_SELECTED_BANS}" class="liteoption btn btn-primary btn-sm">
 			</td>
 		</tr>
 	</table>

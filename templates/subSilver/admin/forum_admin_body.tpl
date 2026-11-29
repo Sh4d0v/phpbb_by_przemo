@@ -9,7 +9,7 @@
 </tr>
 </table>
 
-<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline" align="center">
+<table width="100%" cellpadding="4" cellspacing="1" border="0" class="forumline table table-sm align-middle" align="center">
 <tr>
 	<th class="thLeft" colspan="{INC_SPAN}" width="75%">{L_FORUM_TITLE}</th>
 	<th class="thRight" colspan="4" width="25%">{L_ACTION}</th>
@@ -53,9 +53,9 @@
 	<!-- END inc -->
 	<td colspan="{catrow.catfoot.INC_SPAN_ALL}" class="row2" nowrap="nowrap">
 		<img src="{SPACER}" width="46" height="0">
-		<input class="post" type="text" name="{catrow.catfoot.S_ADD_NAME}">&nbsp;
-		<input type="submit" class="liteoption"  name="{catrow.catfoot.S_ADD_FORUM_SUBMIT}" value="{L_CREATE_FORUM}">
-		<input type="submit" class="liteoption"  name="{catrow.catfoot.S_ADD_CAT_SUBMIT}" value="{L_CREATE_CATEGORY}">
+		<input class="post form-control" type="text" name="{catrow.catfoot.S_ADD_NAME}">&nbsp;
+		<input type="submit" class="liteoption btn btn-primary btn-sm"  name="{catrow.catfoot.S_ADD_FORUM_SUBMIT}" value="{L_CREATE_FORUM}">
+		<input type="submit" class="liteoption btn btn-primary btn-sm"  name="{catrow.catfoot.S_ADD_CAT_SUBMIT}" value="{L_CREATE_CATEGORY}">
 	</td>
 </tr>
 <tr>
@@ -69,18 +69,18 @@
 <tr>
 	<td colspan="{INC_SPAN_ALL}" class="catBottom">
 		<!-- BEGIN switch_board_footer -->
-		<input class="post" type="text" name="name[0]">&nbsp;
+		<input class="post form-control" type="text" name="name[0]">&nbsp;
 		<!-- BEGIN sub_forum_attach -->
-		<input type="submit" class="liteoption"  name="addforum[0]" value="{L_CREATE_FORUM}">
+		<input type="submit" class="liteoption btn btn-primary btn-sm"  name="addforum[0]" value="{L_CREATE_FORUM}">
 		<!-- END sub_forum_attach -->
-		<input type="submit" class="liteoption"  name="addcategory[0]" value="{L_CREATE_CATEGORY}">
+		<input type="submit" class="liteoption btn btn-primary btn-sm"  name="addcategory[0]" value="{L_CREATE_CATEGORY}">
 		<!-- END switch_board_footer -->
 	</td>
 </tr>
 </table>
 <!-- BEGIN forums_shadow -->
 <br>
-<table width="100%" cellpadding="7" cellspacing="1" border="0" class="forumline" align="center">
+<table width="100%" cellpadding="7" cellspacing="1" border="0" class="forumline table table-sm align-middle" align="center">
   <tr>
     <th class="thLeft" width="75%" colspan="7">{forums_shadow.L_FORUMS_SHADOW}</th>
   </tr>
@@ -108,7 +108,7 @@
 
 <!-- BEGIN all -->
 <br>
-<table width="100%" cellpadding="7" cellspacing="1" border="0" class="forumline" align="center">
+<table width="100%" cellpadding="7" cellspacing="1" border="0" class="forumline table table-sm align-middle" align="center">
   <tr>
     <th class="thLeft" width="75%" colspan="7">{all.L_ALL_FORUMS}</th>
   </tr>

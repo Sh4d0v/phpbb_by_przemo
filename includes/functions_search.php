@@ -21,11 +21,87 @@
  *
  ***************************************************************************/
 
+function search_strip_hidden_content($text)
+{
+	$text = preg_replace('#\[hide(?::[a-z0-9]+)?\].*?(?:\[/hide(?::[a-z0-9]+)?\]|$)#is', ' ', (string) $text);
+	return is_string($text) ? $text : '';
+}
+
+function search_word_matches_tokens($word, $tokens)
+{
+	$pattern = '#^' . str_replace('\\*', '.*', preg_quote($word, '#')) . '$#i';
+	foreach ((array) $tokens as $token)
+	{
+		if (preg_match($pattern, $token))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+function search_visible_post_matches_query($post_text, $post_subject, $topic_title_e, $split_search, $search_fields, $search_terms, $is_phrase_search, $phrase_search, $stopword_array, $synonym_array)
+{
+	global $lang;
+	$post_text = search_strip_hidden_content($post_text);
+	$search_body = ($search_fields == 'msgonly' || ($search_fields != 'titleonly' && $search_fields != 'title_e_only'));
+	$search_subject = ($search_fields == 'titleonly' || ($search_fields != 'msgonly' && $search_fields != 'title_e_only'));
+	$search_title_e = ($search_fields == 'title_e_only' || ($search_fields != 'msgonly' && $search_fields != 'titleonly'));
+
+	if ($is_phrase_search)
+	{
+		$needle = trim((string) $phrase_search);
+		if ($needle === '') return false;
+		$fields = array();
+		if ($search_body) $fields[] = (string) $post_text;
+		if ($search_subject) $fields[] = (string) $post_subject;
+		if ($search_title_e) $fields[] = (string) $topic_title_e;
+		$encoding = isset($lang['ENCODING']) ? $lang['ENCODING'] : 'ISO-8859-2';
+		foreach ($fields as $field)
+		{
+			$found = function_exists('mb_stripos') ? mb_stripos($field, $needle, 0, $encoding) !== false : stripos($field, $needle) !== false;
+			if ($found) return true;
+		}
+		return false;
+	}
+
+	$body_text = $post_text;
+	$subject_text = (string) $post_subject;
+	$title_e_text = (string) $topic_title_e;
+	$body_words = $search_body ? split_words(clean_words('post', $body_text, $stopword_array, $synonym_array)) : array();
+	$subject_words = $search_subject ? split_words(clean_words('post', $subject_text, $stopword_array, $synonym_array)) : array();
+	$title_e_words = $search_title_e ? split_words(clean_words('post', $title_e_text, $stopword_array, $synonym_array)) : array();
+	$word_count = 0;
+	$match_type = 'or';
+	$query_matches = false;
+	foreach ((array) $split_search as $word)
+	{
+		if ($word == 'and' || $word == 'or' || $word == 'not')
+		{
+			$match_type = $word;
+			continue;
+		}
+		if ($word === '') continue;
+		if ($search_terms) $match_type = 'and';
+		$matches = ($search_body && search_word_matches_tokens($word, $body_words)) || ($search_subject && search_word_matches_tokens($word, $subject_words)) || ($search_title_e && search_word_matches_tokens($word, $title_e_words));
+		if (!$word_count) $query_matches = $matches;
+		else if ($match_type == 'or' && $matches) $query_matches = true;
+		else if ($match_type == 'not' && $matches) $query_matches = false;
+		else if ($match_type == 'and' && !$matches) $query_matches = false;
+		$word_count++;
+	}
+	return ($word_count > 0 && $query_matches);
+}
+
 function clean_words($mode, &$entry, &$stopword_list, &$synonym_list)
 {
 	static $drop_char_match = array('^', '$', '&', '(', ')', '<', '>', '`', '\'', '"', '|', ',', '?', '%', '~', '+', 'www.', 'http://', '[', ']', '{', '}', ':', '\\', '/', '=', '#', '\'', ';', '!');
 	static $drop_char_replace = array(' ', ' ', ' ', ' ', ' ', ' ', ' ', '',  '',   ' ', ' ', ' ', ' ', '',  ' ', ' ', '',  ' ',  ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' , ' ', ' ', ' ', ' ');
 
+	if ($mode == 'post')
+	{
+		$entry = search_strip_hidden_content($entry);
+	}
 	$entry = ' ' . strip_tags(strtolower($entry)) . ' ';
 
 	if ( $mode == 'post' )

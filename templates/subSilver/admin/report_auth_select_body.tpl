@@ -2,7 +2,7 @@
 
 <p>{L_EXPLAIN}</p>
 
-<table width="99%" cellpadding="4" cellspacing="1" border="0" align="center" class="forumline">
+<table width="99%" cellpadding="4" cellspacing="1" border="0" align="center" class="forumline table table-sm align-middle">
 	<tr>
 	  <th class="thHead" colspan="3">{L_ACTION_1}</th>
 	</tr>
