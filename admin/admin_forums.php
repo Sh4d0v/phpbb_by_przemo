@@ -1162,8 +1162,11 @@ if( !empty($mode) )
 				}
 			}
 
-			// get the list of cats/forums
-			$catlist = get_tree_option($cat_main_type . $cat_main, true);
+			// Include the root level explicitly so new categories can be created
+			// independently instead of being attached to the first existing category.
+			$root_selected = ($cat_main_type == POST_CAT_URL && intval($cat_main) == 0) ? ' selected="selected"' : '';
+			$catlist = '<option value="Root"' . $root_selected . '>' . $lang['Category_root_level'] . '</option>';
+			$catlist .= get_tree_option($cat_main_type . $cat_main, true);
 
 			$template->set_filenames(array(
 				"body" => "admin/category_edit_body.tpl")

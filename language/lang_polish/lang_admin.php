@@ -658,6 +658,7 @@ $lang['Optimize_NoTableChecked'] = 'Nie wybrano ¿adnej tabeli';
 
 $lang['SQL_Admin_No_Access'] = 'Nie masz dostêpu do tego menu.<br /><br />Kliknij %sTutaj%s ¿eby zobaczyæ szczegó³y.';
 $lang['Category_attachment'] = 'Przypisane do';
+$lang['Category_root_level'] = 'Poziom g&#322;&#243;wny (bez kategorii nadrz&#281;dnej)';
 $lang['Category_desc'] = 'Opis';
 $lang['Attach_forum_wrong'] = 'Nie mo¿esz przypisaæ forum do forum. Tylko kategorie.';
 $lang['Attach_root_wrong'] = 'Nie mo¿esz przypisaæ forum do g³ównego forum, utwórz kategorie';

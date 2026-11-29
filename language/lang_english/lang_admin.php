@@ -659,6 +659,7 @@ $lang['Optimize_NoTableChecked'] = 'No table checked';
 
 $lang['SQL_Admin_No_Access'] = 'You dont have permission to access this menu.<br /><br />Click %sHERE%s to view details.';
 $lang['Category_attachment'] = 'Attached to';
+$lang['Category_root_level'] = 'Top level (no parent)';
 $lang['Category_desc'] = 'Description';
 $lang['Attach_forum_wrong'] = 'You can\'t attach a forum to a forum';
 $lang['Attach_root_wrong'] = 'You can\'t attach a forum to the forum index';
