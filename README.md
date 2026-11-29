@@ -34,9 +34,13 @@ Widok strony głównej forum w jasnym motywie.
 
 ![Strona główna phpBB by Przemo w jasnym motywie](docs/images/forum-demo-light.png)
 
-Widok strony głównej forum w ciemnym motywie.
+Lista tematów forum w ciemnym motywie.
 
-![Strona główna phpBB by Przemo w ciemnym motywie](docs/images/forum-demo-dark.png)
+![Lista tematów phpBB by Przemo w ciemnym motywie](docs/images/forum-demo-dark.png)
+
+Statystyki forum w ciemnym motywie.
+
+![Statystyki phpBB by Przemo w ciemnym motywie](docs/images/statistics-demo-dark.png)
 
 Kontrola Systemu dla wersji 1.13.1: PHP 8.5.13, MySQL 8.4.11-11 i baza SQL 1.13.1. CheckFiles weryfikuje pliki aplikacji, języków, szablonów i wymaganych zasobów; pomija dokumentację, obrazy demonstracyjne oraz generowany cache.
 
